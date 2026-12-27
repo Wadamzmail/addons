@@ -25,6 +25,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import dev.mutwakil.androidide.plugins.base.PluginFragmentHelper
 import dev.mutwakil.androidide.plugins.services.GradleTaskResult
 import dev.mutwakil.androidide.plugins.services.IdeBuildService
+import dev.mutwakil.androidide.plugins.services.IdeCommandService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -180,6 +181,13 @@ class ComposePreviewFragment : Fragment() {
         binding.buildProjectButton.setOnClickListener { triggerBuild() }
         binding.errorBuildButton.setOnClickListener { triggerBuild() }
         binding.copyErrorButton.setOnClickListener { copyError() }
+        binding.downloadCompilerButton.setOnClickListener {
+            viewModel.downloadCompiler(
+                pluginContext,
+                PluginFragmentHelper.getServiceRegistry(ComposePreviewPlugin.PLUGIN_ID)
+                    ?.get(IdeCommandService::class.java)
+            )
+        }
     }
 
     private fun copyError() {
@@ -243,10 +251,12 @@ class ComposePreviewFragment : Fragment() {
         binding.loadingOverlay.isVisible = state is PreviewState.Initializing ||
             state is PreviewState.Compiling ||
             state is PreviewState.Idle ||
-            state is PreviewState.Building
+            state is PreviewState.Building ||
+            state is PreviewState.DownloadingCompiler
         binding.errorContainer.isVisible = state is PreviewState.Error
         binding.emptyContainer.isVisible = state is PreviewState.Empty
         binding.needsBuildContainer.isVisible = state is PreviewState.NeedsBuild
+        binding.needsCompilerContainer.isVisible = state is PreviewState.NeedsCompiler
 
         val isReady = state is PreviewState.Ready
         val isAllMode = viewModel.displayMode.value == DisplayMode.ALL
@@ -260,6 +270,17 @@ class ComposePreviewFragment : Fragment() {
             is PreviewState.Building -> setStatus(
                 getString(ResourcesR.string.preview_building_project),
                 "First build may take a few minutes"
+            )
+            is PreviewState.NeedsCompiler -> {
+                binding.compilerError.text = state.error
+                binding.compilerError.isVisible = state.error != null
+            }
+            is PreviewState.DownloadingCompiler -> setStatus(
+                getString(ResourcesR.string.preview_compiler_downloading),
+                state.progress?.let { progress ->
+                    val file = "${progress.name} (${progress.step}/${progress.total})"
+                    progress.percent?.let { "$file $it%" } ?: file
+                }
             )
             is PreviewState.NeedsBuild -> { /* needsBuildContainer + Build button handle this */ }
             is PreviewState.Empty -> { /* emptyContainer handles this */ }

@@ -26,6 +26,9 @@ sealed class InitializationResult {
         val projectContext: ProjectContext
     ) : InitializationResult()
 
+    /** The Kotlin compiler is not on the device yet. */
+    data object NeedsCompiler : InitializationResult()
+
     data class NeedsBuild(
         val modulePath: String,
         val variantName: String

@@ -7,6 +7,7 @@ import dev.mutwakil.androidide.composepreview.compiler.ComposeClasspathManager
 import dev.mutwakil.androidide.composepreview.compiler.ComposeCompiler
 import dev.mutwakil.androidide.composepreview.compiler.ComposeDexCompiler
 import dev.mutwakil.androidide.composepreview.compiler.DexCache
+import dev.mutwakil.androidide.composepreview.compiler.KotlinCompilerInstaller
 import dev.mutwakil.androidide.composepreview.compiler.SharedCompilerDaemon
 import dev.mutwakil.androidide.composepreview.data.source.ProjectContext
 import dev.mutwakil.androidide.composepreview.data.source.ProjectContextSource
@@ -41,6 +42,10 @@ class ComposePreviewRepositoryImpl(
         filePath: String
     ): Result<InitializationResult> = withContext(Dispatchers.IO) {
         runCatching {
+            if (!KotlinCompilerInstaller.isInstalled()) {
+                return@runCatching InitializationResult.NeedsCompiler
+            }
+
             val ctx = projectContextSource.resolveContext(filePath)
             projectContext = ctx
 

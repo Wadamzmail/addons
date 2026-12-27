@@ -87,7 +87,7 @@ class ComposeCompiler(
                     diagnostics = listOf(
                         CompileDiagnostic(
                             CompileDiagnostic.Severity.ERROR,
-                            "Kotlin compiler not found in local Maven repository. Build any project first.",
+                            "Kotlin compiler not found. Close the preview and open it again to download it.",
                             null, null, null
                         )
                     )

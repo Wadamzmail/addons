@@ -11,6 +11,8 @@ pluginBuilder {
     pluginName = "jetpack-compose-preview"
 }
 
+val kotlinVersion = "2.3.21"
+
 android {
     namespace = "dev.mutwakil.androidide.composepreview"
     compileSdk = 36
@@ -21,6 +23,8 @@ android {
         targetSdk = 36
         versionCode = 4
         versionName = "3.1.0"
+
+        buildConfigField("String", "KOTLIN_VERSION", "\"$kotlinVersion\"")
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
@@ -43,6 +47,7 @@ android {
     buildFeatures {
         compose = true
         viewBinding = true
+        buildConfig = true
     }
 
     // Keep the bundled on-device Compose toolchain archive uncompressed inside the .aip.
@@ -68,18 +73,16 @@ android {
 // The on-device toolchain: the jars previews compile against and the dex they run with.
 // Keep the versions equal to the ones AndroidIDE ships (its gradle/libs.versions.toml): the plugin
 // loads classes parent-first, so previews run against AndroidIDE's own Compose. The compiler plugin
-// must match the Kotlin compiler AndroidIDE downloads (download-kotlin-artifacts.sh).
+// must match the Kotlin compiler the plugin downloads, so both use kotlinVersion.
 val composeVersion = "1.11.2"
 val material3Version = "1.4.0"
 val activityVersion = "1.12.4"
 val lifecycleVersion = "2.10.0"
-val composeCompilerVersion = "2.3.21"
-
 val composeCompilerJars: Configuration by configurations.creating { isTransitive = false }
 val composeAarsForPreview: Configuration by configurations.creating { isTransitive = false }
 
 dependencies {
-    composeCompilerJars("org.jetbrains.kotlin:kotlin-compose-compiler-plugin-embeddable:$composeCompilerVersion")
+    composeCompilerJars("org.jetbrains.kotlin:kotlin-compose-compiler-plugin-embeddable:$kotlinVersion")
 
     // Name the -android artifacts: these configurations have no attributes, so a bare
     // multiplatform coordinate resolves to the desktop jar.
@@ -236,6 +239,8 @@ dependencies {
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.1")
     implementation("org.slf4j:slf4j-nop:1.7.36")
+
+    testImplementation("junit:junit:4.13.2")
 
     debugImplementation(composeBom)
     debugImplementation("androidx.compose.ui:ui-tooling")

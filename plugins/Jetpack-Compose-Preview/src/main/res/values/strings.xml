@@ -12,5 +12,9 @@
     <string name="preview_build_required_title">Build Required</string>
     <string name="preview_build_required_message">Build the project to enable multi-file preview support</string>
     <string name="preview_build_project">Build Project</string>
+    <string name="preview_compiler_required_title">Kotlin compiler required</string>
+    <string name="preview_compiler_required_message">Previews are compiled on your device. Download the Kotlin compiler once, about 65 MB, to use them offline.</string>
+    <string name="preview_compiler_download">Download</string>
+    <string name="preview_compiler_downloading">Downloading the Kotlin compiler…</string>
     <string name="preview_error_title">Preview Error</string>
 </resources>
