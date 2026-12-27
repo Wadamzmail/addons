@@ -40,7 +40,7 @@ with the native code. This plugin uses the shared wrapper at the repo root:
 
 ```bash
 cd plugins/AI-Core
-../../gradlew assemblePlugin          # release  -> build/plugin/ai-core.cgp
+../../gradlew assemblePlugin          # release  -> build/plugin/ai-core.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ```
 

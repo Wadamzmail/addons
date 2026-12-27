@@ -148,7 +148,7 @@ def test_only_resolves_a_template_by_path_or_name(tmp_path):
 
 def test_kind_selects_one_kind(tmp_path):
     """Each build script asks for its own kind: Gradle cannot build a
-    template, and build-cgt.sh cannot build a plugin."""
+    template, and build-ait.sh cannot build a plugin."""
     make_addon(tmp_path, "plugins/Random-XKCD")
     make_template(tmp_path, "templates/Flutter-Starter-Kit")
     names = lambda **kw: [p.name for p in discover.find_addons(tmp_path, **kw)]

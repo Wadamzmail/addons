@@ -10,7 +10,7 @@
     "Install the plugin."
    ]
   ],
-  "how": "In Code On The Go, open the Addons Manager, and choose the Share Your Apps .cgp file. Capture the screen that asks to install it.",
+  "how": "In Code On The Go, open the Addons Manager, and choose the Share Your Apps .aip file. Capture the screen that asks to install it.",
   "real": true,
   "captured": true
  },

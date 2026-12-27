@@ -76,7 +76,7 @@
 
 <h2 id="technical-architecture">Technical architecture</h2>
 <p>
-    The plugin is a standard Code on the Go plugin module built with the <code>dev.mutwakil.androidide.plugins.build</code> Gradle plugin. The output of <code>./gradlew assemblePlugin</code> is a <code>.cgp</code> bundle (signed APK with the plugin metadata) ready for the IDE's Plugin Manager.
+    The plugin is a standard Code on the Go plugin module built with the <code>dev.mutwakil.androidide.plugins.build</code> Gradle plugin. The output of <code>./gradlew assemblePlugin</code> is a <code>.aip</code> bundle (signed APK with the plugin metadata) ready for the IDE's Plugin Manager.
 </p>
 
 <h3>Module layout</h3>
@@ -130,7 +130,7 @@
 
 <h3>Building from source</h3>
 <pre><code>./gradlew assemblePlugin</code></pre>
-<p>The signed <code>.cgp</code> artifact is written to <code>build/plugin/icons-repository.cgp</code>. Use <code>./gradlew assemblePluginDebug</code> for the debug variant.</p>
+<p>The signed <code>.aip</code> artifact is written to <code>build/plugin/icons-repository.aip</code>. Use <code>./gradlew assemblePluginDebug</code> for the debug variant.</p>
 
 <h2 id="key-benefits">Key benefits</h2>
 <ul>

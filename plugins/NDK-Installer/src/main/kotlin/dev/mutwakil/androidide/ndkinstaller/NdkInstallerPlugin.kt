@@ -43,7 +43,7 @@ class NdkInstallerPlugin : IPlugin {
     override fun deactivate(): Boolean {
         installJob?.cancel()
         removeNdk()
-        templateService?.unregisterTemplate("NDK.cgt")
+        templateService?.unregisterTemplate("NDK.ait")
         return true
     }
 
@@ -109,7 +109,7 @@ class NdkInstallerPlugin : IPlugin {
         val ASSETS_NDK = "templates/ndk"
 
         runCatching {
-            val cgt = service.createTemplateBuilder("NDK")
+            val ait = service.createTemplateBuilder("NDK")
                 .description("An NDK and CMake binary installer with corresponding NDK Activity template")
                 .showPackageNameOption()
                 
@@ -155,7 +155,7 @@ class NdkInstallerPlugin : IPlugin {
                 .addStaticFromAssets("build.gradle.kts.peb", "$ASSETS_NDK/build.gradle.kts.peb", ctx)
                 .build(ctx.resources.getPluginDirectory())
 
-            service.registerTemplate(cgt)
+            service.registerTemplate(ait)
             Log.i(TAG, "Ndk template registered")
 
         }.onFailure {

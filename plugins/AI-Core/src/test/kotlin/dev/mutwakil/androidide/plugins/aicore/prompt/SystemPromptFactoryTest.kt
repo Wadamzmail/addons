@@ -92,7 +92,7 @@ class SystemPromptFactoryTest {
 
     @Test
     fun givenABackendWithNoPromptOfItsOwn_whenCreating_thenTheDefaultIsUsed() {
-        // A third-party `.cgp` must work without shipping prompt text.
+        // A third-party `.aip` must work without shipping prompt text.
         val prompt = runBlocking { factory(FakeBackend(null)).create(tools) }
 
         assertTrue(prompt.contains("You are a coding assistant inside CodeOnTheGo."))

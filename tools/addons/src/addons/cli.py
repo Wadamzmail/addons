@@ -85,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
         for addon in discover.find_addons(args.root, args.only):
             meta = model.metadata(addon)
             archive = tarball.build(args.root, addon, args.out, meta)
-            # None means the addon ships no source tarball; a template's .cgt
+            # None means the addon ships no source tarball; a template's .ait
             # is its own source. Say so rather than printing nothing, so a
             # workflow log shows the addon was considered.
             if archive is None:

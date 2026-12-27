@@ -11,7 +11,7 @@ cd plugins/Code-Together
 ../../gradlew clean assemblePlugin
 ```
 
-The `.cgp` lands in `build/plugin/`. Install it from inside Code on the Go via the Plugin Manager. Always `clean` first — the plugin builder copies the built APK into the `.cgp` and then deletes the source APK, so an incremental build can package an empty artifact.
+The `.aip` lands in `build/plugin/`. Install it from inside Code on the Go via the Plugin Manager. Always `clean` first — the plugin builder copies the built APK into the `.aip` and then deletes the source APK, so an incremental build can package an empty artifact.
 
 ## How it works
 
@@ -42,7 +42,7 @@ plugins/Code-Together/
 ## Dependencies from `libs/`
 
 - `../../libs/plugin-api.jar` — the plugin API surface (`IPlugin`, extensions, `Ide*Service`); `compileOnly`, provided by the IDE at runtime.
-- `../../libs/gradle-plugin.jar` — the `dev.mutwakil.androidide.plugins.build` Gradle plugin that packages the `.cgp`.
+- `../../libs/gradle-plugin.jar` — the `dev.mutwakil.androidide.plugins.build` Gradle plugin that packages the `.aip`.
 - `../../libs/eventbus-events.jar` — the editor and file `*Event` types Code Together subscribes to on the EventBus.
 - `libs/shared.jar` — `dev.mutwakil.androidide.models.Range`, the type of `DocumentChangeEvent.changeRange` that Code Together reads. Rebuild it with `./gradlew :utilities:shared:jar` in AndroidIDE and copy the newest `utilities/shared/build/libs/shared-*.jar` to `libs/shared.jar` (`scripts/update-libs.sh` does this).
 

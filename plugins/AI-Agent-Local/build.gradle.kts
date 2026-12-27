@@ -100,7 +100,7 @@ val expectedAbi = "arm64-v8a"
 
 // Matched on the variant suffix rather than an exact name: plugin-builder owns the file name.
 fun File.isPluginArtifactFor(isDebug: Boolean) =
-    name.endsWith(".cgp") && name.endsWith("-debug.cgp") == isDebug
+    name.endsWith(".aip") && name.endsWith("-debug.aip") == isDebug
 
 // Unit tests read the committed AAR; pass its path so they do not depend on the working directory.
 tasks.withType<Test>().configureEach {
@@ -112,9 +112,9 @@ tasks.withType<Test>().configureEach {
     systemProperty("llamaAndroidSourcePath", wrapperSource.absolutePath)
 }
 
-// Guards the abiFilters above: a regenerated AAR or a dropped filter would silently re-inflate the .cgp.
+// Guards the abiFilters above: a regenerated AAR or a dropped filter would silently re-inflate the .aip.
 // The check runs as the assemble task's last action rather than as a finalizer: a finalizer executes even
-// after a failed assemble, so it would bury the real compile error under a "no .cgp found" failure in CI.
+// after a failed assemble, so it would bury the real compile error under a "no .aip found" failure in CI.
 // It stays inline rather than moving to an applied script: apply(from = "*.gradle.kts") crashes
 // lintVitalAnalyzeRelease ("Cannot find a KaModule for the VirtualFile") with this AGP/lint version.
 // plugin-builder creates these tasks untyped inside its own afterEvaluate, so the task name is the only
@@ -127,7 +127,7 @@ afterEvaluate {
 
         tasks.named(assembleTaskName) {
             // Runs before plugin-builder copies the new artifact in, so the check below can only ever see
-            // this run's output. A leftover .cgp (an earlier build under a different pluginName, say) is
+            // this run's output. A leftover .aip (an earlier build under a different pluginName, say) is
             // released by CI verbatim, so dropping it here keeps the shipped set and the checked set equal.
             doFirst {
                 pluginDir.get().asFile.listFiles()
@@ -142,12 +142,12 @@ afterEvaluate {
                     ?.sortedBy { it.name }
                     .orEmpty()
                 if (artifacts.isEmpty()) {
-                    throw GradleException("$assembleTaskName produced no .cgp under $dir.")
+                    throw GradleException("$assembleTaskName produced no .aip under $dir.")
                 }
 
-                artifacts.forEach { cgp ->
+                artifacts.forEach { aip ->
                     val abis = sortedSetOf<String>()
-                    ZipFile(cgp).use { zip ->
+                    ZipFile(aip).use { zip ->
                         val entries: Enumeration<out ZipEntry> = zip.entries()
                         while (entries.hasMoreElements()) {
                             val entry: ZipEntry = entries.nextElement()
@@ -160,11 +160,11 @@ afterEvaluate {
 
                     if (abis != sortedSetOf(abi)) {
                         throw GradleException(
-                            "${cgp.name} packages native libraries for $abis but must package exactly [$abi]. " +
+                            "${aip.name} packages native libraries for $abis but must package exactly [$abi]. " +
                                 "Check the ndk.abiFilters block in build.gradle.kts.",
                         )
                     }
-                    logger.lifecycle("${cgp.name}: native libraries limited to $abi")
+                    logger.lifecycle("${aip.name}: native libraries limited to $abi")
                 }
             }
         }

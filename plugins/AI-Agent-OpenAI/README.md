@@ -32,7 +32,7 @@ Prerequisites: Android SDK (API 33+), JDK 21. Create `local.properties` with
 
 ```bash
 cd plugins/AI-Agent-OpenAI
-../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-openai.cgp
+../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-openai.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ../../gradlew testDebugUnitTest       # the JVM unit tests
 ```
@@ -116,7 +116,7 @@ one.
 
 Install **`ai-core` as well** — without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
-ai-core activate. Copy `build/plugin/ai-agent-openai.cgp` to the device, install
+ai-core activate. Copy `build/plugin/ai-agent-openai.aip` to the device, install
 via CodeOnTheGo's Plugin Manager, then restart the IDE.
 
 ## Native function calling

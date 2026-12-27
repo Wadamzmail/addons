@@ -28,7 +28,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 /**
  * Names this class in every line it logs.
  *
- * The host already prefixes each line with `[pluginId]`, which says which `.cgp` wrote it but not
+ * The host already prefixes each line with `[pluginId]`, which says which `.aip` wrote it but not
  * which of its classes.
  */
 private const val TAG = "VectorSearchPlugin"

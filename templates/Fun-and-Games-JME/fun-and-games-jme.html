@@ -113,7 +113,7 @@
     on the device straight away.
   </p>
   <p>
-    It runs no code. A <code>.cgt</code> bundle is a zip archive of project skeletons and their
+    It runs no code. A <code>.ait</code> bundle is a zip archive of project skeletons and their
     metadata, which the IDE reads directly. There is nothing to enable, no permissions to
     grant, and no process to load.
   </p>
@@ -173,16 +173,16 @@
 
   <h3>What is in the archive</h3>
   <p>
-    A <code>.cgt</code> is a zip archive. Its root holds <code>templates.json</code>, which lists
+    A <code>.ait</code> is a zip archive. Its root holds <code>templates.json</code>, which lists
     the templates, and one directory per template. Each of those carries
     <code>template/template.json</code> for its name, description and parameters, and
     <code>template/thumb.png</code> for the picture on the New Project screen.
   </p>
   <div class="diagram">
-  fun-and-games-jme.cgt
+  fun-and-games-jme.ait
   |
   +-- templates.json              lists the three templates
-  +-- cgt-build.properties        the commit this bundle was built from
+  +-- ait-build.properties        the commit this bundle was built from
   |
   +-- demo/
   |     +-- template/template.json
@@ -204,16 +204,16 @@
 
   <h3>How the IDE finds it</h3>
   <p>
-    Code on the Go lists the <code>.cgt</code> archives it finds in the Downloads folder in the
+    Code on the Go lists the <code>.ait</code> archives it finds in the Downloads folder in the
     Extensions Manager, marked <em>Not installed</em>. Installing one with the <strong>+</strong>
     button, as described under Usage, is what adds its templates to New Project.
   </p>
 
   <h3>Provenance</h3>
   <p>
-    Every published bundle carries <code>cgt-build.properties</code> at its archive root,
+    Every published bundle carries <code>ait-build.properties</code> at its archive root,
     recording the commit it was built from and the date of that commit. Read it with
-    <code>unzip -p fun-and-games-jme.cgt cgt-build.properties</code>.
+    <code>unzip -p fun-and-games-jme.ait ait-build.properties</code>.
   </p>
 
   <h3>Permissions</h3>
@@ -229,10 +229,10 @@
 
   <h3>Install</h3>
   <ol>
-    <li>Download <code>fun-and-games-jme.cgt</code> from the add-on gallery.</li>
+    <li>Download <code>fun-and-games-jme.ait</code> from the add-on gallery.</li>
     <li>In Code on the Go, open <em>Preferences &rarr; Extensions Manager</em> and switch to the
       <strong>Templates</strong> tab.</li>
-    <li>Tap <strong>+</strong>, browse to the downloaded <code>.cgt</code> and select it.</li>
+    <li>Tap <strong>+</strong>, browse to the downloaded <code>.ait</code> and select it.</li>
     <li>A dialog lists the three templates. Tap <strong>Install</strong>.</li>
   </ol>
 

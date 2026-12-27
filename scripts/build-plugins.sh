@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Builds plugin addons into .cgp files. Templates are built by
+# Builds plugin addons into .aip files. Templates are built by
 # scripts/build-templates.sh; each script builds only its own kind (ADFA-6252).
 #
 # Usage:
@@ -8,7 +8,7 @@
 #   ./scripts/build-plugins.sh Random-XKCD               # only these (directory name or path, any case)
 #   ./scripts/build-plugins.sh --ref dev                 # refresh libs/ from AndroidIDE@dev first
 #   ./scripts/build-plugins.sh --local ../AndroidIDE     # refresh libs/ from a local checkout first
-#   ./scripts/build-plugins.sh --out dist                # also copy each release .cgp to dist/<slug>.cgp
+#   ./scripts/build-plugins.sh --out dist                # also copy each release .aip to dist/<slug>.aip
 #
 # --ref and --local go to scripts/update-libs.sh. Without either, the jars already
 # in libs/ are used and libs_revision comes from PLUGIN_LIBS_REVISION if the caller
@@ -99,12 +99,12 @@ for plugin in $list; do
     "$REPO_ROOT/scripts/verify-provenance.sh" "$plugin"
     if [ -n "$OUT" ]; then
         src=""
-        for f in "$REPO_ROOT/$plugin"/build/plugin/*.cgp; do
-            case "$f" in *-debug.cgp) ;; *) [ -f "$f" ] && src="$f" && break ;; esac
+        for f in "$REPO_ROOT/$plugin"/build/plugin/*.aip; do
+            case "$f" in *-debug.aip) ;; *) [ -f "$f" ] && src="$f" && break ;; esac
         done
-        [ -n "$src" ] || { echo "Error: no release .cgp under $plugin/build/plugin/" >&2; exit 1; }
+        [ -n "$src" ] || { echo "Error: no release .aip under $plugin/build/plugin/" >&2; exit 1; }
         slug="$(basename "$plugin" | tr '[:upper:]' '[:lower:]')"
-        cp "$src" "$OUT/$slug.cgp"
+        cp "$src" "$OUT/$slug.aip"
     fi
 done
 echo ""

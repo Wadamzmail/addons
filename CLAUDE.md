@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Reference addons for [Code on the Go](https://github.com/appdevforall/CodeOnTheGo). Addons live under four area directories — `plugins/`, `templates/`, `snippets/` and `code-actions/`. One unmigrated addon (`pebble-custom-function-template-installer`) is still at the repository root; that is the only reason `addons discover` still globs `*/build.gradle.kts`.
 
-**The four areas are not alike.** A plugin is a Gradle project that compiles to a `.cgp`; a template is a plain-text tree that zips to a `.cgt`. They share the gallery metadata (`addon.json`), the naming rule and the publish path, and almost nothing else.
+**The four areas are not alike.** A plugin is a Gradle project that compiles to a `.aip`; a template is a plain-text tree that zips to a `.ait`. They share the gallery metadata (`addon.json`), the naming rule and the publish path, and almost nothing else.
 
 ## Which kind of addon?
 
@@ -14,14 +14,14 @@ Read the area's own README before working in it. This file holds only what is tr
 
 | Area | What it is | Artifact | Guidance |
 |---|---|---|---|
-| `plugins/` | Code that runs inside the IDE. An Android application module | `.cgp` | [`plugins/README.md`](plugins/README.md) |
-| `templates/` | A project skeleton on the New Project screen. Plain text, no build | `.cgt` | [`templates/README.md`](templates/README.md) |
+| `plugins/` | Code that runs inside the IDE. An Android application module | `.aip` | [`plugins/README.md`](plugins/README.md) |
+| `templates/` | A project skeleton on the New Project screen. Plain text, no build | `.ait` | [`templates/README.md`](templates/README.md) |
 | `snippets/` | Reusable editor snippets. Placeholder — nothing here yet | `.cgs` | [`snippets/README.md`](snippets/README.md) |
 | `code-actions/` | Editor quick-fixes. Placeholder — nothing here yet | — | [`code-actions/README.md`](code-actions/README.md) |
 
 Working on a plugin means reading `plugins/README.md` first: the `libs/` coupling, the credential store, the manifest shape, build provenance and the tooltip wiring all live there, and each has a failure that a green build does not catch.
 
-`templates/README.md` is both halves: how to write a template, then the `.cgt` format reference. The format has no other written specification.
+`templates/README.md` is both halves: how to write a template, then the `.ait` format reference. The format has no other written specification.
 
 ## Git workflow
 
@@ -50,8 +50,8 @@ Each kind has its own script. Each script builds only its own kind and ignores a
 
 | Kind | Script | What it does |
 |---|---|---|
-| Plugin | `scripts/build-plugins.sh [--ref R \| --local PATH] [--out DIR] [NAME...]` | `assemblePlugin` per plugin, to `.cgp`. With `--ref`/`--local` it first calls `scripts/update-libs.sh` to refresh `libs/` from Code on the Go; without either it uses the committed `libs/` |
-| Template | `scripts/build-templates.sh [NAME...]` | `scripts/build-cgt.sh` per template, to `dist/<slug>.cgt`. Needs no Code on the Go jars and no Gradle |
+| Plugin | `scripts/build-plugins.sh [--ref R \| --local PATH] [--out DIR] [NAME...]` | `assemblePlugin` per plugin, to `.aip`. With `--ref`/`--local` it first calls `scripts/update-libs.sh` to refresh `libs/` from Code on the Go; without either it uses the committed `libs/` |
+| Template | `scripts/build-templates.sh [NAME...]` | `scripts/build-ait.sh` per template, to `dist/<slug>.ait`. Needs no Code on the Go jars and no Gradle |
 
 `update-libs.sh` is plugin-only and builds nothing by itself. Both scripts take their lists from `addons discover --kind plugin|template`, which is the single definition of each kind and matches a NAME by directory name or slug, in any case. Every workflow (**Build addon artifacts**, **Publish addons**, **Update libs from CodeOnTheGo**, **Check toolchain**) calls these scripts, so a local build and a CI build run the same code.
 

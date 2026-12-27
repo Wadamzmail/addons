@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# build-cgt.sh (ADFA-6252)
+# build-ait.sh (ADFA-6252)
 #
-# Zips a template addon directory into a .cgt bundle.
+# Zips a template addon directory into a .ait bundle.
 #
 # Usage:
-#   ./scripts/build-cgt.sh <addon-dir> <output-dir>
+#   ./scripts/build-ait.sh <addon-dir> <output-dir>
 #
 # Output:
-#   <output-dir>/<slug>.cgt        where <slug> is the addon directory name, lowercased
+#   <output-dir>/<slug>.ait        where <slug> is the addon directory name, lowercased
 #
 # WHY AN ALLOW LIST: the addon directory holds gallery metadata (addon.json, the HTML page,
 # the icons, README.md) beside the template tree, and none of that belongs in a user-facing
@@ -29,7 +29,7 @@
 #
 # WHY STORED AND 1980: entries are stored (-0) and every mtime is pinned, so one commit always
 # produces one archive, byte for byte. Compression happens at the HTTP layer -- Cloudflare
-# serves the gallery. This mirrors dev-assets' core.cgt build; see templates/README.md.
+# serves the gallery. This mirrors dev-assets' core.ait build; see templates/README.md.
 #
 # LIBRARIES: a templates.json entry may carry a "libraries" list. Each item downloads "src"
 # (an https URL) into the directory "dst", taken relative to that template's own directory, under
@@ -56,7 +56,7 @@ OUTPUT_DIR="$2"
 
 for tool in jq zip; do
     if ! command -v "$tool" >/dev/null 2>&1; then
-        echo "Error: $tool is required to build a .cgt." >&2
+        echo "Error: $tool is required to build a .ait." >&2
         exit 1
     fi
 done
@@ -76,10 +76,10 @@ SLUG="$(printf '%s' "$ADDON_NAME" | tr '[:upper:]' '[:lower:]')"
 
 mkdir -p "$OUTPUT_DIR"
 OUT="$(cd "$OUTPUT_DIR" && pwd)"
-OUT_CGT="$OUT/$SLUG.cgt"
-rm -f "$OUT_CGT"
+OUT_AIT="$OUT/$SLUG.ait"
+rm -f "$OUT_AIT"
 
-STAGE="$(mktemp -d "${TMPDIR:-/tmp}/build-cgt.XXXXXX")"
+STAGE="$(mktemp -d "${TMPDIR:-/tmp}/build-ait.XXXXXX")"
 trap 'rm -rf "$STAGE"' EXIT
 
 # ---------------------------------------------------------------------------
@@ -308,10 +308,10 @@ if [[ -s "$LIBS" ]]; then
     done < "$LIBS"
 fi
 
-write_provenance "$PWD" "$TREE/cgt-build.properties"
+write_provenance "$PWD" "$TREE/ait-build.properties"
 
 cd "$TREE"
 find . -type f -exec touch -t 198001010000 {} +
-find . -type f | sed 's#^\./##' | LC_ALL=C sort | zip -0 -D -X -q "$OUT_CGT" -@
+find . -type f | sed 's#^\./##' | LC_ALL=C sort | zip -0 -D -X -q "$OUT_AIT" -@
 
-echo "Wrote $OUT_CGT ($(wc -c < "$OUT_CGT" | tr -d ' ') bytes)"
+echo "Wrote $OUT_AIT ($(wc -c < "$OUT_AIT" | tr -d ' ') bytes)"

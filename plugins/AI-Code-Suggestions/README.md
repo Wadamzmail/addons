@@ -55,7 +55,7 @@ Prerequisites: Android SDK (API 33+), JDK 21. Create `local.properties` with
 
 ```bash
 cd plugins/AI-Code-Suggestions
-./gradlew assemblePlugin          # release  -> build/plugin/ai-code-suggestions.cgp
+./gradlew assemblePlugin          # release  -> build/plugin/ai-code-suggestions.aip
 ./gradlew assemblePluginDebug     # debug variant
 ```
 
@@ -64,7 +64,7 @@ The build resolves `plugin-api.jar` from the repo-root `../../libs/`.
 ## Installation
 
 1. Build and install **`ai-core` first** (see [`../ai-core/README.md`](../ai-core/README.md)).
-2. Build this plugin, install `build/plugin/ai-code-suggestions.cgp` via
+2. Build this plugin, install `build/plugin/ai-code-suggestions.aip` via
    Code on the Go's Plugin Manager, and restart the IDE.
 3. Install an AI backend and choose it in **Preferences → Configuration → Agent**.
 

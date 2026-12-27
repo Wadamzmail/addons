@@ -126,7 +126,7 @@
     plugin manifests don't register providers of their own). Long-pressing
     the bottom-sheet tab opens a three-tier tooltip whose Tier&nbsp;3 button
     launches the full code walkthrough that ships inside the
-    <code>.cgp</code>.
+    <code>.aip</code>.
   </p>
   <p>
     The plugin spans three Kotlin source files and one XML layout (~600 lines
@@ -394,7 +394,7 @@
     <tr><td>Plugin API</td><td><code>compileOnly</code> via <code>libs/plugin-api.jar</code></td></tr>
     <tr><td>HTTP library</td><td>OkHttp 4.12.0</td></tr>
     <tr><td>JSON</td><td><code>org.json</code> (ships with Android &mdash; no extra dependency)</td></tr>
-    <tr><td>Output format</td><td><code>.cgp</code> package</td></tr>
+    <tr><td>Output format</td><td><code>.aip</code> package</td></tr>
   </table>
 </section>
 
@@ -545,14 +545,14 @@
   <pre><code>cd plugins/Random-XKCD
 ./gradlew assemblePlugin</code></pre>
   <p>
-    Produces <code>plugins/Random-XKCD/build/plugin/random-xkcd.cgp</code> &mdash; the
+    Produces <code>plugins/Random-XKCD/build/plugin/random-xkcd.aip</code> &mdash; the
     bundle you sideload into Code on the Go.
   </p>
 
   <h3>Installation</h3>
   <ol>
     <li>Open <em>Preferences &rarr; Plugin Manager &rarr; +</em>.</li>
-    <li>Select the <code>random-xkcd.cgp</code> file.</li>
+    <li>Select the <code>random-xkcd.aip</code> file.</li>
     <li>The IDE discovers <code>XkcdRandomPlugin</code> via the manifest
         metadata and activates it automatically.</li>
     <li>Open any project &mdash; the <strong>XKCD</strong> tab appears in

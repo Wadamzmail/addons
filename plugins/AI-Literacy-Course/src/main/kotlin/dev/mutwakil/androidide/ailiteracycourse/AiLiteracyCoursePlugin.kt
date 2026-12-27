@@ -22,7 +22,7 @@ import dev.mutwakil.androidide.plugins.services.IdeUIService
  *   - [CourseFragment]: the full-screen WebView host (video, activities, PDFs)
  *
  * The ~110 MB course ZIP is fetched at build time by the `downloadAssets` Gradle
- * task and packed into the .cgp; nothing is downloaded at runtime.
+ * task and packed into the .aip; nothing is downloaded at runtime.
  */
 class AiLiteracyCoursePlugin : IPlugin, UIExtension, DocumentationExtension {
 

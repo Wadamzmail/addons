@@ -23,7 +23,7 @@ object AgentTrace {
     /**
      * Whether previewed content (prompt, code snippets, model replies) reaches logcat.
      *
-     * On in a debug build. A release `.cgp` — what the Plugin Manager installs — writes only the
+     * On in a debug build. A release `.aip` — what the Plugin Manager installs — writes only the
      * structured head of each line, which is what a trace is read for, until someone asks for the
      * content with `adb shell setprop log.tag.AiCore.AgentTrace VERBOSE`. Read per line rather than
      * cached, so that takes effect on the next message instead of the next IDE restart.

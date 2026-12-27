@@ -7,7 +7,7 @@ import java.io.FileNotFoundException
 import kotlinx.coroutines.runBlocking
 
 /**
- * Reads config from a directory, so JVM tests render the exact files the `.cgp` ships.
+ * Reads config from a directory, so JVM tests render the exact files the `.aip` ships.
  *
  * @param root the directory holding the config files.
  * @param edits replaces one file's text before it is returned, as a device would see an edited file.

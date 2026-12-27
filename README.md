@@ -6,8 +6,8 @@ There are four kinds, and they are built in different ways. Read the area's own 
 
 | Area | What it is | Artifact | How to add one |
 |---|---|---|---|
-| [`plugins/`](plugins/) | Code that runs inside the IDE. A self-contained Gradle project | `.cgp` | [`plugins/README.md`](plugins/README.md) |
-| [`templates/`](templates/) | A project skeleton on the New Project screen. Plain text, no build | `.cgt` | [`templates/README.md`](templates/README.md) |
+| [`plugins/`](plugins/) | Code that runs inside the IDE. A self-contained Gradle project | `.aip` | [`plugins/README.md`](plugins/README.md) |
+| [`templates/`](templates/) | A project skeleton on the New Project screen. Plain text, no build | `.ait` | [`templates/README.md`](templates/README.md) |
 | [`snippets/`](snippets/) | Reusable editor snippets. Placeholder — nothing here yet | `.cgs` | [`snippets/README.md`](snippets/README.md) |
 | [`code-actions/`](code-actions/) | Editor quick-fixes. Placeholder — nothing here yet | — | [`code-actions/README.md`](code-actions/README.md) |
 
@@ -59,7 +59,7 @@ See the official [plugin documentation](https://www.appdevforall.org/codeonthego
 | --- | --- |
 | [`templates/Flutter-Starter-Kit/`](templates/Flutter-Starter-Kit/) | Five Flutter starter projects, one per state-management approach. |
 
-A bundle holds one or more templates. It runs no code, so there is nothing to compile: the publish workflow zips the directory into a `.cgt` that Code on the Go reads directly. Start from `Flutter-Starter-Kit/`, which is the reference example.
+A bundle holds one or more templates. It runs no code, so there is nothing to compile: the publish workflow zips the directory into a `.ait` that Code on the Go reads directly. Start from `Flutter-Starter-Kit/`, which is the reference example.
 
 
 ## Building a plugin
@@ -71,7 +71,7 @@ cd plugins/Voice-Alerts
 ./gradlew assemblePlugin
 ```
 
-The resulting `.cgp` file lands under the plugin's `build/plugin/` directory. Install it from inside Code on the Go via the Plugin Manager.
+The resulting `.aip` file lands under the plugin's `build/plugin/` directory. Install it from inside Code on the Go via the Plugin Manager.
 
 ## Git hooks
 
@@ -96,7 +96,7 @@ when your push doesn't touch any plugin folder.
 Every plugin depends on two jars produced by the Code on the Go source tree:
 
 - **`plugin-api.jar`** — the interface surface a plugin implements (`IPlugin`, `BuildStatusListener`, etc.). Used as `compileOnly` at build time; provided by the IDE at runtime.
-- **`gradle-plugin.jar`** — the custom Gradle plugin (`dev.mutwakil.androidide.plugins.build`) that packages a compiled Android library into a `.cgp` file. Applied via `classpath` in each plugin's `settings.gradle.kts`.
+- **`gradle-plugin.jar`** — the custom Gradle plugin (`dev.mutwakil.androidide.plugins.build`) that packages a compiled Android library into a `.aip` file. Applied via `classpath` in each plugin's `settings.gradle.kts`.
 
 Both jars live in `libs/` at the repo root; each plugin references them via `../../libs/*.jar`. This means a plugin folder is **not standalone in isolation** — copying just `plugins/Voice-Alerts/` elsewhere will break its build until you also bring `libs/` along. The expected workflow is: clone the whole repo, work inside one of the example folders.
 

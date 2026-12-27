@@ -94,11 +94,11 @@ From the root of the source archive (`gradlew` and `libs/` sit beside this file 
 ```
 
 ### Build output
-- Release: `build/plugin/cotgx-ndk.cgp`
-- Debug: `build/plugin/cotgx-ndk-debug.cgp`
+- Release: `build/plugin/cotgx-ndk.aip`
+- Debug: `build/plugin/cotgx-ndk-debug.aip`
 
 ### Installation
-1. Import the `.cgp` file through Code on the Go's plugin manager.
+1. Import the `.aip` file through Code on the Go's plugin manager.
 2. The IDE discovers `dev.mutwakil.androidide.cotgndk.cotgndk` from the manifest metadata and loads it.
 3. Open **COTG C++ Engine** from the sidebar, or the **C++ Compiler** tab.
 

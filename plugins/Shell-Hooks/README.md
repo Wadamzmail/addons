@@ -164,7 +164,7 @@ and a trusted project script runs from a private copy the plugin marks executabl
 
 ```sh
 cd plugins/Shell-Hooks
-../../gradlew assemblePlugin        # build/plugin/shell-hooks.cgp
+../../gradlew assemblePlugin        # build/plugin/shell-hooks.aip
 ../../gradlew testDebugUnitTest
 ```
 

@@ -81,10 +81,10 @@ class TemplatizerTest {
             dryRun = true,
         )
 
-        // Dry run produces no .cgt and leaves the real output directory untouched.
-        assertNull(result.cgtFile)
+        // Dry run produces no .ait and leaves the real output directory untouched.
+        assertNull(result.aitFile)
         assertNull(result.projectBundleDir)
-        assertFalse(File(project.parentFile, "${project.name}-cgt").exists())
+        assertFalse(File(project.parentFile, "${project.name}-ait").exists())
 
         // The recognized files were tokenized into .peb previews.
         assertTrue(

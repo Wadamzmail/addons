@@ -72,7 +72,7 @@
 
 <h2 id="technical-architecture">Technical architecture</h2>
 <p>
-    PCFInstaller is a standard Code on the Go plugin module built with the <code>dev.mutwakil.androidide.plugins.build</code> Gradle plugin. The output of <code>./gradlew assemblePlugin</code> is <code>pcfinstaller.cgp</code>, the bundle consumed by the IDE's Plugin Manager.
+    PCFInstaller is a standard Code on the Go plugin module built with the <code>dev.mutwakil.androidide.plugins.build</code> Gradle plugin. The output of <code>./gradlew assemblePlugin</code> is <code>pcfinstaller.aip</code>, the bundle consumed by the IDE's Plugin Manager.
 </p>
 <p>
     At runtime the main class <code>dev.mutwakil.androidide.pcfinstaller.PCFInstaller</code> implements <code>IPlugin</code> and uses three IDE services obtained from <code>PluginContext.services</code>:
@@ -99,7 +99,7 @@
 <ol>
     <li>Open the Code on the Go app on your Android device.</li>
     <li>Open <strong>Preferences &rarr; Plugin Manager</strong>.</li>
-    <li>Either choose <strong>Install from URL</strong> (download icon, upper right) and paste the location of <code>pcfinstaller.cgp</code>, or use the <strong>+</strong> button (lower right) to search the plugin catalog for <em>PCFTemplateInstallerPlugin</em>.</li>
+    <li>Either choose <strong>Install from URL</strong> (download icon, upper right) and paste the location of <code>pcfinstaller.aip</code>, or use the <strong>+</strong> button (lower right) to search the plugin catalog for <em>PCFTemplateInstallerPlugin</em>.</li>
     <li>Restart the IDE so the templates register.</li>
     <li>From the New Project screen, pick either <strong>PCFBuilder</strong> (to author a Pebble Custom Function library) or <strong>PCFExample</strong> (to scaffold a consumer of those functions).</li>
     <li>Fill in Author, Description, and the standard project options. Leave <strong>Include Sample Functions</strong> checked to get the four reference implementations.</li>

@@ -12,7 +12,7 @@ import dev.mutwakil.androidide.plugins.services.SharedServices
  * @param displayName the backend's own label, shown in the selector
  * @param settingsFragmentClassName the settings pane the backend contributes, or null if it has none
  * @param classLoader the loader that can see [settingsFragmentClassName] — the backend plugin's own,
- *   since this plugin's loader cannot see classes packaged in another `.cgp`
+ *   since this plugin's loader cannot see classes packaged in another `.aip`
  */
 data class BackendOption(
     val id: String,
@@ -46,7 +46,7 @@ sealed interface SelectedBackend {
  *
  * Everything here comes from the live registry backends register themselves with, so no provider is
  * named in any of it: a backend that is not installed is simply absent from [options], and one that
- * ships in a `.cgp` written by someone else appears without a line of code changing here.
+ * ships in a `.aip` written by someone else appears without a line of code changing here.
  *
  * Two onboarding surfaces name the first-party pair on purpose, and are the only ones allowed to:
  * the manifest's plugin description, which has to tell someone browsing the Plugin Manager what
@@ -187,7 +187,7 @@ object BackendRegistry {
 
     /**
      * Describes one backend, tolerating a backend that throws from its own accessors: one bad
-     * `.cgp` must cost the user that entry in the list, not the whole settings screen.
+     * `.aip` must cost the user that entry in the list, not the whole settings screen.
      */
     private fun describe(backend: LlmInferenceService.LlmBackend): BackendOption? = try {
         BackendOption(

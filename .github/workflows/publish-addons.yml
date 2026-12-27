@@ -117,7 +117,7 @@ jobs:
         run: |
           # Templates are passed in with everything else and skipped inside the
           # tool, which logs the skip: a template ships no source tarball because
-          # its .cgt is plain text and already is its source (ADFA-6252). Filtering
+          # its .ait is plain text and already is its source (ADFA-6252). Filtering
           # here instead would put the rule in two places.
           # shellcheck disable=SC2086
           uv run --directory tools/addons addons --root "$GITHUB_WORKSPACE" \

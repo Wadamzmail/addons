@@ -70,7 +70,7 @@ Prerequisites: Android SDK (API 33+), JDK 21. Create `local.properties` with
 
 ```bash
 cd plugins/Vector-Search
-../../gradlew assemblePlugin          # release  -> build/plugin/vector-search.cgp
+../../gradlew assemblePlugin          # release  -> build/plugin/vector-search.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ../../gradlew testDebugUnitTest       # ranking, indexing, SQL and settings-screen logic
 ```
@@ -82,7 +82,7 @@ The build resolves `plugin-api.jar` from the repo-root `../../libs/`.
 1. Install **`ai-core`** and an agent plugin whose backend embeds
    (`ai-agent-openai` or `ai-agent-gemini`), select it in AI settings and give
    it a key.
-2. Build this plugin, install `build/plugin/vector-search.cgp` via
+2. Build this plugin, install `build/plugin/vector-search.aip` via
    Code on the Go's Plugin Manager, and restart the IDE.
 3. Run a query from the project search screen; look for the **Semantic
    Results** section. The first query on a project builds the index.

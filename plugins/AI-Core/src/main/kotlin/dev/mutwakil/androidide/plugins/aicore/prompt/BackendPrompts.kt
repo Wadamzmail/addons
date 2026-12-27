@@ -46,7 +46,7 @@ interface BackendPrompts {
  *
  * Every question is asked of the backend resolved at call time, because the user can switch
  * backends between runs. A backend that throws answers null rather than propagating: one bad
- * `.cgp` must degrade to the default prompt, not break every message.
+ * `.aip` must degrade to the default prompt, not break every message.
  *
  * @param backendId the backend the current run is for.
  * @param getService supplies the inference service, or null when it is unavailable.

@@ -67,7 +67,7 @@ dependencies {
     compileOnly("org.greenrobot:eventbus:3.3.1")
     compileOnly("org.slf4j:slf4j-api:2.0.9")
 
-    // Bundled into the .cgp (vectormaster is sourced directly; the rest are libraries).
+    // Bundled into the .aip (vectormaster is sourced directly; the rest are libraries).
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
     implementation("androidx.activity:activity-ktx:1.8.2")
     implementation("androidx.appcompat:appcompat:1.7.1")

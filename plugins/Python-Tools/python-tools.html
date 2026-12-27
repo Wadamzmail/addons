@@ -141,7 +141,7 @@
   <p>
     The plugin registers two templates with the host's template service.
     Both render from <code>.peb</code> (Pebble) assets bundled in the
-    <code>.cgp</code>:
+    <code>.aip</code>:
   </p>
   <ul>
     <li><strong>Python Flask App:</strong> a Flask web app with routes, HTML
@@ -306,7 +306,7 @@ ctypes.CDLL("libc.so").prctl(1, signal.SIGKILL)  # PR_SET_PDEATHSIG</code></pre>
   <pre><code>cd plugins/Python-Tools
 ./gradlew assemblePlugin</code></pre>
   <p>
-    The resulting <code>.cgp</code> lands under <code>build/plugin/</code>.
+    The resulting <code>.aip</code> lands under <code>build/plugin/</code>.
     Install it from inside Code on the Go via the Plugin Manager. Then:
   </p>
   <ol>

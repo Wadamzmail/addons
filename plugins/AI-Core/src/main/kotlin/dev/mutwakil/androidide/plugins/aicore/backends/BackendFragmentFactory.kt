@@ -15,7 +15,7 @@ import kotlin.math.roundToInt
 /**
  * Instantiates a backend's settings pane with the loader that can actually see it.
  *
- * Each plugin gets its own `DexClassLoader`, so a class packaged in a backend's `.cgp` is invisible
+ * Each plugin gets its own `DexClassLoader`, so a class packaged in a backend's `.aip` is invisible
  * to this plugin's loader — including to the FragmentManager, which rebuilds a restored pane from
  * its class name alone. Installing this on the child FragmentManager is what makes the pane survive
  * rotation and process death.

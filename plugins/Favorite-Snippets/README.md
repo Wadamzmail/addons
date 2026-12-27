@@ -51,4 +51,4 @@ Edit the file by hand or via the Snippets tab — both paths go through the same
 ./gradlew :snippets:assemblePluginDebug
 ```
 
-Output is a `.cgp` plugin package in `snippets/build/outputs/`, installable from the IDE's plugin manager.
+Output is a `.aip` plugin package in `snippets/build/outputs/`, installable from the IDE's plugin manager.

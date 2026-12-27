@@ -50,7 +50,7 @@ wrapper plus the `.so` files), with its tiny interface jar at
 The plugin packages **arm64-v8a only**. The IDE extracts a single ABI
 (`PluginLoader.extractNativeLibs` reads `lib/${Build.SUPPORTED_ABIS[0]}/`) and
 CoGo itself ships no x86 build, so any other ABI would be download weight no
-device can execute. `assemblePlugin` checks the packaged `.cgp` as its last step
+device can execute. `assemblePlugin` checks the packaged `.aip` as its last step
 and fails the build if it carries anything else.
 
 ---
@@ -64,7 +64,7 @@ directory. They all use the shared wrapper at the repo root, so from an addon
 under `plugins/` it is invoked as `../../gradlew`:
 
 ```bash
-# release .cgp for each plugin
+# release .aip for each plugin
 cd plugin-examples/plugins/AI-Agent-Local && ../../gradlew assemblePlugin
 cd ../AI-Agent-Gemini                     && ../../gradlew assemblePlugin
 cd ../AI-Core                             && ../../gradlew assemblePlugin
@@ -86,11 +86,11 @@ cd plugin-examples/plugins/AI-Agent-Local && ../../gradlew assemblePluginDebug
 
 ### Build Outputs
 
-`assemblePlugin` writes ready-to-install `.cgp` files directly:
+`assemblePlugin` writes ready-to-install `.aip` files directly:
 
 ```
-plugins/AI-Agent-Local/build/plugin/ai-agent-local.cgp
-plugins/AI-Core/build/plugin/ai-core.cgp
+plugins/AI-Agent-Local/build/plugin/ai-agent-local.aip
+plugins/AI-Core/build/plugin/ai-core.aip
 ```
 
 No renaming needed.
@@ -99,15 +99,15 @@ No renaming needed.
 
 ```bash
 # Push plugins to device
-adb push plugins/AI-Agent-Local/build/plugin/ai-agent-local.cgp /sdcard/Download/
-adb push plugins/AI-Core/build/plugin/ai-core.cgp /sdcard/Download/
+adb push plugins/AI-Agent-Local/build/plugin/ai-agent-local.aip /sdcard/Download/
+adb push plugins/AI-Core/build/plugin/ai-core.aip /sdcard/Download/
 
 # Then install via CodeOnTheGo Plugin Manager:
 # 1. Open CodeOnTheGo app
 # 2. Navigate to Settings → Plugins
 # 3. Tap "Install from file"
-# 4. Select ai-agent-local.cgp first
-# 5. Then install ai-core.cgp
+# 4. Select ai-agent-local.aip first
+# 5. Then install ai-core.aip
 # 6. Restart CodeOnTheGo
 ```
 

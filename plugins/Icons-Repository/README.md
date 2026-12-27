@@ -34,7 +34,7 @@ Build command:
 ./gradlew assemblePlugin
 ```
 
-The signed `.cgp` artifact is written to `build/plugin/icons-repository.cgp`. Use `./gradlew assemblePluginDebug` for the debug variant.
+The signed `.aip` artifact is written to `build/plugin/icons-repository.aip`. Use `./gradlew assemblePluginDebug` for the debug variant.
 
 ### **Usage**
 

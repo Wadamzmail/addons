@@ -1,7 +1,7 @@
 # Plugins
 
 A plugin runs code inside Code on the Go. It is an Android *application* module that packages
-into a `.cgp` and installs through the Plugin Manager.
+into a `.aip` and installs through the Plugin Manager.
 
 This file holds everything specific to building one. Repository-wide rules — the branch
 policy, the addon check, verification on a device — are in the root `CLAUDE.md`.
@@ -17,7 +17,7 @@ Build one plugin:
 
 ```sh
 cd plugins/Voice-Alerts   # or any addon folder
-../../gradlew assemblePlugin        # release .cgp -> build/plugin/<pluginName>.cgp
+../../gradlew assemblePlugin        # release .aip -> build/plugin/<pluginName>.aip
 ../../gradlew assemblePluginDebug   # debug variant
 ```
 
@@ -53,7 +53,7 @@ root is harmless leftover; each plugin needs its own.
 - **`gradle-plugin.jar`** — the Gradle plugin with id `dev.mutwakil.androidide.plugins.build`,
   applied by every plugin. It's the output of CoGo's `plugin-api/plugin-builder/` module
   (separate from CoGo's `gradle-plugin/` module, which is unrelated despite the name). It
-  packages the compiled Android library into a `.cgp`.
+  packages the compiled Android library into a `.aip`.
 
 There is also **one shared Gradle wrapper at the repo root** (`gradlew` + `gradle/wrapper/`).
 New plugins should use it — build them with `cd plugins/<Addon> && ../../gradlew
@@ -67,7 +67,7 @@ plugin that ships its own `libs/plugin-api.jar` / `libs/gradle-plugin.jar` (e.g.
 another plugin) can drift out of sync with the rest of the repo; point `build.gradle.kts`
 (`compileOnly`) and `settings.gradle.kts` (buildscript `classpath`) at `../../libs/*.jar` and
 delete any local `libs/`. The root `plugin-api.jar` already carries the full API surface
-(including `IdeTemplateService`/`CgtTemplateBuilder`), so newer sub-APIs do not justify a
+(including `IdeTemplateService`/`AitTemplateBuilder`), so newer sub-APIs do not justify a
 local copy. **A plugin folder is not standalone in isolation** — copy the root `libs/` along
 if you move one elsewhere. When CoGo's API changes, refresh via the script above or the
 **Update libs from CodeOnTheGo** GitHub Action (which commits the refreshed jars and cuts a
@@ -90,7 +90,7 @@ A plugin that stores a credential encrypts it with
 `dev.mutwakil.androidide.plugins.security.KeystoreSecretStore` from `plugin-api.jar`
 (**26.36+** — set `plugin.min_ide_version` accordingly). It is `compileOnly` like the rest of
 the API, so there is one implementation in the IDE's process rather than a copy compiled into
-each `.cgp`. Do not re-implement AES/GCM in a plugin; three AI plugins each grew a copy that
+each `.aip`. Do not re-implement AES/GCM in a plugin; three AI plugins each grew a copy that
 started to diverge, which is what ADFA-5255 removed.
 
 Construct it with **this plugin's own alias** (`KeystoreSecretStore(ALIAS)`) as a single
@@ -156,11 +156,11 @@ against the renamed plugin API already needs `plugin.min_ide_version` 26.51 or l
 
 ---
 
-## Build provenance (`plugin.vcs_revision`, `cgp-build.properties`)
+## Build provenance (`plugin.vcs_revision`, `aip-build.properties`)
 
-Every `.cgp` records the commit it was built from, so a crash report or a support question
+Every `.aip` records the commit it was built from, so a crash report or a support question
 traces back to source (ADFA-5256). The builder resolves it once per build and publishes it
-three ways: two `<meta-data>` entries, `assets/cgp-build.properties` inside the archive, and
+three ways: two `<meta-data>` entries, `assets/aip-build.properties` inside the archive, and
 the IDE's plugin details dialog.
 
 Manifests opt in by referencing the placeholders — the builder never injects `<meta-data>` on
@@ -181,12 +181,12 @@ the other way round. The same coupling hits on-device builders, whose builder ja
 these cannot be built inside an older CoGo at all. The builder change (ADFA-5394) first ships
 in **26.37**, so every adopting plugin's source is unbuildable on device in 26.36 and earlier,
 with only the merger's placeholder error to go on. `plugin.min_ide_version` does not express
-this: it gates installing the `.cgp`, not building its source.
+this: it gates installing the `.aip`, not building its source.
 
 Read the record out of a built artifact:
 
 ```sh
-unzip -p <plugin>/build/plugin/<name>.cgp assets/cgp-build.properties
+unzip -p <plugin>/build/plugin/<name>.aip assets/aip-build.properties
 ```
 
 `revision_source` says how the revision was found, in the order the builder tries: `explicit`
@@ -199,7 +199,7 @@ refresh elsewhere in the tree does not flag the build.
 
 `timestamp` is the committer date of that revision in UTC, not the wall clock, and it lands in
 the version string as well (`1.0.0-release.<timestamp>`), so two builds of one commit produce
-a `.cgp` whose every entry matches by CRC and mtime (see CoGo's ADR-0012). The archives are
+a `.aip` whose every entry matches by CRC and mtime (see CoGo's ADR-0012). The archives are
 not byte-identical: the v2 APK Signing Block differs between runs, so compare entry CRCs
 rather than a file hash. That determinism holds only where the builder could reach a `git`
 binary; it falls back to the clock and says so with `timestamp_source=wall-clock`, and the
@@ -220,13 +220,13 @@ fetch onto ignored paths (`plugins/NDK-Installer/.gitignore`,
 The builder cannot see that checkout, so each build path exports `PLUGIN_LIBS_REVISION` first:
 `scripts/build-plugins.sh` from the CodeOnTheGo checkout `update-libs.sh` just built, and **Publish addons**
 from the target commit of the `plugin-api-latest` release it downloaded. Compare two
-artifacts' `libs_revision` by prefix, not equality: `.cgp`s published before that change took
+artifacts' `libs_revision` by prefix, not equality: `.aip`s published before that change took
 theirs from a commit subject, and some of those carry a 9-character sha. Note that under **Update libs from CodeOnTheGo** the plugin's own `revision`
 is the commit *before* the `chore: update libs` commit, because plugins are built before that
 commit is created; `libs_revision` is what pins the pairing.
 
-`scripts/verify-provenance.sh` asserts the record after each `assemblePlugin`: a `.cgp`
-missing `assets/cgp-build.properties`, missing any required key, or disagreeing with the
+`scripts/verify-provenance.sh` asserts the record after each `assemblePlugin`: a `.aip`
+missing `assets/aip-build.properties`, missing any required key, or disagreeing with the
 exported `PLUGIN_LIBS_REVISION` fails the run. `revision=unknown`, `+dirty` and
 `timestamp_source=wall-clock` warn instead — all three are legitimate off-CI (no `.git`, no
 `git` binary). All three workflows call it through `scripts/build-plugins.sh`. The last one is the one that matters most: those are the artifacts users
@@ -299,7 +299,7 @@ build file references it.
 
 **A bare `./gradlew assemblePlugin` does NOT run `downloadAssets`.** Both download plugins now
 fail the asset merge outright when their archives are absent, rather than silently packaging a
-broken `.cgp` (a course with no PDF viewer, an NDK-less installer) — that silent packaging is
+broken `.aip` (a course with no PDF viewer, an NDK-less installer) — that silent packaging is
 the failure the guards exist to prevent, so keep one on any new download plugin. When building
 such a plugin by hand, run `./gradlew downloadAssets` and then `./gradlew assemblePlugin` as
 two separate invocations (or use the script, which does exactly that). Combining them in one

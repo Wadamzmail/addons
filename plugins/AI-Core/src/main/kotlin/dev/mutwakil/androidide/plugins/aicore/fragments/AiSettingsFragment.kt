@@ -29,7 +29,7 @@ import dev.mutwakil.androidide.plugins.services.IdeTooltipService
  *
  * Deliberately knows no backend. It offers whichever backends registered themselves with AI Core
  * and mounts, below the selector, the settings pane the selected backend contributes — so adding a
- * provider means shipping a `.cgp`, not editing this screen.
+ * provider means shipping a `.aip`, not editing this screen.
  */
 class AiSettingsFragment : Fragment() {
 
@@ -265,7 +265,7 @@ class AiSettingsFragment : Fragment() {
     /**
      * Mounts [backend]'s own settings pane in the container below the selector.
      *
-     * The pane is a Fragment packaged in the backend's `.cgp`; it is loaded by that plugin's
+     * The pane is a Fragment packaged in the backend's `.aip`; it is loaded by that plugin's
      * classloader (see [BackendFragmentFactory]) and inflates against that plugin's resources, so
      * nothing about the provider is known here beyond the class name it declared.
      */

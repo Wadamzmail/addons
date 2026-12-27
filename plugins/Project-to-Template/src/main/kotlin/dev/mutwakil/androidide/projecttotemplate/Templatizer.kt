@@ -7,7 +7,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 /**
- * Turns an Android Studio project into a Code on the Go (.cgt) template
+ * Turns an Android Studio project into a Code on the Go (.ait) template
  * bundle by substituting concrete values (versions, package name, app name,
  * SDK levels, Java compatibility levels) with Pebble tokens (${{ TOKEN }}),
  * then writing templates.json and template/template.json alongside a
@@ -658,7 +658,7 @@ private const val THUMB_PNG_B64 =
 data class ConversionResult(
     val outputDir: File,
     val templateDir: File,
-    val cgtFile: File?,
+    val aitFile: File?,
     val report: Report,
     val languages: Set<String>,
     /** The templatized project directory (project files + template/), or null for a dry run. */
@@ -680,7 +680,7 @@ internal fun sanitizeTemplateName(name: String): String =
 /**
  * Full pipeline: copies [projectDir] into a new bundle next to it, templatizes
  * the copy, writes templates.json / template/template.json / thumb.png, and
- * (unless [dryRun]) zips the bundle into a .cgt file.
+ * (unless [dryRun]) zips the bundle into a .ait file.
  */
 fun createTemplateBundle(
     projectDir: File,
@@ -692,10 +692,10 @@ fun createTemplateBundle(
 ): ConversionResult {
     val report = Report(onLine)
     // The template name is user-typed; use a path-safe form for every filesystem
-    // path (bundle subdir, templates.json "path", .cgt filename) so it can't
+    // path (bundle subdir, templates.json "path", .ait filename) so it can't
     // escape outputDir. The original name is kept only for display metadata below.
     val safeName = sanitizeTemplateName(templateName)
-    val outputDir = File(projectDir.parentFile, "${projectDir.name}-cgt")
+    val outputDir = File(projectDir.parentFile, "${projectDir.name}-ait")
     val dest = File(outputDir, safeName)
 
     // build/ is regenerated on the consuming side and cleanupBuildDirs would
@@ -705,7 +705,7 @@ fun createTemplateBundle(
 
     if (dryRun) {
         // Preview against a disposable copy so a dry run never touches the real output path.
-        val tmpRoot = File.createTempFile("cgt-dryrun", "").apply { delete(); mkdirs() }
+        val tmpRoot = File.createTempFile("ait-dryrun", "").apply { delete(); mkdirs() }
         val tmpDest = File(tmpRoot, safeName)
         try {
             copyProject(projectDir, tmpDest, copyIgnore)
@@ -721,7 +721,7 @@ fun createTemplateBundle(
 
     // Wipe the whole output dir, not just dest/: it is reused across runs and
     // then zipped wholesale, so a leftover subtree from a previous template name
-    // would otherwise be bundled into this run's .cgt.
+    // would otherwise be bundled into this run's .ait.
     if (outputDir.exists()) {
         report.remove("$outputDir")
         outputDir.deleteRecursively()
@@ -752,11 +752,11 @@ fun createTemplateBundle(
     thumbPng.writeBytes(Base64.getDecoder().decode(THUMB_PNG_B64))
     report.ok("$thumbPng (generic thumbnail, replace with an app-specific one if desired)")
 
-    val cgtFile = File(outputDir.parentFile, "$safeName.cgt")
-    zipDirectory(outputDir, cgtFile)
-    report.ok("$cgtFile")
+    val aitFile = File(outputDir.parentFile, "$safeName.ait")
+    zipDirectory(outputDir, aitFile)
+    report.ok("$aitFile")
 
-    return ConversionResult(outputDir, templateDir, cgtFile, report, languages, dest)
+    return ConversionResult(outputDir, templateDir, aitFile, report, languages, dest)
 }
 
 /** Zips the contents of [sourceDir] (not the directory itself) into [destZip], storing only files at max compression. */

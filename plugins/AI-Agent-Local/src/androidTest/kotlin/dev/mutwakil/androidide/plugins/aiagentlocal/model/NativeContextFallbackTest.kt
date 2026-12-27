@@ -28,7 +28,7 @@ class NativeContextFallbackTest {
 
     @Before
     fun copyModelOutOfAssets() {
-        // llama.cpp opens a filesystem path; the model ships in the test APK, never in the .cgp.
+        // llama.cpp opens a filesystem path; the model ships in the test APK, never in the .aip.
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         model = File(instrumentation.targetContext.cacheDir, MODEL_ASSET)
         instrumentation.context.assets.open(MODEL_ASSET).use { input ->

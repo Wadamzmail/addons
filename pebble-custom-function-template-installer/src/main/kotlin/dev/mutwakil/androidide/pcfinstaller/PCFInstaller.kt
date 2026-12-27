@@ -66,7 +66,7 @@ class PCFInstaller : IPlugin {
         val ASSETS_PCFBUILDER = "templates/PCFBuilder"
 
         return runCatching {
-            var cgtBuilder = templateService!!.createTemplateBuilder(PCFBUILDER_NAME)
+            var aitBuilder = templateService!!.createTemplateBuilder(PCFBUILDER_NAME)
                 .description("Build extensions.jar to support Pebble Custom Functions")
                 .showPackageNameOption()
                 .showLanguageOption()
@@ -78,13 +78,13 @@ class PCFInstaller : IPlugin {
 
             for (assetFile in listBundledAssetFiles(ASSETS_PCFBUILDER)) {
                 if (assetFile.startsWith("template/")) continue
-                cgtBuilder = cgtBuilder.addStaticFromAssets(assetFile, "$ASSETS_PCFBUILDER/$assetFile", context)
+                aitBuilder = aitBuilder.addStaticFromAssets(assetFile, "$ASSETS_PCFBUILDER/$assetFile", context)
             }
 
-            val cgtBuilderFile = cgtBuilder.build(context.resources.getPluginDirectory())
-            templateService!!.registerTemplate(cgtBuilderFile)
+            val aitBuilderFile = aitBuilder.build(context.resources.getPluginDirectory())
+            templateService!!.registerTemplate(aitBuilderFile)
             Log.i(TAG, "PCFBuilder template registered")
-            cgtBuilderFile
+            aitBuilderFile
         }.onFailure {
             Log.e(TAG, "Failed to register PCFBuilder template", it)
         }.getOrNull()
@@ -95,7 +95,7 @@ class PCFInstaller : IPlugin {
         val ASSETS_PCFEXAMPLE = "templates/PCFExample"
 
         return runCatching {
-            var cgtExample = templateService!!.createTemplateBuilder(PCFEXAMPLE_NAME)
+            var aitExample = templateService!!.createTemplateBuilder(PCFEXAMPLE_NAME)
                 .description("Demonstrate Pebble Custom Functions")
                 .showPackageNameOption()
                 .showLanguageOption()
@@ -107,13 +107,13 @@ class PCFInstaller : IPlugin {
 
             for (assetFile in listBundledAssetFiles(ASSETS_PCFEXAMPLE)) {
                 if (assetFile.startsWith("template/")) continue
-                cgtExample = cgtExample.addStaticFromAssets(assetFile, "$ASSETS_PCFEXAMPLE/$assetFile", context)
+                aitExample = aitExample.addStaticFromAssets(assetFile, "$ASSETS_PCFEXAMPLE/$assetFile", context)
             }
 
-            val cgtExampleFile = cgtExample.build(context.resources.getPluginDirectory())
-            templateService!!.registerTemplate(cgtExampleFile)
+            val aitExampleFile = aitExample.build(context.resources.getPluginDirectory())
+            templateService!!.registerTemplate(aitExampleFile)
             Log.i(TAG, "PCFExample template registered")
-            cgtExampleFile
+            aitExampleFile
         }.onFailure {
             Log.e(TAG, "Failed to register PCFExample template", it)
         }.getOrNull()

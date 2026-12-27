@@ -43,7 +43,7 @@ android {
         viewBinding = true
     }
 
-    // Keep the bundled on-device Compose toolchain archive uncompressed inside the .cgp.
+    // Keep the bundled on-device Compose toolchain archive uncompressed inside the .aip.
     androidResources {
         noCompress += "zip"
     }
@@ -74,7 +74,7 @@ dependencies {
     // the stable plugin-api contract — never host-internal modules.
     compileOnly(files("../../libs/plugin-api.jar"))
 
-    // Compose is BUNDLED into the .cgp because the host no longer ships it after extraction.
+    // Compose is BUNDLED into the .aip because the host no longer ships it after extraction.
     val composeBom = platform("androidx.compose:compose-bom:2024.02.00")
     implementation(composeBom)
     implementation("androidx.compose.ui:ui")

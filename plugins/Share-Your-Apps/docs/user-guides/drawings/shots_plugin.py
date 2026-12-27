@@ -8,7 +8,7 @@ shot('P01', 'Installing the plugin', "Code On The Go's Addons Manager, installin
     android_dialog('Install plugin?', 'Share Your Apps 1.0.0<br>dev.mutwakil.androidide.shareyourapps<br><br>Shares the apps you build with people nearby, over Wi-Fi or a hotspot.',
                    [('Cancel', None), ('Install', 1)], note="Code On The Go draws this: replace with a real screenshot."),
     [(1, 'Install the plugin.')],
-    'In Code On The Go, open the Addons Manager, and choose the Share Your Apps .cgp file. Capture the screen that asks to install it.', real=True)
+    'In Code On The Go, open the Addons Manager, and choose the Share Your Apps .aip file. Capture the screen that asks to install it.', real=True)
 shot('P02', 'Your store', 'The Store section',
     plugin_screen(section('Store'),
         co(1, label('Store name') + field('Top Android apps')),

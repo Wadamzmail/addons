@@ -38,7 +38,7 @@ line as raw text.
   works for every package name, and a mismatch fails when the library loads rather than at
   the first call.
 - **`arm64-v8a` only**, because that is what the NDK-Installer plugin's toolchain targets.
-- **The skeleton is the built-in Empty Activity** from `core.cgt`, plus the
+- **The skeleton is the built-in Empty Activity** from `core.ait`, plus the
   `externalNativeBuild` block and `src/main/cpp/`.
 
 ## Build and test

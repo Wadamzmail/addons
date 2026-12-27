@@ -43,7 +43,7 @@ From a checkout of this folder (with `libs/plugin-api.jar` and `libs/gradle-plug
 ./gradlew assemblePlugin
 ```
 
-The installable artifact is written to `build/plugin/pcfinstaller.cgp`.
+The installable artifact is written to `build/plugin/pcfinstaller.aip`.
 
 ---
 

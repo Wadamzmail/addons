@@ -35,8 +35,8 @@ under `$PREFIX/tmp/jvm-tools`, not into the project.
 
 ```sh
 cd plugins/JVM-Tools
-../../gradlew assemblePlugin        # build/plugin/jvm-tools.cgp
-../../gradlew assemblePluginDebug   # build/plugin/jvm-tools-debug.cgp
+../../gradlew assemblePlugin        # build/plugin/jvm-tools.aip
+../../gradlew assemblePluginDebug   # build/plugin/jvm-tools-debug.aip
 ../../gradlew testDebugUnitTest
 ```
 

@@ -25,7 +25,7 @@ Prerequisites: Android SDK (API 33+), JDK 21. Create `local.properties` with
 
 ```bash
 cd plugins/AI-Agent-Claude
-../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-claude.cgp
+../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-claude.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ../../gradlew testDebugUnitTest       # the JVM unit tests
 ```
@@ -118,7 +118,7 @@ one printable token, no whitespace or line breaks.
 
 Install **`ai-core` as well**; without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
-ai-core activate. Copy `build/plugin/ai-agent-claude.cgp` to the device, install
+ai-core activate. Copy `build/plugin/ai-agent-claude.aip` to the device, install
 via CodeOnTheGo's Plugin Manager, then restart the IDE.
 
 ## System prompt config

@@ -41,7 +41,7 @@
             android:value="dev.mutwakil.androidide.rainbowbrackets.RainbowBracketsPlugin" />
 
         <!-- Plugin Manager icons. Required for debug builds; release builds
-             skip this check. Paths are inside the .cgp (APK) zip — assets/
+             skip this check. Paths are inside the .aip (APK) zip — assets/
              entries land at exactly this path because the Android build
              system bundles assets verbatim. -->
         <meta-data

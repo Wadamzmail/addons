@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           ./scripts/build-plugins.sh --ref "$ANDROIDIDE_REF" --out dist
           ./scripts/build-templates.sh
-          ( cd dist && sha256sum *.cgp *.cgt > SHA256SUMS )
+          ( cd dist && sha256sum *.aip *.ait > SHA256SUMS )
 
       - name: Publish release
         env:
@@ -67,4 +67,4 @@ jobs:
           gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "AndroidIDE plugins ($TAG)" \
             --notes "Plugins and templates for AndroidIDE builds that include the plugin system. Debug-signed. Checksums in SHA256SUMS." \
-            dist/*.cgp dist/*.cgt dist/SHA256SUMS
+            dist/*.aip dist/*.ait dist/SHA256SUMS

@@ -18,7 +18,7 @@
             android:name="plugin.version"
             android:value="${pluginVersion}" />
 
-        <!-- Build provenance (ADFA-5256): the commit and commit-date this .cgp was
+        <!-- Build provenance (ADFA-5256): the commit and commit-date this .aip was
              built from. Both placeholders are always supplied by the plugin builder. -->
         <meta-data
             android:name="plugin.vcs_revision"
@@ -64,7 +64,7 @@
             android:name="plugin.sidebar_items"
             android:value="1" />
 
-        <!-- Plugin Manager icons (inside the .cgp at exactly these asset paths). -->
+        <!-- Plugin Manager icons (inside the .aip at exactly these asset paths). -->
         <meta-data
             android:name="plugin.icon_day"
             android:value="assets/icon_day.png" />

@@ -329,7 +329,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
         |
         +--&gt; IdeFileService.delete(ndk/)
         +--&gt; IdeFileService.delete(cmake/)
-        +--&gt; IdeTemplateService.unregisterTemplate("NDK.cgt")</div>
+        +--&gt; IdeTemplateService.unregisterTemplate("NDK.ait")</div>
 
   <h3>NDK installation</h3>
   <pre><code>private fun installNdk() {
@@ -418,7 +418,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
     <tr><td>Plugin API</td><td><code>compileOnly</code> via <code>libs/plugin-api.jar</code></td></tr>
     <tr><td>Coroutines</td><td><code>kotlinx-coroutines-core:1.9.0</code></td></tr>
     <tr><td>No-compress</td><td><code>.xz</code> files (preserves archive integrity)</td></tr>
-    <tr><td>Output format</td><td><code>.cgp</code> package</td></tr>
+    <tr><td>Output format</td><td><code>.aip</code> package</td></tr>
   </table>
 
   <h3>Generated project configuration</h3>
@@ -488,7 +488,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
   <h3>4.5 Template registration (<code>IdeTemplateService</code>)</h3>
   <p>
     The plugin uses the template service's builder API to assemble and register
-    a <code>.cgt</code> template package. The builder supports:
+    a <code>.ait</code> template package. The builder supports:
   </p>
   <ul>
     <li><code>description()</code> &mdash; sets the template description</li>
@@ -497,11 +497,11 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
     <li><code>thumbnailFromAssets()</code> &mdash; sets the template thumbnail</li>
     <li><code>addStaticFromAssets()</code> &mdash; registers template files from
         bundled assets</li>
-    <li><code>build()</code> &mdash; produces the <code>.cgt</code> package</li>
+    <li><code>build()</code> &mdash; produces the <code>.ait</code> package</li>
   </ul>
   <p>
     On deactivation, the template is unregistered via
-    <code>unregisterTemplate("NDK.cgt")</code>.
+    <code>unregisterTemplate("NDK.ait")</code>.
   </p>
 
   <h3>4.6 Services consumed</h3>
@@ -593,7 +593,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
   <h3>Building</h3>
   <pre><code>./gradlew :NDK-Installer:assemblePluginDebug</code></pre>
   <p>
-    This produces a <code>.cgp</code> plugin package under
+    This produces a <code>.aip</code> plugin package under
     <code>plugins/NDK-Installer/build/outputs/</code>. The build configuration
     sets <code>noCompress += listOf("xz")</code> to prevent the Android asset
     system from re-compressing the archive.
@@ -602,7 +602,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
   <h3>Installation</h3>
   <ol>
     <li>Open Code on the Go's plugin manager.</li>
-    <li>Import the <code>.cgp</code> file.</li>
+    <li>Import the <code>.aip</code> file.</li>
     <li>The IDE discovers <code>NdkInstallerPlugin</code> via the manifest
         metadata and activates it automatically.</li>
     <li>The NDK and CMake binaries are extracted in the background &mdash;

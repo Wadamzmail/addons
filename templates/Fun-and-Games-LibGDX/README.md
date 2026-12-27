@@ -13,7 +13,7 @@ They are ports of the jMonkeyEngine games in [`../Fun-and-Games-JME`](../Fun-and
 
 ## How it works
 
-There is no code. The bundle is a `.cgt` file: a zip of the three directories plus
+There is no code. The bundle is a `.ait` file: a zip of the three directories plus
 `templates.json`, which Code on the Go reads directly. Install it under **Preferences →
 Extensions Manager → Templates** with the **+** button, and the three templates appear in
 **New Project**. Nothing to enable, no permissions.
@@ -77,11 +77,11 @@ A hardware keyboard also works (arrow keys, space, WASD).
 
 ## Building
 
-The `.cgt` is **never committed**. The publish workflow generates it. To build one locally:
+The `.ait` is **never committed**. The publish workflow generates it. To build one locally:
 
 ```sh
 ./scripts/build-templates.sh Fun-and-Games-LibGDX
-unzip -l dist/fun-and-games-libgdx.cgt
+unzip -l dist/fun-and-games-libgdx.ait
 ```
 
 See [`../README.md`](../README.md) for authoring guidance and the format reference.

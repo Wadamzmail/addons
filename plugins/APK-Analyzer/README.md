@@ -107,11 +107,11 @@ The plugin demonstrates usage of all available IDE services:
 ```
 
 ### Build Output
-- Release: `build/plugin/sample-plugin.cgp`
-- Debug: `build/plugin/sample-plugin-debug.cgp`
+- Release: `build/plugin/sample-plugin.aip`
+- Debug: `build/plugin/sample-plugin-debug.aip`
 
 ### Installation
-1. Copy the `.cgp` file to Code on the Go's plugins directory
+1. Copy the `.aip` file to Code on the Go's plugins directory
 2. Restart the IDE or use the plugin manager to reload
 3. The plugin will be automatically loaded and activated
 

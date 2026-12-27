@@ -17,7 +17,7 @@ Prerequisites: Android SDK (API 33+), JDK 21. Create `local.properties` with
 
 ```bash
 cd plugins/AI-Agent-Gemini
-../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-gemini.cgp
+../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-gemini.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ```
 
@@ -40,7 +40,7 @@ re-encrypted here.
 
 Install **`ai-core` as well** — without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
-ai-core activate. Copy `build/plugin/ai-agent-gemini.cgp` to the device, install
+ai-core activate. Copy `build/plugin/ai-agent-gemini.aip` to the device, install
 via CodeOnTheGo's Plugin Manager, then restart the IDE.
 
 ## Cross-plugin contract

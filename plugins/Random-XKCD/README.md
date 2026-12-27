@@ -41,7 +41,7 @@ The tutorial covers the plugin in 7 steps:
 ./gradlew assemblePlugin
 ```
 
-Produces `build/plugin/random-xkcd.cgp` — the bundle you sideload
+Produces `build/plugin/random-xkcd.aip` — the bundle you sideload
 into Code on the Go via **Preferences → Plugin Manager → +**.
 
 ## Source layout

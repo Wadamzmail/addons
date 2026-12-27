@@ -430,7 +430,7 @@
     <tr><td>ProGuard</td><td>Disabled (<code>isMinifyEnabled = false</code>)</td></tr>
     <tr><td>Plugin API</td><td><code>compileOnly</code> via <code>libs/plugin-api.jar</code></td></tr>
     <tr><td>JSON library</td><td>Gson 2.10.1</td></tr>
-    <tr><td>Output format</td><td><code>.cgp</code> package</td></tr>
+    <tr><td>Output format</td><td><code>.aip</code> package</td></tr>
   </table>
 </section>
 
@@ -514,7 +514,7 @@
   <p>
     <code>SnippetManagerFragment</code> uses <code>PluginFragmentHelper</code>
     to obtain a plugin-scoped <code>LayoutInflater</code> (required for
-    resolving resources bundled inside the <code>.cgp</code> package) and to
+    resolving resources bundled inside the <code>.aip</code> package) and to
     access the service registry from within the fragment.
   </p>
 
@@ -562,14 +562,14 @@
   <h3>Building</h3>
   <pre><code>./gradlew :Favorite-Snippets:assemblePluginDebug</code></pre>
   <p>
-    This produces a <code>.cgp</code> plugin package under
+    This produces a <code>.aip</code> plugin package under
     <code>plugins/Favorite-Snippets/build/outputs/</code>.
   </p>
 
   <h3>Installation</h3>
   <ol>
     <li>Open Code on the Go's plugin manager.</li>
-    <li>Import the <code>.cgp</code> file.</li>
+    <li>Import the <code>.aip</code> file.</li>
     <li>The IDE discovers <code>SnippetsPlugin</code> via the manifest metadata
         and activates it automatically.</li>
     <li>Open any project &mdash; four default Java snippets are bootstrapped

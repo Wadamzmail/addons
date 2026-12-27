@@ -18,7 +18,7 @@
             android:name="plugin.version"
             android:value="${pluginVersion}" />
 
-        <!-- Build provenance (ADFA-5256): the commit and commit-date this .cgp was built from. -->
+        <!-- Build provenance (ADFA-5256): the commit and commit-date this .aip was built from. -->
         <meta-data
             android:name="plugin.vcs_revision"
             android:value="${pluginVcsRevision}" />

@@ -1,8 +1,8 @@
 # Project to Template
 
-A [Code on the Go](https://github.com/appdevforall/CodeOnTheGo) plugin (`.cgp`)
+A [Code on the Go](https://github.com/appdevforall/CodeOnTheGo) plugin (`.aip`)
 that converts the Android project currently open in the IDE into a Code On The
-Go (`.cgt`) template bundle — driven entirely from a tab inside the IDE, with an
+Go (`.ait`) template bundle — driven entirely from a tab inside the IDE, with an
 option to install the result straight into the New Project template picker. The
 original project directory is never modified: the plugin copies it into a new
 bundle directory next to it and templatizes the copy.
@@ -30,7 +30,7 @@ name is entered. Tapping it runs the pipeline on a background thread and streams
 a live log (`[OK]` / `[SKIP]` / `[REMOVED]` / `[REVIEW]`), followed by a summary
 with the output paths. On a real (non-dry-run) conversion, an **Install
 Template** button then appears below the log — so you can review the log first —
-and tapping it registers the `.cgt` directly with the IDE via
+and tapping it registers the `.ait` directly with the IDE via
 `IdeTemplateService`, so it shows up immediately in the New Project template
 picker.
 
@@ -38,7 +38,7 @@ picker.
 
 For each run, it:
 
-1. Creates a new output directory (`<project-dir>-cgt`, next to the project).
+1. Creates a new output directory (`<project-dir>-ait`, next to the project).
 2. Copies the project into a subdirectory named after the template name,
    skipping `.git`, `.gradle`, `.cg`, `.idea`, `.claude`, `.androidide`, and
    `release.properties`.
@@ -53,8 +53,8 @@ For each run, it:
 5. Adds a `template/` directory containing `template.json` (the parameter/
    metadata schema) and a placeholder `thumb.png` (replace with a real
    thumbnail before shipping).
-6. Zips the output directory into a `<template-name>.cgt` file next to it.
-7. If the user opts in, registers that `.cgt` with the IDE via
+6. Zips the output directory into a `<template-name>.ait` file next to it.
+7. If the user opts in, registers that `.ait` with the IDE via
    `IdeTemplateService.registerTemplate(...)`.
 
 Both Kotlin DSL (`build.gradle.kts`) and Groovy DSL (`build.gradle`) projects
@@ -73,7 +73,7 @@ followed by one, so the quote itself isn't eaten.
 
 - `Templatizer.kt` — the substitution pipeline, pure `java.io.File` logic with
   no dependency on the plugin API (easy to reason about and test in isolation),
-  plus the `.cgt` bundle writer/zipper.
+  plus the `.ait` bundle writer/zipper.
 - `ProjectToTemplatePlugin.kt` — the `IPlugin` entry point: registers the
   sidebar item and the main editor tab, and provides in-IDE tooltip help.
 - `fragments/ProjectToTemplateFragment.kt` — the tab's UI: the input form,
@@ -90,15 +90,15 @@ its own copies. See the repo `CLAUDE.md` for the monorepo conventions.
 From this directory, using the repo-root Gradle wrapper:
 
 ```
-../gradlew assemblePlugin        # release .cgp -> build/plugin/project-to-template.cgp
-../gradlew assemblePluginDebug   # debug .cgp   -> build/plugin/project-to-template-debug.cgp
+../gradlew assemblePlugin        # release .aip -> build/plugin/project-to-template.aip
+../gradlew assemblePluginDebug   # debug .aip   -> build/plugin/project-to-template-debug.aip
 ```
 
-Install the resulting `.cgp` through Code on the Go's Plugin Manager. A
+Install the resulting `.aip` through Code on the Go's Plugin Manager. A
 `local.properties` with `sdk.dir=<Android SDK path>` is required to build.
 
 ## Next steps
 
 After running a conversion, inspect the generated `.peb` files in the output
 bundle to confirm the substitutions and spacing look right, and replace the
-placeholder `thumb.png` before distributing the `.cgt` file.
+placeholder `thumb.png` before distributing the `.ait` file.

@@ -14,7 +14,7 @@ instant.
 
 The course ships as a ~110 MB ZIP that is **not committed to git**. The
 `downloadAssets` Gradle task fetches it from Learn AI Anywhere's Google Drive at
-build time, verifies a pinned MD5, and packs it into the `.cgp`. At runtime the
+build time, verifies a pinned MD5, and packs it into the `.aip`. At runtime the
 plugin:
 
 1. Extracts the bundle once into `getPluginDirectory()/course` and unpacks the
@@ -31,18 +31,18 @@ fullscreen video, then steps back through course history, then closes the
 screen; **rotation** restores page + scroll via `WebView.saveState`; HTML5
 **fullscreen video** is routed through `WebChromeClient`.
 
-No permissions are declared — the bundle is in the `.cgp`, extraction targets
+No permissions are declared — the bundle is in the `.aip`, extraction targets
 the plugin's own data dir, and everything renders offline.
 
 ## Build
 
 ```bash
 ../../gradlew downloadAssets      # fetches + verifies the ~110 MB course ZIP
-../../gradlew assemblePlugin      # -> build/plugin/ai-literacy-course.cgp (~119 MB)
+../../gradlew assemblePlugin      # -> build/plugin/ai-literacy-course.aip (~119 MB)
 ```
 
 `scripts/build-plugins.sh` runs `downloadAssets` automatically before
-`assemblePlugin`. Sideload the `.cgp` via **Preferences → Plugin Manager → +**.
+`assemblePlugin`. Sideload the `.aip` via **Preferences → Plugin Manager → +**.
 
 ## Source layout
 

@@ -154,5 +154,5 @@
       }
     }
   },
-  "$comment": "Version 2 (ADFA-6252) makes two changes section 10.5 forbids within a major version, which is why it is a new major published alongside v1 rather than over it. pluginId became addonId: the catalog carries four addon types and the name fitted one. sourceTarball left the required list: a template ships none, because its .cgt is plain text throughout and the download already is the source, while sourceUrl still names the directory. A v2 consumer must treat sourceTarball as optional. Everything else is as v1, and v1 keeps being published unchanged for fielded app builds that cannot be updated."
+  "$comment": "Version 2 (ADFA-6252) makes two changes section 10.5 forbids within a major version, which is why it is a new major published alongside v1 rather than over it. pluginId became addonId: the catalog carries four addon types and the name fitted one. sourceTarball left the required list: a template ships none, because its .ait is plain text throughout and the download already is the source, while sourceUrl still names the directory. A v2 consumer must treat sourceTarball as optional. Everything else is as v1, and v1 keeps being published unchanged for fielded app builds that cannot be updated."
 }

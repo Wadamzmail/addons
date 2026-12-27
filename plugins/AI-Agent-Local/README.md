@@ -18,7 +18,7 @@ root:
 
 ```bash
 cd plugins/AI-Agent-Local
-../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-local.cgp
+../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-local.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ```
 
@@ -47,7 +47,7 @@ submodule + NDK/CMake). Notes on the fork live in
 
 Install **`ai-core` as well** — without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
-ai-core activate. Copy `build/plugin/ai-agent-local.cgp` to the device, install
+ai-core activate. Copy `build/plugin/ai-agent-local.aip` to the device, install
 via CodeOnTheGo's Plugin Manager, then restart the IDE.
 
 The model file itself is chosen in **AI Core → Agent settings**; this backend

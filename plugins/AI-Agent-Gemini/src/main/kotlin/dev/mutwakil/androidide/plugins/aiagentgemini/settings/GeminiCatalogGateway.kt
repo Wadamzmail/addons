@@ -35,7 +35,7 @@ interface GeminiCatalogGateway {
 /**
  * [GeminiCatalogGateway] over this plugin's own [GeminiBackend].
  *
- * A plain call: the backend and the settings that configure it now ship in the same `.cgp`, so the
+ * A plain call: the backend and the settings that configure it now ship in the same `.aip`, so the
  * types are the same types. This replaces a reflective lookup through AI Core's registry that
  * could only fail at runtime, and only on a device.
  *

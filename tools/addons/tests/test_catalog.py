@@ -45,7 +45,7 @@ def make(tmp_path: Path, build_extra: str = "") -> Path:
     (addon / "addon.json").write_text(json.dumps(METADATA))
     dist = tmp_path / "dist"
     dist.mkdir()
-    (dist / "keystore-generator.cgp").write_bytes(b"cgp")
+    (dist / "keystore-generator.aip").write_bytes(b"aip")
     (dist / "keystore-generator-src.tar.gz").write_bytes(b"tar")
     (tmp_path / "site").mkdir()
     copy_schemas(tmp_path / "site")
@@ -62,7 +62,7 @@ def test_builds_a_valid_entry(tmp_path):
     assert entry["name"] == "Keystore Generator"
     assert entry["addonId"] == "dev.mutwakil.androidide.keygen.plugin"
     assert entry["version"] == "1.0.0"
-    assert entry["download"]["url"].endswith("/dl/keystore-generator.cgp")
+    assert entry["download"]["url"].endswith("/dl/keystore-generator.aip")
     assert entry["download"]["size"] == 3
     assert len(entry["download"]["sha256"]) == 64
     # a plugin still ships one; only a template omits it
@@ -89,7 +89,7 @@ def make_template(tmp_path: Path, with_tarball: bool = False) -> Path:
     (addon / "addon.json").write_text(json.dumps(TEMPLATE_METADATA))
     dist = tmp_path / "dist"
     dist.mkdir(exist_ok=True)
-    (dist / "flutter-starter-kit.cgt").write_bytes(b"cgt")
+    (dist / "flutter-starter-kit.ait").write_bytes(b"ait")
     if with_tarball:
         (dist / "flutter-starter-kit-src.tar.gz").write_bytes(b"tar")
     site = tmp_path / "site"
@@ -98,7 +98,7 @@ def make_template(tmp_path: Path, with_tarball: bool = False) -> Path:
     return dist
 
 
-def test_a_template_entry_downloads_a_cgt(tmp_path):
+def test_a_template_entry_downloads_a_ait(tmp_path):
     dist = make_template(tmp_path)
     entry = catalog.build(tmp_path, dist)["addons"][0]
     assert entry["type"] == "template"
@@ -108,11 +108,11 @@ def test_a_template_entry_downloads_a_cgt(tmp_path):
     assert entry["addonId"] == "dev.mutwakil.androidide.flutterstarterkit"
     assert entry["version"] == "1.0.0"
     assert entry["minAppVersion"] == "26.38"
-    assert entry["download"]["url"].endswith("/dl/flutter-starter-kit.cgt")
+    assert entry["download"]["url"].endswith("/dl/flutter-starter-kit.ait")
 
 
 def test_a_template_entry_omits_the_source_tarball(tmp_path):
-    """The .cgt is plain text, so it is its own source (ADFA-6252).
+    """The .ait is plain text, so it is its own source (ADFA-6252).
 
     The schema must also accept the omission, which catalog.build() validates,
     so this covers site/catalog.schema.json as much as catalog.py.
@@ -130,10 +130,10 @@ def test_a_template_does_not_need_a_tarball_in_dist(tmp_path):
     catalog.build(tmp_path, dist)          # must not raise
 
 
-def test_a_missing_cgt_still_stops_the_build(tmp_path):
+def test_a_missing_ait_still_stops_the_build(tmp_path):
     dist = make_template(tmp_path)
-    (dist / "flutter-starter-kit.cgt").unlink()
-    with pytest.raises(RuntimeError, match="flutter-starter-kit.cgt"):
+    (dist / "flutter-starter-kit.ait").unlink()
+    with pytest.raises(RuntimeError, match="flutter-starter-kit.ait"):
         catalog.build(tmp_path, dist)
 
 
@@ -151,8 +151,8 @@ def test_a_bad_version_stops_the_build(tmp_path):
 
 def test_a_missing_artifact_stops_the_build(tmp_path):
     dist = make(tmp_path)
-    (dist / "keystore-generator.cgp").unlink()
-    with pytest.raises(RuntimeError, match="keystore-generator.cgp"):
+    (dist / "keystore-generator.aip").unlink()
+    with pytest.raises(RuntimeError, match="keystore-generator.aip"):
         catalog.build(tmp_path, dist)
 
 
@@ -163,7 +163,7 @@ def test_urls_use_the_base_they_are_published_under(tmp_path):
     entry = doc["addons"][0]
     for field in ("iconUrl", "pageUrl"):
         assert entry[field].startswith("https://addons.appdevforall.org/staging/run-7/")
-    assert entry["download"]["url"].endswith("/staging/run-7/dl/keystore-generator.cgp")
+    assert entry["download"]["url"].endswith("/staging/run-7/dl/keystore-generator.aip")
     assert entry["sourceTarball"]["url"].endswith(
         "/staging/run-7/src/keystore-generator-src.tar.gz")
 

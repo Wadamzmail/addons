@@ -19,7 +19,7 @@ no permissions, makes no network calls, and reads no files.
 
 ```sh
 cd Rainbow-Brackets
-./gradlew assemblePlugin        # release .cgp -> build/plugin/rainbow-brackets.cgp
+./gradlew assemblePlugin        # release .aip -> build/plugin/rainbow-brackets.aip
 ```
 
 The plugin compiles against `../libs/plugin-api.jar`. If the `EditorDecorationProvider` API

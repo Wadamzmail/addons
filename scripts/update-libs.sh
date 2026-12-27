@@ -130,7 +130,7 @@ for jar in plugin-api gradle-plugin common eventbus-events; do
     printf "  %-20s %s\n" "${jar}.jar" "$(du -h "$LIBS_DIR/${jar}.jar" | cut -f1)"
 done
 
-# The plugin builder records this in each .cgp's assets/cgp-build.properties as
+# The plugin builder records this in each .aip's assets/aip-build.properties as
 # libs_revision. It cannot resolve the value itself -- the AndroidIDE checkout is
 # outside the plugin build -- so without this a released plugin's own revision does
 # not identify the plugin-api/gradle-plugin jars it was compiled against.

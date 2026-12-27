@@ -123,4 +123,4 @@ jobs:
           target_commitish: ${{ steps.commit.outputs.head_sha }}
           body: Built against AndroidIDE@${{ steps.commit.outputs.androidide_sha }}.
           fail_on_unmatched_files: true
-          files: 'plugins/*/build/plugin/*.cgp'
+          files: 'plugins/*/build/plugin/*.aip'

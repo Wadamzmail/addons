@@ -62,7 +62,7 @@
             android:name="plugin.build_timestamp"
             android:value="${pluginBuildTimestamp}" />
 
-        <!-- Plugin Manager icons. Paths are inside the .cgp (APK) zip. -->
+        <!-- Plugin Manager icons. Paths are inside the .aip (APK) zip. -->
         <meta-data
             android:name="plugin.icon_day"
             android:value="assets/icon_day.png" />

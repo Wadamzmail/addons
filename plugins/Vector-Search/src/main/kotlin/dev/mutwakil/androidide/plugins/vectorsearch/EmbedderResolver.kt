@@ -67,7 +67,7 @@ object EmbedderResolver {
     /**
      * Resolves the embedder [service] should be asked for.
      *
-     * Every call across the plugin boundary is guarded: the backend object is another `.cgp`'s
+     * Every call across the plugin boundary is guarded: the backend object is another `.aip`'s
      * code, and a throwing accessor there must cost this plugin a search result rather than the
      * whole IDE's project-search request.
      *

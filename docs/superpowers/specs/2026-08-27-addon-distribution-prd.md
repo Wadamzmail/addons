@@ -17,7 +17,7 @@
 Code on the Go's addons are built in `plugin-examples` and delivered to users through two pieces of infrastructure that are both failing us:
 
 1. **GitHub Actions artifact storage**, which the build consumes so fast that the quota is exhausted within a couple of release runs.
-2. **A GreenGeeks WordPress host**, which serves every published `.cgp` and is unstable enough that downloads cannot be relied on.
+2. **A GreenGeeks WordPress host**, which serves every published `.aip` and is unstable enough that downloads cannot be relied on.
 
 This PRD defines the requirements for moving addon delivery to a Cloudflare R2 bucket (`addons`) that App Dev For All controls, eliminating the artifact-storage dependency entirely, and normalizing addon naming and repository organization so the ecosystem can grow beyond plugins to templates, snippets, and code actions.
 
@@ -27,7 +27,7 @@ This PRD defines the requirements for moving addon delivery to a Cloudflare R2 b
 
 ### 2.1 What exists today
 
-`plugin-examples` holds 31 independent Gradle projects, each producing a `.cgp` plugin installable through Code on the Go's Plugin Manager. A manually-triggered workflow rebuilds the shared libraries, builds every plugin, and copies the results to a directory on the GreenGeeks host. Users find and download plugins from a page on appdevforall.org.
+`plugin-examples` holds 31 independent Gradle projects, each producing a `.aip` plugin installable through Code on the Go's Plugin Manager. A manually-triggered workflow rebuilds the shared libraries, builds every plugin, and copies the results to a directory on the GreenGeeks host. Users find and download plugins from a page on appdevforall.org.
 
 ### 2.2 Measured problems
 
@@ -37,7 +37,7 @@ This PRD defines the requirements for moving addon delivery to a Cloudflare R2 b
 | **P02** | The per-plugin publish step re-downloads the complete bundle once for every plugin, to extract a single file from it — roughly **15 GB of transfer per run** to produce files that already existed moments earlier. Detailed below. |
 | **P03** | Three plugins account for about two-thirds of every payload, because they bundle large assets fetched at build time. |
 | **P04** | Published downloads depend on a WordPress host outside our control, reached over SSH with long-lived credentials. |
-| **P05** | Addon names have drifted. The same plugin can carry one name in its directory, another in the Plugin Manager, a third in its `.cgp` filename, and a fourth in its documentation page. Directory names mix conventions; one plugin hardcodes a version the build is supposed to inject. |
+| **P05** | Addon names have drifted. The same plugin can carry one name in its directory, another in the Plugin Manager, a third in its `.aip` filename, and a fourth in its documentation page. Directory names mix conventions; one plugin hardcodes a version the build is supposed to inject. |
 | **P06** | All 31 plugins sit at the repository root, leaving no room for the other addon types that are coming. |
 | **P07** | **No addon's source is independently obtainable or buildable.** Every addon depends on a shared `libs/` directory one level up, so a single addon directory is not a standalone project — a user who wants to read, build, or modify one must clone the entire repository and infer the layout. Code on the Go is AGPL v3; publishing usable source alongside each binary is the point, not a bonus. |
 
@@ -45,9 +45,9 @@ This PRD defines the requirements for moving addon delivery to a Cloudflare R2 b
 
 **Where:** `.github/workflows/build-plugins.yml`, the `publish` job, lines 116–147.
 
-The `build` job stages every `.cgp` into a directory and uploads all of them as a **single** artifact named `all-plugins-cgp` (lines 116–122). It then emits the plugin names as a JSON array (line 109) for the sole purpose of letting the next job fan out over them.
+The `build` job stages every `.aip` into a directory and uploads all of them as a **single** artifact named `all-plugins-aip` (lines 116–122). It then emits the plugin names as a JSON array (line 109) for the sole purpose of letting the next job fan out over them.
 
-The `publish` job declares a matrix with **one leg per plugin** (lines 130–133). Each leg runs exactly two steps: download `all-plugins-cgp` (lines 135–139), then upload one file out of it under that plugin's own name (lines 141–147).
+The `publish` job declares a matrix with **one leg per plugin** (lines 130–133). Each leg runs exactly two steps: download `all-plugins-aip` (lines 135–139), then upload one file out of it under that plugin's own name (lines 141–147).
 
 **Why roughly thirty times over.** The matrix width equals the number of plugins built — 29 in the most recent release. `actions/download-artifact` cannot retrieve a single file from a multi-file artifact; it fetches the whole thing. So all 29 legs each pull the complete ~530 MB bundle in order to extract one file from it:
 

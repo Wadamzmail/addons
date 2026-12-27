@@ -5,12 +5,12 @@
 **/*.iml
 **/.DS_Store
 **/*.keystore
-**/*.cgp
+**/*.aip
 # Template bundles and their provenance record are generated, never committed
 # (ADFA-6252). Each template addon also ignores its own, but keep the repo-wide
-# rule beside *.cgp so a stray one anywhere cannot be added by accident.
-**/*.cgt
-**/cgt-build.properties
+# rule beside *.aip so a stray one anywhere cannot be added by accident.
+**/*.ait
+**/ait-build.properties
 # Where the publish and build workflows stage artifacts
 dist/
 **/release.properties

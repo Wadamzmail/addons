@@ -291,7 +291,7 @@ def build(root: Path, addon: Path, out: Path,
     unpack the archive and build it: the shared jars are copied in, the Gradle
     wrapper is copied in, ../libs/ references are flattened, and BUILDING.md
     says to run assemblePlugin. A template has no project to open and no
-    compiler to run, and its .cgt is plain text throughout, so the published
+    compiler to run, and its .ait is plain text throughout, so the published
     download already is its source. The catalog omits sourceTarball for it and
     the gallery card drops the Source link.
     """

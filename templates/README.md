@@ -1,7 +1,7 @@
 # Project templates
 
 A template adds an entry to the **New Project** screen in Code on the Go. It ships as a
-`.cgt` file: a ZIP holding one or more project skeletons and their metadata. The IDE reads it
+`.ait` file: a ZIP holding one or more project skeletons and their metadata. The IDE reads it
 directly.
 
 A template is not a plugin. It runs no code. It has no `build.gradle.kts`, no
@@ -19,7 +19,7 @@ gallery page, both icons, and thumbnails. Every rule in Part 1 is visible in it.
 It is to a template what `plugins/Random-XKCD/` is to a plugin — the thing to copy, and the
 thing a reviewer compares your submission against.
 
-For a larger example, `core.cgt` in the `dev-assets` repository holds the nine built-in
+For a larger example, `core.ait` in the `dev-assets` repository holds the nine built-in
 Android templates. It exercises parts of the format the Flutter bundle does not: the language
 chooser, user-supplied parameters, and placeholders in directory names.
 
@@ -46,7 +46,7 @@ templates/My-Templates/
     └── ... your project skeleton ...
 ```
 
-The first five files describe your addon to the gallery. They stay out of the `.cgt`. The
+The first five files describe your addon to the gallery. They stay out of the `.ait`. The
 archive holds `templates.json` and the directories it names, and nothing else — the build
 takes its file list from `templates.json`, so a file you do not list is never shipped.
 
@@ -217,7 +217,7 @@ written as `YY.ww`. 26.36 is the first release with the Extensions Manager, so n
 go lower.
 
 Your gallery card shows **Download** and **Details**. It has no **Source** link, because a
-template ships no source tarball — the `.cgt` is plain text throughout, so the download
+template ships no source tarball — the `.ait` is plain text throughout, so the download
 already is the source. The card's Details page links back to your directory in this
 repository.
 
@@ -247,11 +247,11 @@ on every pull request. Treat its output as the authority.
 
 ```sh
 ./scripts/build-templates.sh My-Templates
-unzip -l dist/my-templates.cgt
+unzip -l dist/my-templates.ait
 ```
 
 This is the same script the publish workflow runs, so a local build and a published one agree.
-It calls `scripts/build-cgt.sh`, which takes the file list from `templates.json`, pins every
+It calls `scripts/build-ait.sh`, which takes the file list from `templates.json`, pins every
 mtime, and writes a stored, sorted archive. With no name it builds every template. A template
 needs no Code on the Go jars and no Gradle.
 
@@ -262,10 +262,10 @@ your HTML page and your icons are **not** in the listing.
 If `find` reports a missing path, `templates.json` names a directory that does not exist.
 Fix the spelling. The IDE would skip it in silence.
 
-The published `.cgt` also carries `cgt-build.properties` at the root, which the Action writes.
+The published `.ait` also carries `ait-build.properties` at the root, which the Action writes.
 It records the commit the bundle was built from. Your local build does not produce it.
 
-**Never commit the `.cgt`.** The Action builds it on publication. Add `*.cgt` to your
+**Never commit the `.ait`.** The Action builds it on publication. Add `*.ait` to your
 `.gitignore`.
 
 ## 12. Test it on a device
@@ -276,13 +276,13 @@ generation**, on the device, and nowhere earlier.
 
 ### Install the bundle
 
-1. Copy the `.cgt` onto the device — `adb push out/my-templates.cgt /sdcard/Download/` is
+1. Copy the `.ait` onto the device — `adb push out/my-templates.ait /sdcard/Download/` is
    enough.
 2. In Code on the Go, open **Preferences → Extensions Manager**. The screen is titled
    **Plugins & Templates**.
 3. Switch to the **Templates** tab.
 4. Tap the **+** button, bottom right. The system file picker opens.
-5. Browse to your `.cgt` and select it. The picker starts in `CodeOnTheGoProjects`, so use its
+5. Browse to your `.ait` and select it. The picker starts in `CodeOnTheGoProjects`, so use its
    drawer to reach Downloads.
 6. A dialog headed **Install Template Collection** lists every template in the bundle. Tap
    **Install**.
@@ -378,12 +378,12 @@ there and refused in the other file. Quote every key and both stay valid.
 
 ## Build provenance
 
-Every published `.cgt` records the commit it was built from, in `cgt-build.properties` at the
+Every published `.ait` records the commit it was built from, in `ait-build.properties` at the
 archive root. You do not write this file. The publish workflow generates it, adds it to the
 archive, and it is gitignored.
 
 ```sh
-unzip -p flutter-starter-kit.cgt cgt-build.properties
+unzip -p flutter-starter-kit.ait ait-build.properties
 ```
 
 ```properties
@@ -401,8 +401,8 @@ The gallery serves one URL per addon and overwrites it on each publish. Without 
 "version 1.0.0" names every build that version number ever had, and a bug report cannot be
 tied to the source that produced it. With it, any published bundle traces back to one commit.
 
-`scripts/verify-provenance.sh` asserts the record after each build. A `.cgt` with no
-`cgt-build.properties`, or missing a key, fails the run.
+`scripts/verify-provenance.sh` asserts the record after each build. A `.ait` with no
+`ait-build.properties`, or missing a key, fails the run.
 
 ### What it asks of you
 
@@ -411,7 +411,7 @@ one archive, byte for byte.
 
 | Rule | Why |
 |---|---|
-| Never commit a `.cgt` | The Action builds it. A committed one goes stale and nobody notices |
+| Never commit a `.ait` | The Action builds it. A committed one goes stale and nobody notices |
 | Keep everything in the bundle plain text | A binary that changes on every build breaks determinism. The images are the deliberate exception |
 
 Two values in the record are warnings rather than failures, and you will see both locally:
@@ -442,7 +442,7 @@ icons are PNG.
 
 ---
 
-# Part 2 — The `.cgt` format
+# Part 2 — The `.ait` format
 
 The format has no written specification. This part records what the code does.
 
@@ -450,16 +450,16 @@ The format has no written specification. This part records what the code does.
 |---|---|
 | Format definition | `CodeOnTheGo/templates-impl/.../impl/zip/ZipTemplateConstants.kt` |
 | Project generator | `.../impl/zip/ZipTemplateReader.kt` and `.../impl/zip/ZipRecipeExecutor.kt` |
-| Extensions Manager reader | `CodeOnTheGo/app/.../templates/manager/parsing/CgtTemplateReader.kt` |
-| Programmatic builder | `CgtTemplateBuilder` in `libs/plugin-api.jar` |
+| Extensions Manager reader | `CodeOnTheGo/app/.../templates/manager/parsing/AitTemplateReader.kt` |
+| Programmatic builder | `AitTemplateBuilder` in `libs/plugin-api.jar` |
 
 ## Bundle layout
 
-A `.cgt` is a plain ZIP. No custom container, no header.
+A `.ait` is a plain ZIP. No custom container, no header.
 
 ```
 templates.json                        <- manifest, lists the templates
-cgt-build.properties                  <- provenance, written by the publish workflow
+ait-build.properties                  <- provenance, written by the publish workflow
 extensions.jar                        <- optional, custom Pebble extensions
 <TemplateName>/template/template.json <- metadata for this template
 <TemplateName>/template/thumb.png     <- thumbnail for the New Project screen
@@ -479,17 +479,17 @@ const val TEMPLATE_EXTENSION = ".peb"
 ```
 
 `extensions.jar` is optional and rarely used. It supplies custom Pebble `Extension` classes,
-which the IDE dexes into `dex_opt/`. Neither `core.cgt` nor `flutter-starter-kit.cgt` uses it.
+which the IDE dexes into `dex_opt/`. Neither `core.ait` nor `flutter-starter-kit.ait` uses it.
 
 An unrecognised entry at the archive root is ignored, which is why
-`cgt-build.properties` can sit there safely.
+`ait-build.properties` can sit there safely.
 
 ### Two readers, both of which must be satisfied
 
 | Reader | Purpose | Method |
 |---|---|---|
 | `ZipTemplateReader` | Builds the New Project list | Reads `templates.json` by that exact bare name at the archive root, then reads `<path>/template/template.json` for each entry |
-| `CgtTemplateReader` | Fills the Extensions Manager Templates tab | Scans for any entry ending in `/template/template.json`. From ADFA-6570 on, it also reads `displayName` from `templates.json`, and nothing else in that file |
+| `AitTemplateReader` | Fills the Extensions Manager Templates tab | Scans for any entry ending in `/template/template.json`. From ADFA-6570 on, it also reads `displayName` from `templates.json`, and nothing else in that file |
 
 A missing `template.json` makes `ZipTemplateReader` skip that entry with no error.
 
@@ -522,7 +522,7 @@ device.
 
 ## `template/template.json`
 
-One file per template, in **JSON5** — unquoted keys are accepted, and `core.cgt` uses them
+One file per template, in **JSON5** — unquoted keys are accepted, and `core.ait` uses them
 (`{identifier: "APP_NAME"}`). Quote them anyway.
 
 | Field | Purpose |
@@ -547,7 +547,7 @@ The engine runs with `strictVariables(true)`. An identifier no parameter declare
 render — on the device, at project generation, and nowhere earlier.
 
 Three identifiers are injected at render time and no `template.json` declares them:
-`CLASS_NAME`, `COGO_CGT_PATH` and `COGO_CGT_DIRECTORY`.
+`CLASS_NAME`, `COGO_AIT_PATH` and `COGO_AIT_DIRECTORY`.
 
 ### Path transformation
 
@@ -566,7 +566,7 @@ Three identifiers are injected at render time and no `template.json` declares th
 5. The `.peb` suffix is removed from the output name.
 6. The output path is canonicalized. An entry that escapes the project root is refused.
 
-`core.cgt` shows steps 3 and 4 together:
+`core.ait` shows steps 3 and 4 together:
 
 ```
 CodeOnTheGoPlugin/src/main/kotlin/PACKAGE_NAME/PLUGIN_SAMPLE/fragments/CLASS_NAMEFragment.kt.peb
@@ -577,13 +577,13 @@ With "Include Sample Code" checked and the package `com.foo`, this becomes
 
 ## How the archive is built
 
-`scripts/build-cgt.sh` derives its file list from `templates.json`, writes the provenance
+`scripts/build-ait.sh` derives its file list from `templates.json`, writes the provenance
 record, then:
 
 ```bash
 export TZ=UTC
 find <files> -exec touch -t 198001010000 {} +
-find <files> | LC_ALL=C sort | zip -0 -D -X -q <slug>.cgt -@
+find <files> | LC_ALL=C sort | zip -0 -D -X -q <slug>.ait -@
 ```
 
 | Flag | Effect |
@@ -597,11 +597,11 @@ find <files> | LC_ALL=C sort | zip -0 -D -X -q <slug>.cgt -@
 One commit therefore produces one archive, byte for byte. There is no compression step:
 Cloudflare compresses on the fly for the gallery.
 
-`core.cgt` is built by the same incantation in the `dev-assets` repository, which is where
+`core.ait` is built by the same incantation in the `dev-assets` repository, which is where
 the shape came from. It additionally produces a Brotli copy, because the app fetches it from
 a plain web host that does no content negotiation.
 
-A third producer exists: `CgtTemplateBuilder` in `plugin-api.jar` writes the same layout at
+A third producer exists: `AitTemplateBuilder` in `plugin-api.jar` writes the same layout at
 run time through `ZipOutputStream`. It is how a plugin can register a template of its own.
 A bundle published to the gallery does not use it.
 
@@ -609,7 +609,7 @@ A bundle published to the gallery does not use it.
 
 | Path | Mechanism | Shown as |
 |---|---|---|
-| Shipped with the app | `core.cgt`, as an app asset | `Bundled` |
+| Shipped with the app | `core.ait`, as an app asset | `Bundled` |
 | A user installs one | Preferences → Extensions Manager → Templates → **+** | `Imported` |
 | A plugin registers one | `IdeTemplateService.registerTemplate(file)` | `Imported` |
 
@@ -617,13 +617,13 @@ The second is the path a gallery download takes. It needs no plugin, no manifest
 Kotlin.
 
 **Listing and installing are separate.** The Templates tab scans
-`Environment.TEMPLATES_DIR` *and* the Downloads folder, so a `.cgt` sitting in Downloads
+`Environment.TEMPLATES_DIR` *and* the Downloads folder, so a `.ait` sitting in Downloads
 appears in the list — marked **Not installed**. Installing it is the explicit action behind
 the **+** button, and that is what copies the file into `TEMPLATES_DIR`. Only a bundle in
 `TEMPLATES_DIR` reaches the New Project screen.
 
 Two readers back those two states, which is why a bundle must satisfy both:
-`CgtTemplateReader` populates the list from any `*/template/template.json` it finds, and
+`AitTemplateReader` populates the list from any `*/template/template.json` it finds, and
 `ZipTemplateReader` builds the New Project entries from `templates.json`.
 
 ## How publishing is wired
@@ -635,8 +635,8 @@ plugin-builder. From there:
 | Stage | What happens |
 |---|---|
 | `addons check` | Structure, naming, metadata. Runs on every pull request |
-| `check-toolchain.yml` | Also lints the bundle sources and builds every `.cgt` |
-| `publish-addons.yml` | Zips the bundle and uploads `dl/<slug>.cgt` to Cloudflare R2 |
+| `check-toolchain.yml` | Also lints the bundle sources and builds every `.ait` |
+| `publish-addons.yml` | Zips the bundle and uploads `dl/<slug>.ait` to Cloudflare R2 |
 | `v2/catalog.json` | Gains an entry with `type: "template"` and no `sourceTarball` |
 
 The catalog is published once per major version. `v2/catalog.json` is the current

@@ -11,7 +11,7 @@ Some public and guest Wi-Fi networks stop phones reaching each other. If Phone B
 
 ## A. Install
 
-1. **Install the plugin.** In Code On The Go, open the **Addons Manager**. If an earlier Share Your Apps plugin is installed, uninstall it first: this one is a release build, signed with a different key, so it may be refused otherwise. Then install the `.cgp` from this ticket, and activate it.
+1. **Install the plugin.** In Code On The Go, open the **Addons Manager**. If an earlier Share Your Apps plugin is installed, uninstall it first: this one is a release build, signed with a different key, so it may be refused otherwise. Then install the `.aip` from this ticket, and activate it.
    **Expected:** a **Share Your Apps** tab appears.
 2. **Open the tab.**
    **Expected:** **Manage Catalog**, grouped into **Store**, **Products** and **Advanced**, with a **Publish** bar at the bottom. It's light or dark to match your phone's setting.

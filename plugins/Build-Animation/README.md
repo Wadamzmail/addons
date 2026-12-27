@@ -37,4 +37,4 @@ The animations are vector drawables in `src/main/res/drawable/`. Keep the file n
 ../../gradlew testDebugUnitTest
 ```
 
-Output is a `.cgp` plugin package in `build/plugin/`.
+Output is a `.aip` plugin package in `build/plugin/`.

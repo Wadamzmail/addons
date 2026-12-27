@@ -28,5 +28,5 @@ Drop your own WAVs into `Voice-Alerts/src/main/res/raw/` using the existing file
 ../../gradlew assemblePlugin
 ```
 
-Output is a `.cgp` plugin package in `Voice-Alerts/build/plugin/`, installable from the IDE's plugin manager.
+Output is a `.aip` plugin package in `Voice-Alerts/build/plugin/`, installable from the IDE's plugin manager.
 

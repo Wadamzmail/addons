@@ -13,7 +13,7 @@ record — which entries passed the checksum — so a verified file is not forgo
 
 ```sh
 cd get-ai-models
-../gradlew assemblePlugin        # release .cgp -> build/plugin/get-ai-models.cgp
+../gradlew assemblePlugin        # release .aip -> build/plugin/get-ai-models.aip
 ../gradlew assemblePluginDebug   # debug variant
 ../gradlew test                  # re-validates the shipped catalog asset
 ```
@@ -22,7 +22,7 @@ Uses the shared repo-root Gradle wrapper and the shared repo-root `libs/` jars �
 wrapper or jars of its own. A `local.properties` containing `sdk.dir=<path-to-android-sdk>` is
 required.
 
-Install the resulting `.cgp` through Code on the Go's Plugin Manager, then open a project and look in
+Install the resulting `.aip` through Code on the Go's Plugin Manager, then open a project and look in
 the editor's bottom drawer.
 
 ## Supported IDE versions

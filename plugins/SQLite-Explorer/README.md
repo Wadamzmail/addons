@@ -27,7 +27,7 @@ Part of the database debugger, ADFA-7131; this plugin is ADFA-7342.
 ## Building and testing
 
 ```sh
-./gradlew assemblePlugin        # builds sqlite-explorer.cgp
+./gradlew assemblePlugin        # builds sqlite-explorer.aip
 ./gradlew testDebugUnitTest     # core tests
 ```
 

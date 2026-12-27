@@ -28,14 +28,14 @@ Prerequisites: Android SDK (API 33+), JDK 21. Create `local.properties` with
 
 ```bash
 cd plugins/AI-Agent-MCP
-../../gradlew assemblePlugin          # release -> build/plugin/ai-agent-mcp.cgp
+../../gradlew assemblePlugin          # release -> build/plugin/ai-agent-mcp.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ../../gradlew testDebugUnitTest       # JVM tests: framing, error classification, sanitising
 ```
 
 ## Using it
 
-Install the `.cgp` through the Plugin Manager, then open **Preferences →
+Install the `.aip` through the Plugin Manager, then open **Preferences →
 Configuration → MCP servers**:
 
 1. **Add server** — name, endpoint URL, optional token.

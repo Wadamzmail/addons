@@ -170,8 +170,8 @@ class PythonToolsPlugin : IPlugin, BuildActionExtension, DocumentationExtension,
     override fun deactivate(): Boolean {
         installJob?.cancel()
         templateService?.let { service ->
-            service.unregisterTemplate(FLASK_CGT)
-            service.unregisterTemplate(STARTER_CGT)
+            service.unregisterTemplate(FLASK_AIT)
+            service.unregisterTemplate(STARTER_AIT)
         }
         Log.i(TAG, "Python Tools deactivated")
         return true
@@ -1171,8 +1171,8 @@ class PythonToolsPlugin : IPlugin, BuildActionExtension, DocumentationExtension,
         private val TOOLTIP_TARGETS: Map<String, String> =
             ACTION_LABELS.entries.flatMap { (id, label) -> listOf(label to id, "Cancel " + label to id) }.toMap()
 
-        private const val FLASK_CGT = "PythonFlaskApp.cgt"
-        private const val STARTER_CGT = "PythonStarter.cgt"
+        private const val FLASK_AIT = "PythonFlaskApp.ait"
+        private const val STARTER_AIT = "PythonStarter.ait"
 
         private val SITE_CUSTOMIZE = """
             import ctypes

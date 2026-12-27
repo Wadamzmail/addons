@@ -18,7 +18,7 @@ NOT_PROSE = re.compile(
 
 
 def check_template(path: Path, directory: str) -> list[str]:
-    """The structural rules a .cgt bundle source must satisfy (ADFA-6252).
+    """The structural rules a .ait bundle source must satisfy (ADFA-6252).
 
     These are the failures the IDE handles in silence. A path in templates.json
     that does not exist, or a template directory with no template.json, is
@@ -66,7 +66,7 @@ def check_template(path: Path, directory: str) -> list[str]:
         if not meta.exists():
             problems.append(f"{directory}: {name}/template/template.json is missing")
             continue
-        # JSON5, not JSON: core.cgt uses unquoted keys and the IDE parses it
+        # JSON5, not JSON: core.ait uses unquoted keys and the IDE parses it
         # leniently, so only report what no lenient parser could read.
         text = meta.read_text()
         for key in ("name", "description"):
@@ -95,7 +95,7 @@ SHA256 = re.compile(r"[0-9a-fA-F]{64}")
 
 
 def check_libraries(folder: Path, libraries, where: str) -> list[str]:
-    """The rules scripts/build-cgt.sh applies to a template's "libraries".
+    """The rules scripts/build-ait.sh applies to a template's "libraries".
 
     The build enforces these too, but only when someone builds, and a build is
     where a bad entry costs a download. Mirror them here so the pull request

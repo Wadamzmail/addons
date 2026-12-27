@@ -44,7 +44,7 @@ class ProjectToTemplateFragment : Fragment() {
     private var installButton: MaterialButton? = null
 
     private var isRunning = false
-    private var pendingCgtFile: File? = null
+    private var pendingAitFile: File? = null
 
     override fun onGetLayoutInflater(savedInstanceState: Bundle?): LayoutInflater {
         val inflater = super.onGetLayoutInflater(savedInstanceState)
@@ -125,7 +125,7 @@ class ProjectToTemplateFragment : Fragment() {
         setRunning(true)
         logText?.text = ""
         statusText?.visibility = View.GONE
-        pendingCgtFile = null
+        pendingAitFile = null
         installButton?.visibility = View.GONE
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -148,12 +148,12 @@ class ProjectToTemplateFragment : Fragment() {
                     append("removed ${result.report.removed.size}, ")
                     append("${result.report.flagged.size} to review.\n")
                     append("Bundle: ${result.outputDir}")
-                    if (result.cgtFile != null) append("\n.cgt file: ${result.cgtFile}")
+                    if (result.aitFile != null) append("\n.ait file: ${result.aitFile}")
                 }
                 showStatus(summary, isError = false)
 
-                if (result.cgtFile != null) {
-                    pendingCgtFile = result.cgtFile
+                if (result.aitFile != null) {
+                    pendingAitFile = result.aitFile
                     installButton?.isEnabled = true
                     installButton?.visibility = View.VISIBLE
                 }
@@ -167,7 +167,7 @@ class ProjectToTemplateFragment : Fragment() {
     }
 
     private fun onInstallClicked() {
-        val cgtFile = pendingCgtFile ?: return
+        val aitFile = pendingAitFile ?: return
         installButton?.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
             val installed = withContext(Dispatchers.IO) {
@@ -176,12 +176,12 @@ class ProjectToTemplateFragment : Fragment() {
                         .getServiceRegistry(PLUGIN_ID)
                         ?.get(IdeTemplateService::class.java)
                         ?: return@runCatching false
-                    templateService.registerTemplate(cgtFile)
+                    templateService.registerTemplate(aitFile)
                 }.onFailure { Log.e(TAG, "Install failed", it) }.getOrDefault(false)
             }
             appendLogLine(
-                if (installed) "[OK]      Installed template: $cgtFile"
-                else "[SKIP]    Could not install template: $cgtFile"
+                if (installed) "[OK]      Installed template: $aitFile"
+                else "[SKIP]    Could not install template: $aitFile"
             )
             // Leave the button enabled after a failed install so the user can
             // retry without re-running the whole conversion.

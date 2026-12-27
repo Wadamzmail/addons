@@ -100,7 +100,7 @@ class ToolSourceStoreTest {
 
     @Test
     fun givenASourceThatThrowsListingTools_whenHandlersAreBuilt_thenTheOtherSourcesSurvive() {
-        // One bad .cgp costs the user its own tools, not the agent.
+        // One bad .aip costs the user its own tools, not the agent.
         val store = ToolSourceStore()
         store.register(FakeToolSource("com.example.broken", listThrows = IllegalStateException("boom")))
         store.register(

@@ -195,7 +195,7 @@ plugin = [
  P('<b>You\'ll need:</b> Android 9 or later, Code On The Go, and an app you\'ve built at least once, so it has an APK.'),
 
  H1('Installing the plugin'),
- bullets(['Get the plugin\'s <b>.cgp</b> file.',
+ bullets(['Get the plugin\'s <b>.aip</b> file.',
           'In Code On The Go, open the <b>Addons Manager</b>, install that file, and activate the plugin.',
           'A <b>Share Your Apps</b> tab appears. Everything below happens there.'], True),
 
@@ -429,8 +429,8 @@ def step(n, title, *body):
 
 tut_create = [
  P('In about ten minutes, you\'ll turn an app you\'ve built in Code On The Go into a store that people nearby can open in their phone\'s browser, and download from.'),
- tip('<b>You\'ll need:</b> Android 9 or later, Code On The Go, the Share Your Apps plugin\'s <b>.cgp</b> file, and an app you\'ve built at least once, so it has an APK.'),
- *step(1, 'Install the plugin', 'In Code On The Go, open the <b>Addons Manager</b>, choose the <b>.cgp</b> file, and tap <b>Install</b>. A <b>Share Your Apps</b> tab appears in the bottom panel.', fig('P01')),
+ tip('<b>You\'ll need:</b> Android 9 or later, Code On The Go, the Share Your Apps plugin\'s <b>.aip</b> file, and an app you\'ve built at least once, so it has an APK.'),
+ *step(1, 'Install the plugin', 'In Code On The Go, open the <b>Addons Manager</b>, choose the <b>.aip</b> file, and tap <b>Install</b>. A <b>Share Your Apps</b> tab appears in the bottom panel.', fig('P01')),
  *step(2, 'Name your store', 'In the <b>Share Your Apps</b> tab, under <b>Store</b>, type a <b>Store name</b>. Buyers see it at the top of the page. A description, a header picture and a PIN are optional; you can add them later.', fig('P02')),
  *step(3, 'Add your app', 'Under <b>Products</b>, tap <b>+ Add product</b>. Give it a <b>Name</b>, then tap <b>Choose</b> beside <b>Project</b> and pick your app\'s project, and <b>Choose</b> beside <b>APK</b> and pick its build. Leave <b>Publish the APK</b> ticked.', fig('P05')),
  *step(4, 'Add a picture, and describe it', 'Tap <b>+ Add media</b> and pick a screenshot of your app. Then tap <b>Describe</b> beside it, and say what it shows, for people who use a screen reader.', fig('P08')),

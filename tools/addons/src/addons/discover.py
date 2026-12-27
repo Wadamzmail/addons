@@ -35,7 +35,7 @@ def is_template(addon: Path) -> bool:
     """A template addon is a directory under templates/ holding templates.json.
 
     Deliberately not the plugin rule. A template has no Gradle build, nothing
-    to compile and no .cgp — it zips to a .cgt (ADFA-6252). Keying on
+    to compile and no .aip — it zips to a .ait (ADFA-6252). Keying on
     templates.json rather than on the area alone means templates/ can also hold
     documentation without every markdown file becoming an addon.
     """

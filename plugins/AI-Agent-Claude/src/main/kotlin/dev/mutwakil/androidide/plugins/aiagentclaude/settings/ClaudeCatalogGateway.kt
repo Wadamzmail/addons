@@ -35,7 +35,7 @@ interface ClaudeCatalogGateway {
 /**
  * [ClaudeCatalogGateway] over this plugin's own [ClaudeBackend].
  *
- * A plain call: the backend and the settings that configure it ship in the same `.cgp`, so the
+ * A plain call: the backend and the settings that configure it ship in the same `.aip`, so the
  * types are the same types — no reflection across a classloader boundary.
  *
  * @param backendProvider resolves the backend; injectable so tests need no plugin lifecycle

@@ -96,7 +96,7 @@ class GenerateFromTemplateHandler(
 
             Log.d(TAG, "Found template: $matchingTemplate")
 
-            // Note: Actual template execution requires CgtTemplateBuilder integration
+            // Note: Actual template execution requires AitTemplateBuilder integration
             // For now, return a note that user should use the template directly from Plugin Manager
             ToolResult.success(
                 message = "Template located: $matchingTemplate",

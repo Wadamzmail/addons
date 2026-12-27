@@ -5,8 +5,8 @@ name: Build addon artifacts
 # run "Publish addons" with staging: true.
 #
 # Two kinds of addon, two build scripts (ADFA-6252). A plugin is a Gradle project
-# that compiles to a .cgp against the AndroidIDE jars; a template is a plain-text
-# tree that zips to a .cgt and needs neither. Each script builds only its own kind
+# that compiles to a .aip against the AndroidIDE jars; a template is a plain-text
+# tree that zips to a .ait and needs neither. Each script builds only its own kind
 # and ignores a name of the other, so both steps get the same input.
 
 on:

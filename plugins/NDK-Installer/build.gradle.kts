@@ -164,7 +164,7 @@ val downloadAssets by tasks.registering {
     }
 }
 
-// The archive is never committed, so fail loudly instead of packaging an NDK-less .cgp.
+// The archive is never committed, so fail loudly instead of packaging an NDK-less .aip.
 // Matched by type, not by name: a name filter that stops matching would silently
 // unwire this guard, which is the regression it exists to prevent.
 val ndkArchiveFile = project.file("src/main/assets/ndk-cmake.tar.xz")

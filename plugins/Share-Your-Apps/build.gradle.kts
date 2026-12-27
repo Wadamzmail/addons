@@ -67,7 +67,7 @@ android {
     }
 
     packaging {
-        // Compress the compiled code in the .cgp. Android's default stores it uncompressed, so apps can run it in
+        // Compress the compiled code in the .aip. Android's default stores it uncompressed, so apps can run it in
         // place, but that made it 4.3 MB of the plugin's 4.5 MB. Code On The Go's class loader handles either.
         dex { useLegacyPackaging = true }
         resources {
@@ -83,9 +83,9 @@ android {
     }
 }
 
-// Every plugin file (.cgp) must carry the server: it's left out of git, so a fresh clone doesn't
+// Every plugin file (.aip) must carry the server: it's left out of git, so a fresh clone doesn't
 // have it, and without it the plugin can't install or update the server. This guards the tasks
-// that make the .cgp — assemblePluginDebug, and assemblePlugin for a release — so neither kind can be made
+// that make the .aip — assemblePluginDebug, and assemblePlugin for a release — so neither kind can be made
 // without it. Compiling and running the tests don't need it.
 tasks.matching { it.name.startsWith("assemblePlugin") }.configureEach {
     val server = layout.projectDirectory.file("src/main/assets/share-your-apps-server.apk").asFile
@@ -139,7 +139,7 @@ dependencies {
     // QR codes for templates' qr() function (design, Appendix D.2); the same version as the server's.
     implementation("com.google.zxing:core:3.5.3")
     // No AppCompat or Material: the plugin uses neither — it draws its own views, in Code On The Go's screen —
-    // and together they made up most of the .cgp's 13.9 MB.
+    // and together they made up most of the .aip's 13.9 MB.
     // Just Fragment, not fragment-ktx: the plugin uses only Fragment and Activity's result contracts.
     // compileOnly: Code On The Go loads classes parent-first, so its own AndroidX (fragment 1.8.9, activity 1.10.1)
     // is what runs, never a bundled copy. It has every class and method the plugin uses: Fragment, ActivityResult,

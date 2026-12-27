@@ -73,13 +73,13 @@ cd layout-editor
 ./gradlew clean assemblePluginDebug   # or assemblePlugin for release
 ```
 
-Output: `build/plugin/layout-editor-debug.cgp`. Run `clean` first, since the plugin
-builder copies the built APK into the `.cgp` and then deletes the source APK.
+Output: `build/plugin/layout-editor-debug.aip`. Run `clean` first, since the plugin
+builder copies the built APK into the `.aip` and then deletes the source APK.
 
 ## Installation
 
 1. Open Preferences, then Plugin Manager, then the add button.
-2. Select the `layout-editor-debug.cgp` file.
+2. Select the `layout-editor-debug.aip` file.
 3. The IDE discovers `LayoutEditorPlugin` from the manifest metadata and activates it.
 
 ## Usage

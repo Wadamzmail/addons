@@ -222,7 +222,7 @@ class LlmInferenceServiceImpl(
      * and then fails completes the future exceptionally instead, because "this backend has no
      * embeddings" and "your key was refused" are different things for the caller to report.
      *
-     * Nothing is thrown from the call itself: the caller is another `.cgp`, and an exception
+     * Nothing is thrown from the call itself: the caller is another `.aip`, and an exception
      * crossing that boundary would surface as a crash in whichever plugin happened to ask.
      *
      * @param text the text to embed
