@@ -2,125 +2,66 @@ name: Update libs from AndroidIDE
 
 on:
   workflow_dispatch:
+    inputs:
+      androidide_ref:
+        description: AndroidIDE branch or tag to build the libs against
+        required: true
+        default: dev
 
 permissions:
   contents: write
 
+# Rebuilds libs/ from AndroidIDE@dev, proves every plugin still compiles against the
+# new jars, and commits them. Needs no secrets. Releases are made by release.yml.
 jobs:
-  release:
+  update-libs:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 180
     steps:
-      # Every prerequisite is checked here, first, and all failures are reported
-      # together, so a missing secret fails the run in seconds, not after the build.
-      - name: Pre-flight checks
-        env:
-          GH_TOKEN: ${{ secrets.ADMIN_PERSONAL_ACCESS_TOKEN }}
-          SERVER_SIGNING_KEYSTORE_BASE64: ${{ secrets.SERVER_SIGNING_KEYSTORE_BASE64 }}
-          SERVER_SIGNING_STORE_PASSWORD: ${{ secrets.SERVER_SIGNING_STORE_PASSWORD }}
-          SERVER_SIGNING_KEY_ALIAS: ${{ secrets.SERVER_SIGNING_KEY_ALIAS }}
-          SERVER_SIGNING_KEY_PASSWORD: ${{ secrets.SERVER_SIGNING_KEY_PASSWORD }}
-        run: |
-          failed=0
-          # Share Your Apps Server's release key (scripts/server-signing-key.sh).
-          for v in SERVER_SIGNING_KEYSTORE_BASE64 SERVER_SIGNING_STORE_PASSWORD SERVER_SIGNING_KEY_ALIAS SERVER_SIGNING_KEY_PASSWORD; do
-            if [ -z "${!v}" ]; then
-              echo "::error::Repository secret $v is missing or empty. See The release signing key in plugins/Share-Your-Apps/docs/share-your-apps-design.md."
-              failed=1
-            fi
-          done
-          # The push token. The build takes ~30 minutes; without this, a token that
-          # cannot write to this repo throws all of that away at "Commit updated jars".
-          org="${GITHUB_REPOSITORY%%/*}"
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::error::ADMIN_PERSONAL_ACCESS_TOKEN is not set. GITHUB_TOKEN cannot bypass the ${org} main ruleset, so the push would fail."
-            failed=1
-          elif ! repo=$(gh api "repos/${GITHUB_REPOSITORY}" 2>/dev/null); then
-            echo "::error::The token cannot see ${GITHUB_REPOSITORY}. A fine-grained PAT must use resource owner '${org}' (the organization). A token owned by a personal account cannot reach ${org} repositories."
-            failed=1
-          else
-            who=$(gh api user --jq .login 2>/dev/null || echo '(unknown)')
-            push=$(printf '%s' "$repo" | jq -r '.permissions.push // false')
-            echo "Token identity: ${who}. Push permission: ${push}."
-            if [ "$push" != "true" ]; then
-              echo "::error::The token authenticates as '${who}' but cannot write to ${GITHUB_REPOSITORY}. Grant it 'Contents: Read and write' with resource owner '${org}'."
-              failed=1
-            fi
-          fi
-          if [ "$failed" != 0 ]; then
-            echo "Pre-flight checks failed; see the errors above." >&2
-            exit 1
-          fi
-          echo "Pre-flight checks passed."
+      - uses: actions/checkout@v4
 
-      - name: Checkout plugin-examples
-        uses: actions/checkout@v4
-        with:
-          # PAT from a repo admin so the libs/ push bypasses the main ruleset.
-          # A fine-grained PAT must use the organization as its resource owner,
-          # not a personal account, or every push returns 403. Pre-flight
-          # checks this. GITHUB_TOKEN is only a fallback to keep checkout
-          # working; it cannot bypass the ruleset, so the check rejects it.
-          token: ${{ secrets.ADMIN_PERSONAL_ACCESS_TOKEN || github.token }}
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
+      - uses: gradle/actions/setup-gradle@v4
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v3
-        with:
-          cache-disabled: true
-          add-job-summary: 'never'
+      - uses: astral-sh/setup-uv@v5
 
-      - name: Compute release tag
-        id: tag
-        env:
-          RUN_NUMBER: ${{ github.run_number }}
-        run: echo "name=build-$(date -u +%Y-%m-%d)-${RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+      # Share Your Apps Server must be signed to build. Nothing built here is
+      # published, so a key generated for the run is enough.
+      - name: Generate a signing key for Share Your Apps Server
+        run: |
+          set -euo pipefail
+          pass="$(openssl rand -hex 16)"
+          echo "::add-mask::$pass"
+          store="$RUNNER_TEMP/server.p12"
+          keytool -genkeypair -storetype PKCS12 -keystore "$store" -storepass "$pass" \
+            -alias server -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AndroidIDE addons"
+          {
+            echo "SERVER_SIGNING_STORE_FILE=$store"
+            echo "SERVER_SIGNING_STORE_PASSWORD=$pass"
+            echo "SERVER_SIGNING_KEY_ALIAS=server"
+            echo "SERVER_SIGNING_KEY_PASSWORD=$pass"
+          } >> "$GITHUB_ENV"
 
-      - name: Put Share Your Apps Server's release key in place
-        env:
-          SERVER_SIGNING_KEYSTORE_BASE64: ${{ secrets.SERVER_SIGNING_KEYSTORE_BASE64 }}
-          SERVER_SIGNING_STORE_PASSWORD: ${{ secrets.SERVER_SIGNING_STORE_PASSWORD }}
-          SERVER_SIGNING_KEY_ALIAS: ${{ secrets.SERVER_SIGNING_KEY_ALIAS }}
-          SERVER_SIGNING_KEY_PASSWORD: ${{ secrets.SERVER_SIGNING_KEY_PASSWORD }}
-        run: ./scripts/server-signing-key.sh
-
-      # Refreshes libs/ from AndroidIDE@dev, then proves every plugin still
-      # compiles against the new jars. Templates use no jars, so none are built.
       - name: Refresh libs and build plugins
-        run: ./scripts/build-plugins.sh --ref dev
+        env:
+          ANDROIDIDE_REF: ${{ inputs.androidide_ref }}
+        run: ./scripts/build-plugins.sh --ref "$ANDROIDIDE_REF"
 
       - name: Commit updated jars
-        id: commit
         run: |
           # 12 characters, matching what update-libs.sh records as libs_revision and
-          # what publish-addons.yml parses back out of this subject, so the same jars
-          # yield one comparable sha everywhere.
+          # what publish-addons.yml parses back out of this subject.
           sha=$(git -C .cache/AndroidIDE rev-parse --short=12 HEAD)
-          git config user.name "ADFA"
-          git config user.email "dev-team@appdevforall.org"
-          git add libs/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add libs/ plugins/Code-Together/libs/shared.jar
           if git diff --cached --quiet; then
             echo "No changes to libs/ — nothing to commit."
           else
             git commit -m "chore: update libs from AndroidIDE@${sha}"
             git push
           fi
-          echo "androidide_sha=${sha}" >> "$GITHUB_OUTPUT"
-          echo "head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      - name: Publish release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.tag.outputs.name }}
-          target_commitish: ${{ steps.commit.outputs.head_sha }}
-          body: Built against AndroidIDE@${{ steps.commit.outputs.androidide_sha }}.
-          fail_on_unmatched_files: true
-          files: 'plugins/*/build/plugin/*.aip'
