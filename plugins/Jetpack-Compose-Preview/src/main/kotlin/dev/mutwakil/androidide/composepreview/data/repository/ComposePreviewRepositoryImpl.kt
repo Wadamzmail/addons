@@ -7,6 +7,7 @@ import dev.mutwakil.androidide.composepreview.compiler.ComposeClasspathManager
 import dev.mutwakil.androidide.composepreview.compiler.ComposeCompiler
 import dev.mutwakil.androidide.composepreview.compiler.ComposeDexCompiler
 import dev.mutwakil.androidide.composepreview.compiler.DexCache
+import dev.mutwakil.androidide.composepreview.compiler.KotlinCompilerInstaller
 import dev.mutwakil.androidide.composepreview.compiler.SharedCompilerDaemon
 import dev.mutwakil.androidide.composepreview.data.source.ProjectContext
 import dev.mutwakil.androidide.composepreview.data.source.ProjectContextSource
@@ -27,7 +28,7 @@ class ComposePreviewRepositoryImpl(
     private var dexCache: DexCache? = null
     private var workDir: File? = null
 
-    private var runtimeDex: File? = null
+    private var runtimeDexFiles: List<File> = emptyList()
     private var projectContext: ProjectContext? = null
     private var daemonInitialized = false
     private var cachedClasspath: String? = null
@@ -41,6 +42,10 @@ class ComposePreviewRepositoryImpl(
         filePath: String
     ): Result<InitializationResult> = withContext(Dispatchers.IO) {
         runCatching {
+            if (!KotlinCompilerInstaller.isInstalled()) {
+                return@runCatching InitializationResult.NeedsCompiler
+            }
+
             val ctx = projectContextSource.resolveContext(filePath)
             projectContext = ctx
 
@@ -57,15 +62,15 @@ class ComposePreviewRepositoryImpl(
                 )
             }
 
-            runtimeDex = cpManager.getOrCreateRuntimeDex()
-            if (runtimeDex == null) {
-                LOG.error("Failed to create Compose runtime DEX")
+            runtimeDexFiles = cpManager.getRuntimeDexFiles()
+            if (runtimeDexFiles.isEmpty()) {
+                LOG.error("No Compose runtime DEX in the archive")
                 return@runCatching InitializationResult.Failed(
-                    "Failed to create Compose runtime. Check that Android SDK build-tools are installed."
+                    "The Compose runtime is missing from the plugin. Install it again."
                 )
             }
 
-            LOG.info("Compose runtime DEX ready: {}", runtimeDex?.absolutePath)
+            LOG.info("Compose runtime DEX ready: {} files", runtimeDexFiles.size)
 
             try {
                 compilerDaemon?.startEagerly()
@@ -74,8 +79,8 @@ class ComposePreviewRepositoryImpl(
                 LOG.warn("Failed to pre-start compiler daemon (non-fatal)", e)
             }
 
-            LOG.info("Repository initialized, runtimeDex={}", runtimeDex?.absolutePath ?: "null")
-            InitializationResult.Ready(runtimeDex, ctx)
+            LOG.info("Repository initialized, runtimeDexFiles={}", runtimeDexFiles.size)
+            InitializationResult.Ready(runtimeDexFiles, ctx)
         }
     }
 
@@ -128,12 +133,12 @@ class ComposePreviewRepositoryImpl(
 
             val cached = cache.getCachedDex(sourceHash)
             if (cached != null) {
-                LOG.info("Using cached DEX for hash: {}, runtimeDex={}, projectDexFiles={}",
-                    sourceHash, runtimeDex?.absolutePath ?: "null", projectDexFiles.size)
+                LOG.info("Using cached DEX for hash: {}, runtimeDexFiles={}, projectDexFiles={}",
+                    sourceHash, runtimeDexFiles.size, projectDexFiles.size)
                 return@runCatching CompilationResult(
                     dexFile = cached.dexFile,
                     className = fullClassName,
-                    runtimeDex = runtimeDex,
+                    runtimeDexFiles = runtimeDexFiles,
                     projectDexFiles = projectDexFiles
                 )
             }
@@ -256,7 +261,7 @@ class ComposePreviewRepositoryImpl(
             CompilationResult(
                 dexFile = dexFile,
                 className = fullClassName,
-                runtimeDex = runtimeDex,
+                runtimeDexFiles = runtimeDexFiles,
                 projectDexFiles = projectDexFiles
             )
         }
@@ -315,7 +320,7 @@ class ComposePreviewRepositoryImpl(
         daemonInitialized = false
         cachedClasspath = null
         projectContext = null
-        runtimeDex = null
+        runtimeDexFiles = emptyList()
         LOG.debug("Repository reset")
     }
 }

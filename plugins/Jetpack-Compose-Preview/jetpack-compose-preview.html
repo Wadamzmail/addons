@@ -347,11 +347,12 @@ fun GreetingDarkPreview() {
 
   <h3>4.6 Permissions</h3>
   <pre><code>&lt;meta-data android:name="plugin.permissions"
-           android:value="filesystem.read,filesystem.write,project.structure,native.code" /&gt;</code></pre>
+           android:value="filesystem.read,filesystem.write,project.structure,native.code,system.commands,network.access" /&gt;</code></pre>
   <p>
     Filesystem and project-structure access back source reading and module
     resolution; <code>filesystem.write</code> lets the plugin save the open file
-    before it opens the preview; <code>native.code</code> covers the bundled on-device toolchain.
+    before it opens the preview; <code>native.code</code> covers the bundled on-device toolchain;
+    <code>system.commands</code> and <code>network.access</code> download the Kotlin compiler, once, when you ask for it.
   </p>
 </section>
 
@@ -394,8 +395,8 @@ fun GreetingDarkPreview() {
     <tr><th>Requirement</th><th>Value</th></tr>
     <tr><td>Min Android version</td><td>API 26 (Android 8)</td></tr>
     <tr><td>Min IDE version</td><td>1.0.0</td></tr>
-    <tr><td>Permissions</td><td><code>filesystem.read</code>, <code>filesystem.write</code>, <code>project.structure</code>, <code>native.code</code></td></tr>
-    <tr><td>Network access</td><td>None</td></tr>
+    <tr><td>Permissions</td><td><code>filesystem.read</code>, <code>filesystem.write</code>, <code>project.structure</code>, <code>native.code</code>, <code>system.commands</code>, <code>network.access</code></td></tr>
+    <tr><td>Network access</td><td>Once, to download the Kotlin compiler (about 65 MB) from Maven Central</td></tr>
   </table>
 </section>
 
@@ -407,7 +408,7 @@ fun GreetingDarkPreview() {
     <li><strong>No full app run.</strong> Iterate on UI without launching the app on a device or emulator.</li>
     <li><strong>One clear preview entry point.</strong> The action shows only for Compose files and hides the XML preview while active.</li>
     <li><strong>Faithful light / dark.</strong> Previews default to light and honour <code>uiMode</code> per annotation, independent of the IDE theme.</li>
-    <li><strong>Self-contained toolchain.</strong> The Compose compiler and runtime ship in the plugin, keeping them out of the host IDE.</li>
+    <li><strong>Own toolchain.</strong> The Compose compiler plugin and runtime ship in the plugin, keeping them out of the host IDE.</li>
     <li><strong>Plugin-API only.</strong> A reference for a compiler/render plugin built entirely on the stable <code>plugin-api</code> contract.</li>
   </ul>
 </section>
@@ -423,8 +424,8 @@ fun GreetingDarkPreview() {
   <ul>
     <li>Jetpack Compose and the Kotlin compiler are used under their respective
         Apache License 2.0 terms; their trademarks and logos are not used.</li>
-    <li>The plugin makes no network calls and transmits no data; compilation and
-        rendering happen entirely on-device.</li>
+    <li>The plugin transmits no data. Its only network use is the download of the Kotlin
+        compiler, when you ask for it; compilation and rendering happen entirely on-device.</li>
   </ul>
 </section>
 

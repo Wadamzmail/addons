@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">Aperçu Compose</string>
+    <string name="title_compose_preview">Aperçu Compose</string>
+    <string name="toggle_preview_mode">Changer de mode d\'aperçu</string>
+    <string name="preview_initializing">Initialisation de l\'aperçu Compose…</string>
+    <string name="preview_empty_title">Aucun composable @Preview trouvé</string>
+    <string name="preview_empty_message">Ajoutez l\'annotation @Preview à une fonction @Composable pour la voir ici</string>
+    <string name="preview_building_project">Build du projet…</string>
+    <string name="preview_build_required_title">Build requis</string>
+    <string name="preview_build_required_message">Compilez le projet pour activer l\'aperçu multi-fichiers</string>
+    <string name="preview_build_project">Compiler le projet</string>
+    <string name="preview_compiler_required_title">Compilateur Kotlin requis</string>
+    <string name="preview_compiler_required_message">Les aperçus sont compilés sur votre appareil. Téléchargez une fois le compilateur Kotlin, environ 65 Mo, pour les utiliser hors ligne.</string>
+    <string name="preview_compiler_download">Télécharger</string>
+    <string name="preview_compiler_downloading">Téléchargement du compilateur Kotlin…</string>
+    <string name="preview_rendering">Rendu en cours…</string>
+    <string name="preview_compiling">Compilation en cours…</string>
+    <string name="preview_first_build_hint">La première compilation peut prendre quelques minutes</string>
+    <string name="preview_show_single">Un seul</string>
+    <string name="preview_show_all">Tous</string>
+    <string name="preview_close">Fermer l\'aperçu</string>
+    <string name="preview_copy_error">Copier l\'erreur</string>
+    <string name="preview_error_copied">Erreur copiée dans le presse-papiers</string>
+    <string name="preview_compilation_failed">Échec de la compilation. Problèmes : %1$d</string>
+    <string name="preview_error_title">Erreur d\'aperçu</string>
+</resources>

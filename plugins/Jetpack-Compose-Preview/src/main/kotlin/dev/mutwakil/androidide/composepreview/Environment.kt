@@ -32,6 +32,9 @@ object Environment {
     val JAVA: File
         get() = File(appContext.filesDir, "usr/lib/jvm/java-21-openjdk/bin/java")
 
+    val BASH: File
+        get() = File(appContext.filesDir, "usr/bin/bash")
+
     /** Highest android.jar found under the SDK platforms directory. */
     val ANDROID_JAR: File
         get() {

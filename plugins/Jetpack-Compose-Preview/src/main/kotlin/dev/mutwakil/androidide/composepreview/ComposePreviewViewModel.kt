@@ -4,12 +4,16 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.mutwakil.androidide.composepreview.compiler.CompileDiagnostic
+import dev.mutwakil.androidide.composepreview.compiler.KotlinCompilerInstaller
+import dev.mutwakil.androidide.composepreview.compiler.SharedCompilerDaemon
 import dev.mutwakil.androidide.composepreview.data.repository.CompilationException
 import dev.mutwakil.androidide.composepreview.data.repository.ComposePreviewRepository
 import dev.mutwakil.androidide.composepreview.data.repository.ComposePreviewRepositoryImpl
 import dev.mutwakil.androidide.composepreview.data.repository.InitializationResult
 import dev.mutwakil.androidide.composepreview.domain.PreviewSourceParser
 import dev.mutwakil.androidide.composepreview.domain.model.ParsedPreviewSource
+import dev.mutwakil.androidide.plugins.services.IdeCommandService
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -36,7 +40,7 @@ sealed class PreviewState {
         val dexFile: File,
         val className: String,
         val previewConfigs: List<PreviewConfig>,
-        val runtimeDex: File?,
+        val runtimeDexFiles: List<File>,
         val projectDexFiles: List<File> = emptyList(),
         val resourceApk: File? = null
     ) : PreviewState()
@@ -44,6 +48,9 @@ sealed class PreviewState {
         val message: String,
         val diagnostics: List<CompileDiagnostic> = emptyList()
     ) : PreviewState()
+    /** The Kotlin compiler must be downloaded first. [error] is why the last attempt failed. */
+    data class NeedsCompiler(val error: String? = null) : PreviewState()
+    data class DownloadingCompiler(val progress: KotlinCompilerInstaller.Progress? = null) : PreviewState()
     data class NeedsBuild(val modulePath: String, val variantName: String = "debug") : PreviewState()
 }
 
@@ -134,6 +141,10 @@ class ComposePreviewViewModel(
                                 _previewState.value = PreviewState.Idle
                             }
                         }
+                        is InitializationResult.NeedsCompiler -> {
+                            initializationDeferred.complete(Unit)
+                            _previewState.value = PreviewState.NeedsCompiler()
+                        }
                         is InitializationResult.NeedsBuild -> {
                             modulePath = result.modulePath
                             variantName = result.variantName
@@ -177,8 +188,8 @@ class ComposePreviewViewModel(
     }
 
     private fun parseAndValidateSource(source: String): ParsedPreviewSource? {
-        if (_previewState.value is PreviewState.NeedsBuild) {
-            LOG.debug("Skipping source processing - build required")
+        if (isSetupPending()) {
+            LOG.debug("Skipping source processing - setup or build required")
             return null
         }
 
@@ -199,6 +210,44 @@ class ComposePreviewViewModel(
         return parsed
     }
 
+    private fun isSetupPending(): Boolean = when (_previewState.value) {
+        is PreviewState.NeedsBuild,
+        is PreviewState.NeedsCompiler,
+        is PreviewState.DownloadingCompiler -> true
+        else -> false
+    }
+
+    fun downloadCompiler(context: Context, commands: IdeCommandService?) {
+        if (_previewState.value !is PreviewState.NeedsCompiler) return
+        if (commands == null) {
+            _previewState.value = PreviewState.NeedsCompiler("The IDE's command service is not available.")
+            return
+        }
+        _previewState.value = PreviewState.DownloadingCompiler()
+        viewModelScope.launch {
+            val error = try {
+                withContext(Dispatchers.IO) {
+                    KotlinCompilerInstaller.install(commands) {
+                        _previewState.value = PreviewState.DownloadingCompiler(it)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                LOG.error("Kotlin compiler download failed", e)
+                e.message ?: e.javaClass.simpleName
+            }
+            if (error == null) {
+                // A daemon started before now has a class path without the compiler.
+                SharedCompilerDaemon.shutdown()
+                refreshAfterBuild(context)
+            } else {
+                LOG.error("Kotlin compiler download failed: {}", error)
+                _previewState.value = PreviewState.NeedsCompiler(error)
+            }
+        }
+    }
+
     private fun updateAvailablePreviews(configs: List<PreviewConfig>) {
         val names = configs.map { it.displayName }
         _availablePreviews.value = names
@@ -215,8 +264,8 @@ class ComposePreviewViewModel(
             return
         }
 
-        if (_previewState.value is PreviewState.NeedsBuild) {
-            LOG.debug("Skipping compilePreview - build required")
+        if (isSetupPending()) {
+            LOG.debug("Skipping compilePreview - setup or build required")
             return
         }
 
@@ -228,7 +277,7 @@ class ComposePreviewViewModel(
                     dexFile = result.dexFile,
                     className = result.className,
                     previewConfigs = parsed.previewConfigs,
-                    runtimeDex = result.runtimeDex,
+                    runtimeDexFiles = result.runtimeDexFiles,
                     projectDexFiles = result.projectDexFiles,
                     resourceApk = resourceApk
                 )
@@ -301,6 +350,10 @@ class ComposePreviewViewModel(
                             } else {
                                 _previewState.value = PreviewState.Idle
                             }
+                        }
+                        is InitializationResult.NeedsCompiler -> {
+                            initializationDeferred.complete(Unit)
+                            _previewState.value = PreviewState.NeedsCompiler()
                         }
                         is InitializationResult.NeedsBuild -> {
                             modulePath = result.modulePath

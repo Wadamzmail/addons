@@ -497,6 +497,7 @@ object SharedCompilerDaemon {
         daemon ?: CompilerDaemon(classpathManager, workDir).also { daemon = it }
 
     fun warmUpOnce(context: Context) {
+        if (!KotlinCompilerInstaller.isInstalled()) return
         if (!warmUpRequested.compareAndSet(false, true)) return
         scope.launch {
             try {

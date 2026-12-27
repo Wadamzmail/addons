@@ -9,23 +9,25 @@ class ComposeClassLoader(private val context: Context) {
 
     private var currentLoader: DexClassLoader? = null
     private var currentCacheKey: String? = null
-    private var runtimeDexFile: File? = null
+    private var runtimeDexFiles: List<File> = emptyList()
     private var projectDexFiles: List<File> = emptyList()
 
     private val optimizedDir: File by lazy {
         File(context.codeCacheDir, OPTIMIZED_DIR_NAME).apply { mkdirs() }
     }
 
-    fun setRuntimeDex(runtimeDex: File?) {
-        if (runtimeDex?.absolutePath == runtimeDexFile?.absolutePath) {
+    fun setRuntimeDexFiles(dexFiles: List<File>) {
+        val existingFiles = dexFiles.filter { it.exists() }
+        if (existingFiles.map { it.absolutePath } ==
+            runtimeDexFiles.map { it.absolutePath }
+        ) {
             return
         }
-        LOG.info("setRuntimeDex called: {} (current: {})",
-            runtimeDex?.absolutePath ?: "null",
-            runtimeDexFile?.absolutePath ?: "null")
-        runtimeDexFile = runtimeDex
+        LOG.info("setRuntimeDexFiles called: {} files ({} exist)",
+            dexFiles.size, existingFiles.size)
+        runtimeDexFiles = existingFiles
         release()
-        LOG.info("Runtime DEX updated to: {}", runtimeDex?.absolutePath ?: "null")
+        existingFiles.forEach { LOG.info("  Runtime DEX: {}", it.absolutePath) }
     }
 
     fun setProjectDexFiles(dexFiles: List<File>) {
@@ -63,20 +65,17 @@ class ComposeClassLoader(private val context: Context) {
     }
 
     private fun getOrCreateLoader(dexFile: File): DexClassLoader {
-        val runtimeDex = runtimeDexFile
 
         val dexFiles = mutableListOf<File>()
         dexFiles.add(dexFile)
         dexFiles.addAll(projectDexFiles)
-        if (runtimeDex != null && runtimeDex.exists()) {
-            dexFiles.add(runtimeDex)
-        }
+        dexFiles.addAll(runtimeDexFiles)
 
         val cacheKey = buildCacheKey(dexFiles)
         val dexPath = dexFiles.joinToString(File.pathSeparator) { it.absolutePath }
 
-        LOG.info("getOrCreateLoader: runtimeDex={}, projectDexFiles={}, totalDexFiles={}",
-            runtimeDex?.absolutePath ?: "null",
+        LOG.info("getOrCreateLoader: runtimeDexFiles={}, projectDexFiles={}, totalDexFiles={}",
+            runtimeDexFiles.size,
             projectDexFiles.size,
             dexFiles.size)
 

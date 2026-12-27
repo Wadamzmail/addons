@@ -25,6 +25,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import dev.mutwakil.androidide.plugins.base.PluginFragmentHelper
 import dev.mutwakil.androidide.plugins.services.GradleTaskResult
 import dev.mutwakil.androidide.plugins.services.IdeBuildService
+import dev.mutwakil.androidide.plugins.services.IdeCommandService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -112,7 +113,7 @@ class ComposePreviewFragment : Fragment() {
         // Close (X): set programmatically — app:navigationIcon in the layout isn't applied when
         // the toolbar is inflated in the plugin context.
         binding.toolbar.setNavigationIcon(R.drawable.ic_close)
-        binding.toolbar.navigationContentDescription = "Close preview"
+        binding.toolbar.navigationContentDescription = getString(ResourcesR.string.preview_close)
         binding.toolbar.setNavigationOnClickListener { requireActivity().finish() }
 
         if (binding.toolbar.menu.size() == 0) {
@@ -127,7 +128,7 @@ class ComposePreviewFragment : Fragment() {
                 android.view.MenuItem.SHOW_AS_ACTION_ALWAYS or android.view.MenuItem.SHOW_AS_ACTION_WITH_TEXT
             )
             setIcon(R.drawable.ic_view_single)
-            title = "Single"
+            title = getString(ResourcesR.string.preview_show_single)
             // Per-item listener: the toolbar-level OnMenuItemClickListener does not fire for
             // this in-bar action item in the plugin-hosted toolbar; a per-item listener does.
             setOnMenuItemClickListener {
@@ -180,13 +181,20 @@ class ComposePreviewFragment : Fragment() {
         binding.buildProjectButton.setOnClickListener { triggerBuild() }
         binding.errorBuildButton.setOnClickListener { triggerBuild() }
         binding.copyErrorButton.setOnClickListener { copyError() }
+        binding.downloadCompilerButton.setOnClickListener {
+            viewModel.downloadCompiler(
+                pluginContext,
+                PluginFragmentHelper.getServiceRegistry(ComposePreviewPlugin.PLUGIN_ID)
+                    ?.get(IdeCommandService::class.java)
+            )
+        }
     }
 
     private fun copyError() {
         val text = lastErrorText.ifBlank { binding.errorMessage.text?.toString().orEmpty() }
         val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
         clipboard?.setPrimaryClip(ClipData.newPlainText("Compose preview error", text))
-        Toast.makeText(requireContext(), "Error copied to clipboard", Toast.LENGTH_SHORT).show()
+        Toast.makeText(requireContext(), getString(ResourcesR.string.preview_error_copied), Toast.LENGTH_SHORT).show()
     }
 
     private fun triggerBuild() {
@@ -243,10 +251,12 @@ class ComposePreviewFragment : Fragment() {
         binding.loadingOverlay.isVisible = state is PreviewState.Initializing ||
             state is PreviewState.Compiling ||
             state is PreviewState.Idle ||
-            state is PreviewState.Building
+            state is PreviewState.Building ||
+            state is PreviewState.DownloadingCompiler
         binding.errorContainer.isVisible = state is PreviewState.Error
         binding.emptyContainer.isVisible = state is PreviewState.Empty
         binding.needsBuildContainer.isVisible = state is PreviewState.NeedsBuild
+        binding.needsCompilerContainer.isVisible = state is PreviewState.NeedsCompiler
 
         val isReady = state is PreviewState.Ready
         val isAllMode = viewModel.displayMode.value == DisplayMode.ALL
@@ -254,12 +264,23 @@ class ComposePreviewFragment : Fragment() {
         binding.singlePreviewWrapper.isVisible = isReady && !isAllMode
 
         when (state) {
-            is PreviewState.Idle -> setStatus("Rendering…")
+            is PreviewState.Idle -> setStatus(getString(ResourcesR.string.preview_rendering))
             is PreviewState.Initializing -> setStatus(getString(ResourcesR.string.preview_initializing))
-            is PreviewState.Compiling -> setStatus("Compiling…")
+            is PreviewState.Compiling -> setStatus(getString(ResourcesR.string.preview_compiling))
             is PreviewState.Building -> setStatus(
                 getString(ResourcesR.string.preview_building_project),
-                "First build may take a few minutes"
+                getString(ResourcesR.string.preview_first_build_hint)
+            )
+            is PreviewState.NeedsCompiler -> {
+                binding.compilerError.text = state.error
+                binding.compilerError.isVisible = state.error != null
+            }
+            is PreviewState.DownloadingCompiler -> setStatus(
+                getString(ResourcesR.string.preview_compiler_downloading),
+                state.progress?.let { progress ->
+                    val file = "${progress.name} (${progress.step}/${progress.total})"
+                    progress.percent?.let { "$file $it%" } ?: file
+                }
             )
             is PreviewState.NeedsBuild -> { /* needsBuildContainer + Build button handle this */ }
             is PreviewState.Empty -> { /* emptyContainer handles this */ }
@@ -279,10 +300,10 @@ class ComposePreviewFragment : Fragment() {
         // Short headline only — the full output goes in the scrollable details + Copy button,
         // so a long compiler error never pushes the action buttons off-screen.
         binding.errorMessage.text = if (state.diagnostics.isNotEmpty()) {
-            "Compilation failed — ${state.diagnostics.size} issue(s)"
+            getString(ResourcesR.string.preview_compilation_failed, state.diagnostics.size)
         } else {
             state.message.lineSequence().firstOrNull { it.isNotBlank() }?.trim()?.take(160)
-                ?: "Preview error"
+                ?: getString(ResourcesR.string.preview_error_title)
         }
         val details = if (state.diagnostics.isNotEmpty()) {
             state.diagnostics.joinToString("\n\n") { d ->
@@ -318,7 +339,7 @@ class ComposePreviewFragment : Fragment() {
         toggleMenuItem?.apply {
             // Label/icon describe the mode you switch TO, so the action reads clearly.
             setIcon(if (isAllMode) R.drawable.ic_view_single else R.drawable.ic_view_grid)
-            title = if (isAllMode) "Single" else "All"
+            title = getString(if (isAllMode) ResourcesR.string.preview_show_single else ResourcesR.string.preview_show_all)
         }
         refreshSelector()
 
@@ -349,7 +370,7 @@ class ComposePreviewFragment : Fragment() {
         loadJob = viewLifecycleOwner.lifecycleScope.launch {
             val result = withContext(Dispatchers.IO) {
                 loader.setProjectDexFiles(state.projectDexFiles)
-                loader.setRuntimeDex(state.runtimeDex)
+                loader.setRuntimeDexFiles(state.runtimeDexFiles)
                 val clazz = loader.loadClass(state.dexFile, state.className)
                 val instances = if (clazz == null) emptyList() else buildPreviewInstances(state)
                 clazz to instances
