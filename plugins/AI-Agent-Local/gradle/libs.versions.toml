@@ -1,6 +1,6 @@
 # Version catalog for AI Agent Local and its subprojects.
 #
-# This file was originally copied wholesale from the CodeOnTheGo app repo and
+# This file was originally copied wholesale from the AndroidIDE-Dev app repo and
 # carried 281 entries, of which 4 were ever referenced. The dead bulk had drifted
 # into self-contradiction (androidx.core:core-ktx declared at three different
 # versions, appcompat at two, gson at two) and was actively misleading, because

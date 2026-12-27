@@ -90,8 +90,8 @@
 
 <header>
   <h1>Shell Hooks</h1>
-  <p class="subtitle">Run your own shell scripts when Code on the Go opens a project, saves a file, or finishes a build</p>
-  <div class="meta">Version 1.0.1 &middot; Author: App Dev For All &middot; Package: <code>dev.mutwakil.androidide.shellhooks</code> &middot; Needs Code on the Go 26.48 or later</div>
+  <p class="subtitle">Run your own shell scripts when AndroidIDE-Dev opens a project, saves a file, or finishes a build</p>
+  <div class="meta">Version 1.0.1 &middot; Author: App Dev For All &middot; Package: <code>dev.mutwakil.androidide.shellhooks</code> &middot; Needs AndroidIDE-Dev 26.48 or later</div>
 </header>
 
 <nav>
@@ -111,7 +111,7 @@
 <section id="overview">
   <h2>1. Executive Overview</h2>
   <p>
-    Shell Hooks lets anyone who can write a shell script fit Code on the Go into the workflow they
+    Shell Hooks lets anyone who can write a shell script fit AndroidIDE-Dev into the workflow they
     already have, with no Android development. Drop an executable script named after a hook into
     <code>~/.config/codeonthego/hooks/</code> and it runs at that moment: when a project opens, when
     a file is saved, when a build fails. The file or project arrives in <code>$1</code>, exactly as a
@@ -134,7 +134,7 @@
   <h3>Hooks and their arguments</h3>
   <table>
     <tr><th>Script name</th><th>Runs when</th><th><code>$*</code></th></tr>
-    <tr><td><code>ide-started</code></td><td>once in each launch of Code on the Go, the first time Shell Hooks starts with hooks on. If hooks are off, or the plugin is disabled, when the IDE starts, it runs later in that launch, when the plugin next starts with hooks on</td><td>none</td></tr>
+    <tr><td><code>ide-started</code></td><td>once in each launch of AndroidIDE-Dev, the first time Shell Hooks starts with hooks on. If hooks are off, or the plugin is disabled, when the IDE starts, it runs later in that launch, when the plugin next starts with hooks on</td><td>none</td></tr>
     <tr><td><code>project-opened</code></td><td>the editor opens a project; its sync starts without waiting for the hook</td><td><code>$1</code> = project folder</td></tr>
     <tr><td><code>project-closed</code></td><td>the editor closes a project</td><td><code>$1</code> = project folder</td></tr>
     <tr><td><code>file-opened</code></td><td>a file opens in the editor</td><td><code>$1</code> = file</td></tr>
@@ -154,7 +154,7 @@
     <tr><td><code>COGO_HOOKS_DIR</code></td><td>the hooks folder the script is in</td></tr>
     <tr><td><code>COGO_HOOK_SCRIPT</code></td><td>the script's own path</td></tr>
     <tr><td><code>COGO_HOOK_SOURCE</code></td><td><code>global</code>, or <code>project</code> for a script stored in a project</td></tr>
-    <tr><td><code>COGO_IDE_VERSION</code></td><td>Code on the Go's version, when known</td></tr>
+    <tr><td><code>COGO_IDE_VERSION</code></td><td>AndroidIDE-Dev's version, when known</td></tr>
   </table>
   <p>
     <code>HOME</code>, <code>PREFIX</code> and <code>PATH</code> are the Terminal's, so every
@@ -203,7 +203,7 @@
     timeout (60 seconds unless you change it) is stopped, and with the Terminal's
     <code>timeout</code> (coreutils) installed so is every program it started. Disabling,
     unloading or updating the plugin while a script runs stops it the same way within about half
-    a minute; release builds of Code on the Go ship <code>timeout</code>, and without it only the
+    a minute; release builds of AndroidIDE-Dev ship <code>timeout</code>, and without it only the
     script's own process is stopped. If events arrive faster than scripts
     finish, up to 64 wait; past that the oldest is dropped. Start long jobs in the background
     (<code>nohup long-job &gt;/dev/null 2&gt;&amp;1 &amp;</code>).
@@ -214,7 +214,7 @@
 <section id="security">
   <h2>3. Security Model</h2>
   <p>
-    A hook runs with Code on the Go's own access, the same as a command typed in the Terminal: it
+    A hook runs with AndroidIDE-Dev's own access, the same as a command typed in the Terminal: it
     can read and change your projects and use the network. Who wrote the script decides whether it
     can run.
   </p>

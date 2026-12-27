@@ -1,6 +1,6 @@
 # Project to Template
 
-A [Code on the Go](https://github.com/appdevforall/CodeOnTheGo) plugin (`.aip`)
+A [AndroidIDE-Dev](https://github.com/appdevforall/CodeOnTheGo) plugin (`.aip`)
 that converts the Android project currently open in the IDE into a Code On The
 Go (`.ait`) template bundle — driven entirely from a tab inside the IDE, with an
 option to install the result straight into the New Project template picker. The
@@ -8,7 +8,7 @@ original project directory is never modified: the plugin copies it into a new
 bundle directory next to it and templatizes the copy.
 
 This started as a `templatize_project.py` desktop script, was ported to a
-standalone Kotlin/Compose Android app, and is now a Code on the Go plugin so it
+standalone Kotlin/Compose Android app, and is now an AndroidIDE-Dev plugin so it
 runs inside the IDE with no separate app to install.
 
 ## UI
@@ -94,7 +94,7 @@ From this directory, using the repo-root Gradle wrapper:
 ../gradlew assemblePluginDebug   # debug .aip   -> build/plugin/project-to-template-debug.aip
 ```
 
-Install the resulting `.aip` through Code on the Go's Plugin Manager. A
+Install the resulting `.aip` through AndroidIDE-Dev's Plugin Manager. A
 `local.properties` with `sdk.dir=<Android SDK path>` is required to build.
 
 ## Next steps

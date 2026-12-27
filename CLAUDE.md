@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository purpose
 
-Reference addons for [Code on the Go](https://github.com/appdevforall/CodeOnTheGo). Addons live under four area directories — `plugins/`, `templates/`, `snippets/` and `code-actions/`. One unmigrated addon (`pebble-custom-function-template-installer`) is still at the repository root; that is the only reason `addons discover` still globs `*/build.gradle.kts`.
+Reference addons for [AndroidIDE-Dev](https://github.com/appdevforall/CodeOnTheGo). Addons live under four area directories — `plugins/`, `templates/`, `snippets/` and `code-actions/`. One unmigrated addon (`pebble-custom-function-template-installer`) is still at the repository root; that is the only reason `addons discover` still globs `*/build.gradle.kts`.
 
 **The four areas are not alike.** A plugin is a Gradle project that compiles to a `.aip`; a template is a plain-text tree that zips to a `.ait`. They share the gallery metadata (`addon.json`), the naming rule and the publish path, and almost nothing else.
 
@@ -50,10 +50,10 @@ Each kind has its own script. Each script builds only its own kind and ignores a
 
 | Kind | Script | What it does |
 |---|---|---|
-| Plugin | `scripts/build-plugins.sh [--ref R \| --local PATH] [--out DIR] [NAME...]` | `assemblePlugin` per plugin, to `.aip`. With `--ref`/`--local` it first calls `scripts/update-libs.sh` to refresh `libs/` from Code on the Go; without either it uses the committed `libs/` |
-| Template | `scripts/build-templates.sh [NAME...]` | `scripts/build-ait.sh` per template, to `dist/<slug>.ait`. Needs no Code on the Go jars and no Gradle |
+| Plugin | `scripts/build-plugins.sh [--ref R \| --local PATH] [--out DIR] [NAME...]` | `assemblePlugin` per plugin, to `.aip`. With `--ref`/`--local` it first calls `scripts/update-libs.sh` to refresh `libs/` from AndroidIDE-Dev; without either it uses the committed `libs/` |
+| Template | `scripts/build-templates.sh [NAME...]` | `scripts/build-ait.sh` per template, to `dist/<slug>.ait`. Needs no AndroidIDE-Dev jars and no Gradle |
 
-`update-libs.sh` is plugin-only and builds nothing by itself. Both scripts take their lists from `addons discover --kind plugin|template`, which is the single definition of each kind and matches a NAME by directory name or slug, in any case. Every workflow (**Build addon artifacts**, **Publish addons**, **Update libs from CodeOnTheGo**, **Check toolchain**) calls these scripts, so a local build and a CI build run the same code.
+`update-libs.sh` is plugin-only and builds nothing by itself. Both scripts take their lists from `addons discover --kind plugin|template`, which is the single definition of each kind and matches a NAME by directory name or slug, in any case. Every workflow (**Build addon artifacts**, **Publish addons**, **Update libs from AndroidIDE-Dev**, **Check toolchain**) calls these scripts, so a local build and a CI build run the same code.
 
 ## Versioning
 
@@ -67,11 +67,11 @@ Each kind has its own script. Each script builds only its own kind and ignores a
 
 If device verification isn't possible in-session, say so explicitly rather than calling the change verified. This applies especially to addons that mutate IDE state (`documentation.db`, settings, filesystem, project structure).
 
-**Launching Code on the Go via adb.** Do **not** launch with `monkey` or a bare LAUNCHER intent (`adb shell monkey -p dev.mutwakil.androidide …`) — debug builds bundle **LeakCanary**, which registers its own launcher activity, so the intent can open LeakCanary's "Leaks" screen or a disambiguation chooser instead of the IDE. Start the explicit component: `adb shell am start -n dev.mutwakil.androidide/.activities.SplashActivity`. When re-verifying a plugin **icon** change under the same plugin id, note that the Plugin Manager caches icons via Glide (`cache/image_manager_disk_cache`) keyed by path without mtime invalidation — the old icon persists until that cache is cleared (`adb root`, delete the dir, restart) or you install on a clean device.
+**Launching AndroidIDE-Dev via adb.** Do **not** launch with `monkey` or a bare LAUNCHER intent (`adb shell monkey -p dev.mutwakil.androidide …`) — debug builds bundle **LeakCanary**, which registers its own launcher activity, so the intent can open LeakCanary's "Leaks" screen or a disambiguation chooser instead of the IDE. Start the explicit component: `adb shell am start -n dev.mutwakil.androidide/.activities.SplashActivity`. When re-verifying a plugin **icon** change under the same plugin id, note that the Plugin Manager caches icons via Glide (`cache/image_manager_disk_cache`) keyed by path without mtime invalidation — the old icon persists until that cache is cleared (`adb root`, delete the dir, restart) or you install on a clean device.
 
 ## Plugin review skill
 
-`.claude/skills/plugin-review/` contains the `cogo-plugin-review` skill — invoke via `/plugin-review` or `/cotg-plugin-review` when the user asks to review, audit, or check a Code on the Go plugin for submission readiness. It builds, audits security, and scores against the submission rubric.
+`.claude/skills/plugin-review/` contains the `cogo-plugin-review` skill — invoke via `/plugin-review` or `/cotg-plugin-review` when the user asks to review, audit, or check an AndroidIDE-Dev plugin for submission readiness. It builds, audits security, and scores against the submission rubric.
 
 **Proactively offer `/plugin-review`** (don't wait for the user to ask) after any substantive change to a plugin: importing a new plugin folder, modifying dependencies, touching the `IPlugin`/`PluginContext` API surface, adding shipped assets, or updating `libs/`. It has caught real defects (resource leaks, missing manifest entries, missing in-IDE help HTML) that aren't visible from a clean `assemblePlugin` build.
 

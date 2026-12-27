@@ -117,7 +117,7 @@ class cotgndkFragment : Fragment() {
         val text = statusText?.text?.toString()
         if (!text.isNullOrEmpty()) {
             val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val clip = ClipData.newPlainText("COTG Logs", text)
+            val clip = ClipData.newPlainText("AndroidIDE-Dev Logs", text)
             clipboard.setPrimaryClip(clip)
             Toast.makeText(requireContext(), "Logs Copied to Clipboard!", Toast.LENGTH_SHORT).show()
         } else {

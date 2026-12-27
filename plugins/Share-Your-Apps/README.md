@@ -1,6 +1,6 @@
-# Share Your Apps (Code On The Go plugin)
+# Share Your Apps (AndroidIDE-Dev plugin)
 
-A plugin for [Code On The Go](https://github.com/appdevforall/CodeOnTheGo) that publishes
+A plugin for [AndroidIDE-Dev](https://github.com/appdevforall/CodeOnTheGo) that publishes
 the owner's apps (APK, source, or both) to a small web store that people on the same Wi-Fi
 network or hotspot can open in their phone's browser. The store is served by the companion
 **Share Your Apps Server** app, which this plugin installs and starts.
@@ -22,11 +22,11 @@ The full design is in the Share Your Apps design document (ADFA-6207).
 
 ## Building
 
-Open the project in Code On The Go and build the plugin. `plugin.id` is
+Open the project in AndroidIDE-Dev and build the plugin. `plugin.id` is
 `dev.mutwakil.androidide.shareyourapps`.
 
 The catalog page is rendered with Pebble, declared `compileOnly`: at runtime the plugin uses
-Code On The Go's own copy (4.1.1), so building needs internet access once to fetch it for
+AndroidIDE-Dev's own copy (4.1.1), so building needs internet access once to fetch it for
 compiling.
 
 ## Bundling the server
@@ -49,15 +49,15 @@ list of named checks and, if any fail, names them. They run on a computer's Java
 
 - **Start Gradle with `sh`.** Shared storage doesn't keep the executable bit, so `./gradlew` won't
   run there. Use `sh ./gradlew testDebugUnitTest` instead.
-- **Use CodeOnTheGo's `aapt2`.** Run from a terminal, Gradle downloads the standard `aapt2`, which
+- **Use AndroidIDE-Dev's `aapt2`.** Run from a terminal, Gradle downloads the standard `aapt2`, which
   is built for Linux computers and can't run on a phone. The build then fails at
-  `processDebugResources` with `Syntax error: word unexpected (expecting ")")`. CodeOnTheGo
+  `processDebugResources` with `Syntax error: word unexpected (expecting ")")`. AndroidIDE-Dev
   supplies its own `aapt2` to builds it starts, but not to a terminal, so pass it to Gradle:
 
       sh ./gradlew testDebugUnitTest -Pandroid.aapt2FromMavenOverride=/data/data/dev.mutwakil.androidide/files/home/android-sdk/build-tools/36.0.0/aapt2
 
-  That's where CodeOnTheGo keeps it, with build tools 36.0.0. If a different version of
-  CodeOnTheGo keeps it elsewhere, find it with
+  That's where AndroidIDE-Dev keeps it, with build tools 36.0.0. If a different version of
+  AndroidIDE-Dev keeps it elsewhere, find it with
 
       find /data/data/dev.mutwakil.androidide/files -name aapt2 -type f 2>/dev/null | grep -v transforms
 

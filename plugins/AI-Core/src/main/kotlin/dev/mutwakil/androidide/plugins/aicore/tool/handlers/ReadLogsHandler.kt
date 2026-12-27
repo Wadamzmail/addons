@@ -14,7 +14,7 @@ import kotlinx.coroutines.CancellationException
 
 /**
  * Handler for reading one of the IDE's log tabs: App Logs (`read_app_logs`, the user's running
- * app) or IDE Logs (`read_ide_logs`, CoGo and its plugins), windowed to fit [budget]. Read-only,
+ * app) or IDE Logs (`read_ide_logs`, AndroidIDE-Dev and its plugins), windowed to fit [budget]. Read-only,
  * so it never asks.
  */
 class ReadLogsHandler(
@@ -52,7 +52,7 @@ class ReadLogsHandler(
                 AgentTrace.refusal("LOGS", "$toolName rejected", "IdeLogService not available")
                 return ToolResult.success(
                     message = "$label not available",
-                    data = "(This version of Code on the Go does not let plugins read $label.)"
+                    data = "(This version of AndroidIDE-Dev does not let plugins read $label.)"
                 )
             }
 

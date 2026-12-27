@@ -1,4 +1,4 @@
-// Writing to Code on the Go's App Logs window from C.
+// Writing to AndroidIDE-Dev's App Logs window from C.
 //
 // App Logs shows what this app writes to the Android log while it runs as a
 // debug build. Anything sent through liblog (<android/log.h>) appears there.

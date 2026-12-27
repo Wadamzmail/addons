@@ -44,7 +44,7 @@ private const val TAG = "$LOG_PREFIX.McpPlugin"
  *
  * Deliberately a plugin of its own rather than part of AI Core: everything here is network work,
  * so it declares `network.access`, plus `debugger.endpoints`, and nothing else. That permission reads the
- * SQLite debugger endpoints Code on the Go stores and, for `read_sql_template` only, lets Code on the Go list
+ * SQLite debugger endpoints AndroidIDE-Dev stores and, for `read_sql_template` only, lets AndroidIDE-Dev list
  * and render the project's `*.sql.peb` templates and read its Room schemas for the plugin, which opens no
  * file itself. AI Core declares the filesystem, shell and project
  * permissions its own tools need and no network at all.
@@ -162,7 +162,7 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
          */
         private val BACKSTOP = CoroutineExceptionHandler { _, e ->
             if (e is VirtualMachineError || e is ThreadDeath) throw e
-            Log.e(TAG, "Background work failed; it stops here and Code on the Go carries on", e)
+            Log.e(TAG, "Background work failed; it stops here and AndroidIDE-Dev carries on", e)
         }
 
         @Volatile
@@ -480,7 +480,7 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
      *
      * [BACKSTOP] logs what escapes a coroutine here. Each host call is guarded where it is made, so
      * a failure costs only that call; this catches the one nobody foresaw, which would otherwise
-     * reach the IDE's uncaught-exception handler and crash Code on the Go, whose process this
+     * reach the IDE's uncaught-exception handler and crash AndroidIDE-Dev, whose process this
      * plugin runs in. A VirtualMachineError or a ThreadDeath it passes on to that handler. Internal
      * as a seam, so a test can watch where such a failure ends up.
      */
@@ -648,7 +648,7 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
                 access to an issue tracker or a documentation site.<br><br>To use this
                 add-on, you must also install AI Core. Then go to <b>Preferences → MCP
                 servers</b> and add a server. Each tool stays off until you turn it
-                on.<br><br>The one exception is the SQLite debugger entry that CoGo adds
+                on.<br><br>The one exception is the SQLite debugger entry that AndroidIDE-Dev adds
                 for an app you build with the SQLite debugger: up to five of its read-only tools
                 start on (list databases, get schema, query, get events, and read SQL template when the debugger offers it). This version
                 doesn't list that entry on the MCP servers screen. Its tool that changes the
@@ -673,7 +673,7 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
             detail = """
                 In the dialog, enter a name and the server's endpoint URL. If the server
                 requires a token, enter that too.<br><br>The Agent puts the name in front of
-                each of this server's tool names so it can tell servers apart. CoGo stores
+                each of this server's tool names so it can tell servers apart. AndroidIDE-Dev stores
                 the token encrypted on this device.
             """.trimIndent(),
             buttons = listOf(
@@ -689,9 +689,9 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
             tag = TOOLTIP_TAG_SERVER_ROW,
             summary = "Tap to edit this server, its token, and which of its tools the Agent can use.",
             detail = """
-                Each tool has its own switch. The tool list comes from the last time CoGo
+                Each tool has its own switch. The tool list comes from the last time AndroidIDE-Dev
                 connected to the server. If the list is empty, tap <b>Connect</b>. The
-                server may not have been reachable when CoGo started.
+                server may not have been reachable when AndroidIDE-Dev started.
             """.trimIndent(),
             buttons = listOf(
                 PluginTooltipButton(
@@ -727,7 +727,7 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
             tag = TOOLTIP_TAG_SERVER_ENABLED,
             summary = "Turns this server on or off without deleting it.",
             detail = """
-                While the server is off, CoGo doesn't connect to it and the Agent can't use
+                While the server is off, AndroidIDE-Dev doesn't connect to it and the Agent can't use
                 its tools. When you turn it back on, its URL, token, and tool switches are as
                 you left them.
             """.trimIndent(),
@@ -761,7 +761,7 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
             tag = TOOLTIP_TAG_SERVER_URL,
             summary = "The address of the server's MCP endpoint. It usually starts with <code>https://</code> and ends with <code>/mcp</code>.",
             detail = """
-                CoGo works with servers that support the Streamable HTTP connection type. If
+                AndroidIDE-Dev works with servers that support the Streamable HTTP connection type. If
                 the server's documentation lists more than one address, use the one for
                 Streamable HTTP.<br><br>Servers that provide only a command to run, with no
                 web address (stdio), or that support only the older HTTP+SSE type, won't
@@ -780,9 +780,9 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
             tag = TOOLTIP_TAG_SERVER_TOKEN,
             summary = "The access token for this server. If the server doesn't require one, leave this empty.",
             detail = """
-                CoGo stores the token encrypted on this device.<br><br>A token works only
+                AndroidIDE-Dev stores the token encrypted on this device.<br><br>A token works only
                 with an endpoint URL that starts with <code>https://</code>. If the URL
-                starts with <code>http://</code>, CoGo won't save the server, because the
+                starts with <code>http://</code>, AndroidIDE-Dev won't save the server, because the
                 token would be sent unencrypted.
             """.trimIndent(),
             buttons = listOf(
@@ -799,7 +799,7 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
             summary = "Deletes the token and any extra headers saved for this server. (Emptying the token field doesn't delete a saved token.)",
             detail = """
                 Use this if you saved the wrong token, if the server no longer requires a
-                token, or if CoGo can no longer read the saved token. CoGo also closes the
+                token, or if AndroidIDE-Dev can no longer read the saved token. AndroidIDE-Dev also closes the
                 server's current connection.
             """.trimIndent(),
             buttons = listOf(
@@ -813,12 +813,12 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
         ),
         PluginTooltipEntry(
             tag = TOOLTIP_TAG_ADD_HEADER,
-            summary = "Adds an extra header that CoGo sends with every request to this server. Use it if the server requires more than a token.",
+            summary = "Adds an extra header that AndroidIDE-Dev sends with every request to this server. Use it if the server requires more than a token.",
             detail = """
                 Some servers require extra information that isn't part of the URL or the
                 token, such as an API key, an environment name, or a client ID. The server's
-                documentation tells you the header name and value to use.<br><br>CoGo stores
-                header values encrypted, like the token. You can't use the names CoGo sets
+                documentation tells you the header name and value to use.<br><br>AndroidIDE-Dev stores
+                header values encrypted, like the token. You can't use the names AndroidIDE-Dev sets
                 itself: <code>Accept</code>, <code>Content-Type</code>, and the two names
                 that start with <code>Mcp-</code>.
             """.trimIndent(),
@@ -835,10 +835,10 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
             tag = TOOLTIP_TAG_HEADER_NAME,
             summary = "The header's name, such as <code>X-Api-Key</code>. Use only letters, digits, and the symbols <code>-</code>, <code>_</code>, and <code>.</code>.",
             detail = """
-                When you tap <b>Save</b>, CoGo checks the name. If there's a problem, the
+                When you tap <b>Save</b>, AndroidIDE-Dev checks the name. If there's a problem, the
                 reason is displayed under the header.<br><br>You can't use
                 <code>Accept</code>, <code>Content-Type</code>, or the two
-                <code>Mcp-</code> headers, because CoGo sets those itself.
+                <code>Mcp-</code> headers, because AndroidIDE-Dev sets those itself.
             """.trimIndent(),
             buttons = listOf(
                 PluginTooltipButton(
@@ -851,9 +851,9 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
         ),
         PluginTooltipEntry(
             tag = TOOLTIP_TAG_HEADER_VALUE,
-            summary = "The value to send for this header. CoGo stores it encrypted on this device.",
+            summary = "The value to send for this header. AndroidIDE-Dev stores it encrypted on this device.",
             detail = """
-                CoGo sends the value exactly as you type it, so include everything the
+                AndroidIDE-Dev sends the value exactly as you type it, so include everything the
                 server's documentation shows. For example, some values start with a word
                 such as <code>Bearer</code> or <code>Basic</code>. The value can be empty,
                 but it can't contain a line break.
@@ -869,10 +869,10 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
         ),
         PluginTooltipEntry(
             tag = TOOLTIP_TAG_HEADER_REMOVE,
-            summary = "Removes this header. CoGo deletes it when you tap <b>Save</b>.",
+            summary = "Removes this header. AndroidIDE-Dev deletes it when you tap <b>Save</b>.",
             detail = """
                 If a header's name and value are both empty, you don't need to remove it.
-                CoGo ignores it when you save.
+                AndroidIDE-Dev ignores it when you save.
             """.trimIndent(),
             buttons = listOf(
                 PluginTooltipButton(
@@ -900,8 +900,8 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
             summary = "Saves this server, connects to it, and lists its tools below.",
             detail = """
                 New tools are off until you turn them on. Tools the server no longer offers
-                are removed.<br><br>If CoGo connects but no tools are listed, the server may
-                offer only features CoGo doesn't use, such as prompts.<br><br>To use a newly
+                are removed.<br><br>If AndroidIDE-Dev connects but no tools are listed, the server may
+                offer only features AndroidIDE-Dev doesn't use, such as prompts.<br><br>To use a newly
                 added tool in a chat that's already open, tap <b>Connect</b> again.
             """.trimIndent(),
             buttons = listOf(
@@ -915,7 +915,7 @@ class McpPlugin : IPlugin, SettingsExtension, DocumentationExtension {
         ),
         PluginTooltipEntry(
             tag = TOOLTIP_TAG_SHOW_DETAILS,
-            summary = "Shows exactly what CoGo sent to the server and how the server answered.",
+            summary = "Shows exactly what AndroidIDE-Dev sent to the server and how the server answered.",
             detail = """
                 This button is displayed only after a connection attempt fails. The log
                 lists each request and the server's response, in order.<br><br>Your token

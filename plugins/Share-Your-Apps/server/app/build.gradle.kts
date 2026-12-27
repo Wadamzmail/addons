@@ -8,7 +8,7 @@ plugins {
 
 // Release signing. CI sets the four SERVER_SIGNING_* variables from repository secrets (see the
 // design document's "The release signing key"). Without them, the values come from release.properties
-// in Code On The Go's private folder, for a build on the phone. Neither is ever in the project.
+// in AndroidIDE-Dev's private folder, for a build on the phone. Neither is ever in the project.
 val keystorePropsFile = File("/data/data/dev.mutwakil.androidide/files/home/keys/release.properties")
 val keystoreProps = Properties()
 
@@ -39,7 +39,7 @@ android {
         if (hasValidSigningProps) {
             create("release") {
                 // All four come from release.properties, which is never committed. storeFile may be
-                // absolute, such as a key kept in Code On The Go's private folder.
+                // absolute, such as a key kept in AndroidIDE-Dev's private folder.
                 storeFile = rootProject.file(keystoreProps["storeFile"] as String)
                 storePassword = keystoreProps["storePassword"] as String
                 keyAlias = keystoreProps["keyAlias"] as String

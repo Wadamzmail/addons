@@ -286,7 +286,7 @@ class Publisher(
 }
 
 /**
- * Renders with Pebble — CodeOnTheGo's own copy, found through the plugin's parent class loader. The
+ * Renders with Pebble — AndroidIDE-Dev's own copy, found through the plugin's parent class loader. The
  * template itself is text; anything it extends, includes or imports comes from [library].
  */
 fun render(template: String, context: Map<String, Any?>, library: File? = null): String {

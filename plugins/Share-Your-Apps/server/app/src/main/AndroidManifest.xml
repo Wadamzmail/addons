@@ -61,7 +61,7 @@
         </activity>
 
         <!-- The plugin's entry point: started with startActivityForResult, returns the port.
-             Exported so CodeOnTheGo can reach it; it checks the caller itself. -->
+             Exported so AndroidIDE-Dev can reach it; it checks the caller itself. -->
         <activity
             android:name=".LaunchActivity"
             android:exported="true"

@@ -1,6 +1,10 @@
 # plugin-examples
 
-Reference add-ons for [Code on the Go](https://github.com/appdevforall/CodeOnTheGo).
+Reference add-ons for [AndroidIDE-Dev](https://github.com/Wadamzmail/AndroidIDE).
+
+## Thanks to the Code on the Go team
+
+This repository is a fork of [appdevforall/addons](https://github.com/appdevforall/addons). The plugins, templates, tooling and documentation here, and the plugin system they run on, were created by [App Dev for All](https://github.com/appdevforall) and the contributors of [Code on the Go](https://github.com/appdevforall/CodeOnTheGo). Thank you for building them in the open and for the care you put into them. This fork only adapts that work to AndroidIDE-Dev; the credit for it is yours.
 
 There are four kinds, and they are built in different ways. Read the area's own README before adding one.
 
@@ -59,7 +63,7 @@ See the official [plugin documentation](https://www.appdevforall.org/codeonthego
 | --- | --- |
 | [`templates/Flutter-Starter-Kit/`](templates/Flutter-Starter-Kit/) | Five Flutter starter projects, one per state-management approach. |
 
-A bundle holds one or more templates. It runs no code, so there is nothing to compile: the publish workflow zips the directory into a `.ait` that Code on the Go reads directly. Start from `Flutter-Starter-Kit/`, which is the reference example.
+A bundle holds one or more templates. It runs no code, so there is nothing to compile: the publish workflow zips the directory into a `.ait` that AndroidIDE-Dev reads directly. Start from `Flutter-Starter-Kit/`, which is the reference example.
 
 
 ## Building a plugin
@@ -71,7 +75,7 @@ cd plugins/Voice-Alerts
 ./gradlew assemblePlugin
 ```
 
-The resulting `.aip` file lands under the plugin's `build/plugin/` directory. Install it from inside Code on the Go via the Plugin Manager.
+The resulting `.aip` file lands under the plugin's `build/plugin/` directory. Install it from inside AndroidIDE-Dev via the Plugin Manager.
 
 ## Git hooks
 
@@ -93,7 +97,7 @@ when your push doesn't touch any plugin folder.
 
 ## The `libs/` folder
 
-Every plugin depends on two jars produced by the Code on the Go source tree:
+Every plugin depends on two jars produced by the AndroidIDE-Dev source tree:
 
 - **`plugin-api.jar`** — the interface surface a plugin implements (`IPlugin`, `BuildStatusListener`, etc.). Used as `compileOnly` at build time; provided by the IDE at runtime.
 - **`gradle-plugin.jar`** — the custom Gradle plugin (`dev.mutwakil.androidide.plugins.build`) that packages a compiled Android library into a `.aip` file. Applied via `classpath` in each plugin's `settings.gradle.kts`.
@@ -102,24 +106,24 @@ Both jars live in `libs/` at the repo root; each plugin references them via `../
 
 ## Refreshing `libs/`
 
-Whenever Code on the Go changes the plugin API or the build plugin, the jars need to be rebuilt. Two ways to do that:
+Whenever AndroidIDE-Dev changes the plugin API or the build plugin, the jars need to be rebuilt. Two ways to do that:
 
 ### GitHub Action (normal path)
 
-Go to [Actions → **Update libs from CodeOnTheGo**](../../actions/workflows/update-libs.yml) and click **Run workflow**. It will clone Code on the Go at the branch or tag you specify (default: `stage`), build both jars, and commit them directly to the default branch.
+Go to [Actions → **Update libs from AndroidIDE**](../../actions/workflows/update-libs.yml) and click **Run workflow**. It will clone AndroidIDE-Dev at the branch or tag you specify (default: `dev`), build both jars, and commit them directly to the default branch.
 
 ### Locally
 
 ```sh
-./scripts/update-libs.sh                          # builds from github.com/appdevforall/CodeOnTheGo@stage
+./scripts/update-libs.sh                          # builds from github.com/Wadamzmail/AndroidIDE@dev
 ./scripts/update-libs.sh --ref v1.2.0             # pin to a tag or branch
-./scripts/update-libs.sh --local ../CodeOnTheGo   # use an existing local checkout instead of cloning
+./scripts/update-libs.sh --local ../AndroidIDE     # use an existing local checkout instead of cloning
 ```
 
 `update-libs.sh` only refreshes `libs/`. To refresh and then build every plugin against the new
 jars, run `./scripts/build-plugins.sh` with the same `--ref` or `--local` argument.
 
-First local run clones Code on the Go into `.cache/CodeOnTheGo/` (gitignored); subsequent runs `git pull` in place. Review the diff in `libs/` and commit if you're happy with it.
+First local run clones AndroidIDE-Dev into `.cache/AndroidIDE/` (gitignored); subsequent runs `git pull` in place. Review the diff in `libs/` and commit if you're happy with it.
 
 ## Adding a new plugin example
 

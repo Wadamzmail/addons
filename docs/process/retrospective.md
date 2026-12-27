@@ -1,6 +1,6 @@
 # Retrospectives
 
-## 2026-07-09 — Flutter Template plugin: review + rebuild on the CoGo template system (ADFA-3857, PR #44)
+## 2026-07-09 — Flutter Template plugin: review + rebuild on the AndroidIDE-Dev template system (ADFA-3857, PR #44)
 
 ### Time Breakdown
 | Started | Phase | 👤 Hands-On Time | 🤖 Agent Time | Problems |
@@ -36,7 +36,7 @@
 |-------|-------------|--------|
 | LeakCanary hijacked `monkey` app-launch | CLAUDE.md + learnings.md | Documented launching via `am start -n dev.mutwakil.androidide/.activities.SplashActivity` (Verification §; learnings "Android / adb") |
 | Pebble bare-tag newline-trim silently corrupts generated files | CLAUDE.md + learnings.md | Documented quoting values that must survive on their own line: `name: "${{APP_NAME \| lower}}"` (template-installer subsection; new learnings section) |
-| Glide plugin-icon disk cache shows stale icon after reinstall | learnings.md (bug already tracked) | Documented cache-clear (`adb root` + rm `image_manager_disk_cache`). Underlying CoGo bug is already filed as **ADFA-4446** (Glide load in `PluginListAdapter.kt` lacks a content signature) — no new ticket needed |
+| Glide plugin-icon disk cache shows stale icon after reinstall | learnings.md (bug already tracked) | Documented cache-clear (`adb root` + rm `image_manager_disk_cache`). Underlying AndroidIDE-Dev bug is already filed as **ADFA-4446** (Glide load in `PluginListAdapter.kt` lacks a content signature) — no new ticket needed |
 | Per-plugin `libs/` and gradle-wrapper copies drift from repo | CLAUDE.md + code | Mandated repo-root shared `libs/` **and** a single repo-root Gradle wrapper; promoted the wrapper to root and pointed `flutter-template` at `../gradlew` / `../libs/*.jar`; deleted its local copies |
 
 **Glide icon-cache bug — already tracked as [ADFA-4446](https://appdevforall.atlassian.net/browse/ADFA-4446)** (filed 2026-06-25). Root cause: `PluginListAdapter.kt` (~line 71) loads the extracted icon `File` with Glide and no cache signature, so `ObjectKey(File)` hashes the stable path and serves the old bitmap when content changes in place. Fix on file: `.signature(ObjectKey(iconFile.lastModified()))`. No new ticket was created; my session draft turned out to duplicate it.
@@ -89,7 +89,7 @@
 | 08:29 | Build & verify (copy, edits, gradle build) | ██ 15m | ██ 15m | |
 | 08:54 | Device install test + memory save | █ 2m | █ 2m | |
 | 08:55 | Plugin-review skill + fix blockers (HTML, version, leak, dead code) | ██ 15m | ████ 21m | |
-| 09:17 | Debug `ERR_NAME_NOT_RESOLVED` (plugin → PDF content → CoGo server) | ██ 15m | █████ 44m | ⚠ Searched CoGo source after user said it wasn't there; two interrupt-rejections |
+| 09:17 | Debug `ERR_NAME_NOT_RESOLVED` (plugin → PDF content → AndroidIDE-Dev server) | ██ 15m | █████ 44m | ⚠ Searched AndroidIDE-Dev source after user said it wasn't there; two interrupt-rejections |
 | 10:01 | Pull `documentation.db`, find `//p/` typo | █ 5m | █ 6m | |
 | 10:12 | Edit source-of-truth DB + identify corrupt OOPS asset | ████ 20m | ████ 23m | ⚠ Initial "missing book" framing was wrong — file is corrupt, not missing |
 | 10:55 | Final cleanup, commit, push | █ 5m | █ 5m | |
@@ -104,7 +104,7 @@
 | Retro analysis time | ~12 min |
 
 ### Key Observations
-- **Wrong-tree hunt on the `p` bug.** Pushed into CoGo source after user explicitly redirected, costing ~10 min and two interrupt-rejections. The plugin-side investigation had already proven the plugin doesn't construct URLs; I should have trusted that and asked the user one focused question instead of searching wider.
+- **Wrong-tree hunt on the `p` bug.** Pushed into AndroidIDE-Dev source after user explicitly redirected, costing ~10 min and two interrupt-rejections. The plugin-side investigation had already proven the plugin doesn't construct URLs; I should have trusted that and asked the user one focused question instead of searching wider.
 - **Premature "verified" claim.** Marked the build "verified" after `assemblePlugin` + `unzip -l`. The real test was device install + observation of the placeholder→real-PDF mutation. Captured mid-session as `feedback_plugin_verify_on_device.md`.
 - **Wrong defect framing.** Plugin review initially called out `JavaJavaJavaObjectOrientedProblemSolving.pdf` as "missing book"; later analysis showed the asset was corrupt (4.8 MiB of high-entropy junk, not a PDF at all) and `JavaJavaJava.pdf` already *is* that book per its own metadata.
 - **Plugin-review skill paid for itself**, catching the InputStream leak, missing HTML doc, and missing `plugin.max_ide_version` before commit.

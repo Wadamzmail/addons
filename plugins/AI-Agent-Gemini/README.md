@@ -1,6 +1,6 @@
-# AI Agent Gemini plugin for CodeOnTheGo
+# AI Agent Gemini plugin for AndroidIDE-Dev
 
-Google Gemini API inference for CodeOnTheGo's AI plugins. Registers itself as the
+Google Gemini API inference for AndroidIDE-Dev's AI plugins. Registers itself as the
 `gemini` backend with [`ai-core`](../AI-Core/)'s `LlmInferenceService`, which is
 what `ai-core`'s Agent chat, `Code-Suggestions`, `Speech-to-Text` and
 `Vector-Search` actually talk to.
@@ -41,7 +41,7 @@ re-encrypted here.
 Install **`ai-core` as well** — without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
 ai-core activate. Copy `build/plugin/ai-agent-gemini.aip` to the device, install
-via CodeOnTheGo's Plugin Manager, then restart the IDE.
+via AndroidIDE-Dev's Plugin Manager, then restart the IDE.
 
 ## Cross-plugin contract
 
@@ -115,4 +115,4 @@ root of `dev/mutwakil/androidide/plugins/aiagentgemini/`.
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / CodeOnTheGo.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.

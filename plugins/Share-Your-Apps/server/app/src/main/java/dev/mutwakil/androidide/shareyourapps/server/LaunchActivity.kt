@@ -11,11 +11,11 @@ import android.os.Handler
 import android.os.Looper
 
 /**
- * The plugin's way in. CodeOnTheGo launches this with startActivityForResult, passing the
+ * The plugin's way in. AndroidIDE-Dev launches this with startActivityForResult, passing the
  * Store directory's name, a token, the PIN and the store name ([LaunchContract]). It checks the
  * caller, asks HostService to restart the server on that directory, waits until the new server
  * has bound its socket, and returns the port — or an error — then finishes, so the owner
- * stays in CodeOnTheGo. It has no UI of its own.
+ * stays in AndroidIDE-Dev. It has no UI of its own.
  *
  * On a fresh install the server has no storage access yet, so this asks for it first — the
  * All-files access screen on Android 11+, the permission dialog on 9 and 10 — and carries on
@@ -40,8 +40,8 @@ class LaunchActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         // getCallingPackage() is only set for startActivityForResult, and it comes from the
-        // system, not from the sender — so another app can't claim to be CodeOnTheGo.
-        if (callingPackage != LaunchContract.CALLER) return reply(0, "not launched by CodeOnTheGo", unchanged = true)
+        // system, not from the sender — so another app can't claim to be AndroidIDE-Dev.
+        if (callingPackage != LaunchContract.CALLER) return reply(0, "not launched by AndroidIDE-Dev", unchanged = true)
         dir = intent.getStringExtra(LaunchContract.EXTRA_DIR).orEmpty()
         if (!Store.validName(dir)) return reply(0, "\"$dir\" isn't a Store directory name", unchanged = true)
         if (Store.hasStorageAccess(this)) accessDecided() else askForAccess()

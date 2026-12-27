@@ -1,7 +1,7 @@
 WEBVTT
 
 00:00:00.400 --> 00:00:08.402
-Share Your Apps lets you share the Android apps you build in Code On The Go with people nearby. No internet, no app store, and no accounts.
+Share Your Apps lets you share the Android apps you build in AndroidIDE-Dev with people nearby. No internet, no app store, and no accounts.
 
 00:00:10.300 --> 00:00:20.145
 It has two parts. The Share Your Apps plugin, where you describe your apps and publish them. And the Share Your Apps Server app, which serves them over Wi-Fi, or your phone's hotspot.
@@ -10,7 +10,7 @@ It has two parts. The Share Your Apps plugin, where you describe your apps and p
 First, creating your store.
 
 00:00:25.580 --> 00:00:28.667
-Install the plugin from Code On The Go's Addons Manager.
+Install the plugin from AndroidIDE-Dev's Addons Manager.
 
 00:00:30.570 --> 00:00:36.705
 In the Share Your Apps tab, give your store a name. A description, a header picture and a PIN are optional.

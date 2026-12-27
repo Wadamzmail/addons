@@ -77,7 +77,7 @@ open class McpHttpClient(
          * Reads a body to its end through a fixed buffer, keeping only its first [keep] characters.
          *
          * For a 202, which should carry no body: one left unread keeps the socket out of the pool,
-         * and a server that sends a huge one must not cost Code on the Go, whose process this
+         * and a server that sends a huge one must not cost AndroidIDE-Dev, whose process this
          * plugin runs in, its memory. Nor its time: a body that runs on past [budget] dropped
          * characters is abandoned as a failure. A server streaming one forever would otherwise hold
          * the read, and with it `initialize`, which is synchronized, and every health check behind

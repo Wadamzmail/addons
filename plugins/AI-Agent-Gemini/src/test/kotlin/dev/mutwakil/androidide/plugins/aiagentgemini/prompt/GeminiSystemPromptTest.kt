@@ -209,10 +209,10 @@ class GeminiSystemPromptTest {
     @Test
     fun givenANewIdentity_whenBuilding_thenTheToneChangesWithNoCodeChange() {
         val config = shippedWith("agent.yml") {
-            it.replace(Regex("(?s)identity: >-\n.*?\n\n"), "identity: Eres el asistente de CodeOnTheGo.\n\n")
+            it.replace(Regex("(?s)identity: >-\n.*?\n\n"), "identity: Eres el asistente de AndroidIDE-Dev.\n\n")
         }
 
-        assertTrue(prompt(null, config = config).startsWith("Eres el asistente de CodeOnTheGo.\n\nSCOPE:"))
+        assertTrue(prompt(null, config = config).startsWith("Eres el asistente de AndroidIDE-Dev.\n\nSCOPE:"))
     }
 
     @Test

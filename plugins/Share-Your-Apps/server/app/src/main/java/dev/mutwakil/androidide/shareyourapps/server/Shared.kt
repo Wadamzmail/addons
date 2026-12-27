@@ -71,7 +71,7 @@ object Ipc {
 object LaunchContract {
     const val PACKAGE = "dev.mutwakil.androidide.shareyourapps.server"
     const val ACTIVITY = "dev.mutwakil.androidide.shareyourapps.server.LaunchActivity"
-    const val CALLER = "dev.mutwakil.androidide" // CodeOnTheGo
+    const val CALLER = "dev.mutwakil.androidide" // AndroidIDE-Dev
 
     const val EXTRA_DIR = "dir"              // Store_ and 8 digits
     const val EXTRA_TOKEN = "token"          // random; lets the verify step past the PIN

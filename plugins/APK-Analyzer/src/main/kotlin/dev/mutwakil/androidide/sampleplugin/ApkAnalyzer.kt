@@ -98,7 +98,7 @@ class ApkAnalyzer : IPlugin, UIExtension, EditorTabExtension, FileOpenExtension,
         return listOf(
             PluginTooltipEntry(
                 tag = HELP_TOOLTIP_TAG,
-                summary = "This plugin provides detailed structural analysis of an APK within Code on the Go without requiring additional external tools.",
+                summary = "This plugin provides detailed structural analysis of an APK within AndroidIDE-Dev without requiring additional external tools.",
                 buttons = listOf(
                     PluginTooltipButton(
                         description = "Learn More",

@@ -1,4 +1,4 @@
-# AI Core plugin for CodeOnTheGo
+# AI Core plugin for AndroidIDE-Dev
 
 Two things in one plugin, and **mandatory for every AI feature**:
 
@@ -298,4 +298,4 @@ root of `dev/mutwakil/androidide/plugins/aicore/`.
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / CodeOnTheGo.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.

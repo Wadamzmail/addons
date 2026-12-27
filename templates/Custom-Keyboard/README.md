@@ -1,6 +1,6 @@
 # Custom Keyboard
 
-A [Code on the Go](https://github.com/appdevforall/CodeOnTheGo) template that creates an Android
+A [AndroidIDE-Dev](https://github.com/appdevforall/CodeOnTheGo) template that creates an Android
 keyboard you can adapt to any language. It is for languages that the keyboards shipped with
 Android do not cover.
 

@@ -11,7 +11,7 @@ pluginBuilder {
     pluginName = "share-your-apps"
 }
 
-// Release signing: the same key and details as Share Your Apps Server's, from release.properties in Code On The Go's
+// Release signing: the same key and details as Share Your Apps Server's, from release.properties in AndroidIDE-Dev's
 // private folder, which is never in the project. Without it, a release build still works, but isn't signed.
 val keystorePropsFile = File("/data/data/dev.mutwakil.androidide/files/home/keys/release.properties")
 val keystoreProps = Properties().apply {
@@ -49,7 +49,7 @@ android {
         release {
             if (hasValidSigningProps) signingConfig = signingConfigs.getByName("release")
             // No R8. With AndroidX compileOnly (below), all that's left to shrink is ZXing, and R8 kept breaking
-            // what Code On The Go calls in ways it can't see: a NoSuchMethodError, a NullPointerException and an
+            // what AndroidIDE-Dev calls in ways it can't see: a NoSuchMethodError, a NullPointerException and an
             // AbstractMethodError. proguard-rules.pro stays, with what those taught, in case R8 is ever turned back on.
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -68,7 +68,7 @@ android {
 
     packaging {
         // Compress the compiled code in the .aip. Android's default stores it uncompressed, so apps can run it in
-        // place, but that made it 4.3 MB of the plugin's 4.5 MB. Code On The Go's class loader handles either.
+        // place, but that made it 4.3 MB of the plugin's 4.5 MB. AndroidIDE-Dev's class loader handles either.
         dex { useLegacyPackaging = true }
         resources {
             excludes += setOf(
@@ -119,7 +119,7 @@ tasks.register<Exec>("downloadAssets") {
     doLast { built.copyTo(bundled, overwrite = true) }
 }
 
-// The Kotlin library comes from Code On The Go at run time. AndroidX brings its own copies (Fragment depends on
+// The Kotlin library comes from AndroidIDE-Dev at run time. AndroidX brings its own copies (Fragment depends on
 // Kotlin 1.8, and older parts come with it), so they're excluded from what the plugin bundles — except for the
 // unit tests, which run on a desktop and need their own.
 configurations.configureEach {
@@ -132,27 +132,27 @@ configurations.configureEach {
 
 dependencies {
     compileOnly(files("../../libs/plugin-api.jar"))
-    // Pebble renders the catalog page. compileOnly: at runtime the plugin uses CodeOnTheGo's own
+    // Pebble renders the catalog page. compileOnly: at runtime the plugin uses AndroidIDE-Dev's own
     // copy (4.1.1, kept intact by its build), found through the plugin's parent class loader.
     compileOnly("io.pebbletemplates:pebble:4.1.1")
 
     // QR codes for templates' qr() function (design, Appendix D.2); the same version as the server's.
     implementation("com.google.zxing:core:3.5.3")
-    // No AppCompat or Material: the plugin uses neither — it draws its own views, in Code On The Go's screen —
+    // No AppCompat or Material: the plugin uses neither — it draws its own views, in AndroidIDE-Dev's screen —
     // and together they made up most of the .aip's 13.9 MB.
     // Just Fragment, not fragment-ktx: the plugin uses only Fragment and Activity's result contracts.
-    // compileOnly: Code On The Go loads classes parent-first, so its own AndroidX (fragment 1.8.9, activity 1.10.1)
+    // compileOnly: AndroidIDE-Dev loads classes parent-first, so its own AndroidX (fragment 1.8.9, activity 1.10.1)
     // is what runs, never a bundled copy. It has every class and method the plugin uses: Fragment, ActivityResult,
     // ActivityResultCallback, ActivityResultLauncher, ActivityResultContract and StartActivityForResult. Check
-    // any new AndroidX use against Code On The Go's APK first: a missing one fails at run time, not in the build.
+    // any new AndroidX use against AndroidIDE-Dev's APK first: a missing one fails at run time, not in the build.
     compileOnly("androidx.fragment:fragment:1.8.8")
-    // The Kotlin library comes from Code On The Go, as Pebble and the plugin API do, rather than being bundled.
+    // The Kotlin library comes from AndroidIDE-Dev, as Pebble and the plugin API do, rather than being bundled.
     // gradle.properties sets kotlin.stdlib.default.dependency=false, so the Kotlin build doesn't add it itself.
     compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.3.21")
     testImplementation("org.jetbrains.kotlin:kotlin-stdlib:2.3.21")
 
     // Tests (./gradlew testDebugUnitTest) run on a computer's Java, not on Android. There, Android's
-    // org.json is only an empty stub, and Pebble isn't provided by CodeOnTheGo, so tests bring their own.
+    // org.json is only an empty stub, and Pebble isn't provided by AndroidIDE-Dev, so tests bring their own.
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
     testImplementation("io.pebbletemplates:pebble:4.1.1")

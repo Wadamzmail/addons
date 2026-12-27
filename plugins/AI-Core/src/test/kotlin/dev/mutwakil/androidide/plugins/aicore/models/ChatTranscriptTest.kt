@@ -196,17 +196,17 @@ class ChatTranscriptTest {
 
     @Test
     fun givenAnUnknownFormatVersion_whenImported_thenItIsRefused() {
-        assertInvalid("# Code on the Go AI Agent chat\n# format: 2\n")
+        assertInvalid("# AndroidIDE-Dev AI Agent chat\n# format: 2\n")
     }
 
     @Test
     fun givenABrokenTimestamp_whenImported_thenItIsRefused() {
-        assertInvalid("# Code on the Go AI Agent chat\n# format: 1\n\n--- USER yesterday\nhi\n")
+        assertInvalid("# AndroidIDE-Dev AI Agent chat\n# format: 1\n\n--- USER yesterday\nhi\n")
     }
 
     @Test
     fun givenStrayTextBeforeTheFirstMessage_whenImported_thenItIsRefused() {
-        assertInvalid("# Code on the Go AI Agent chat\n# format: 1\nhello\n--- USER 2026-09-24T10:00:01Z\nhi\n")
+        assertInvalid("# AndroidIDE-Dev AI Agent chat\n# format: 1\nhello\n--- USER 2026-09-24T10:00:01Z\nhi\n")
     }
 
     @Test
@@ -235,7 +235,7 @@ class ChatTranscriptTest {
 
     @Test
     fun givenHeadersWithTrailingSpaces_whenImported_thenTheyStillStartMessages() {
-        val text = "# Code on the Go AI Agent chat\n# format: 1\n\n" +
+        val text = "# AndroidIDE-Dev AI Agent chat\n# format: 1\n\n" +
             "--- USER 2026-09-24T10:00:01Z \nhi\n--- AGENT 2026-09-24T10:00:05Z duration=4210\t\nhello\n"
 
         val imported = ChatTranscript.parse(text, null)
@@ -292,7 +292,7 @@ class ChatTranscriptTest {
 
     @Test(expected = ChatTranscript.InvalidTranscriptException::class)
     fun givenAFirstLineThatIsNotTheHeader_whenRead_thenItIsRefused() {
-        ChatTranscript.read("2026-09-24 build log\n# Code on the Go AI Agent chat\n".toByteArray().inputStream())
+        ChatTranscript.read("2026-09-24 build log\n# AndroidIDE-Dev AI Agent chat\n".toByteArray().inputStream())
     }
 
     private fun assertInvalid(text: String) {

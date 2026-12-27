@@ -160,7 +160,7 @@ class ExplorerFragment : Fragment() {
         if (savedInstanceState == null && endpoint != null) ScreenState.checkPending = true
         if (ScreenState.checkPending && endpoint != null) {
             // Opened anew, or recreated before an earlier check finished: the connection may belong to a project that is no longer open, or to an app
-            // that restarted with a new port and token. Code on the Go lists only the open project's apps, so keep
+            // that restarted with a new port and token. AndroidIDE-Dev lists only the open project's apps, so keep
             // the connection only if it is still among them.
             // No page to go back to while checking: going back within the explorer would show the retained page unchecked.
             // System Back therefore falls through to the activity and closes the explorer, as on any root page, and
@@ -277,7 +277,7 @@ class ExplorerFragment : Fragment() {
                 status.text = ""
                 val problem = Problems.describe(e)
                 // A remembered app that isn't running would be picked again on every reconnect, leaving no way to reach
-                // the project's other apps; forgetting it lets Connect ask again. Code on the Go keeps listing the
+                // the project's other apps; forgetting it lets Connect ask again. AndroidIDE-Dev keeps listing the
                 // stopped app, so Connect must also skip that endpoint (see EndpointChoice.choose).
                 val unusable = e is UnreachableException || e is TokenRejectedException
                 if (unusable) {

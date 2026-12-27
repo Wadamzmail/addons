@@ -36,7 +36,7 @@ data class IdeContext(
          * Path used in the tool-call examples when the IDE has nothing open, so there is no real one
          * to show. A concrete path is what a small model needs to copy the *shape* from — a
          * placeholder like "path/to/File.ext" measurably degrades its calls — so this is the
-         * dominant CoGo project layout rather than a language-neutral token. Whenever a file *is*
+         * dominant AndroidIDE-Dev project layout rather than a language-neutral token. Whenever a file *is*
          * open, [exampleFilePath] uses that instead and this is never seen.
          */
         const val FALLBACK_EXAMPLE_PATH = "app/src/main/java/com/example/MainActivity.kt"

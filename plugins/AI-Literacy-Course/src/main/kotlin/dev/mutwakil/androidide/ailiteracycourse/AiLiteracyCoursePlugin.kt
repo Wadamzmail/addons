@@ -13,7 +13,7 @@ import dev.mutwakil.androidide.plugins.services.IdeUIService
 /**
  * AI Literacy Course — packages Learn AI Anywhere's offline "Introduction to AI"
  * course (26 videos + interactive activities + the NeuroPocket app + teacher
- * resources) as a Code On The Go plugin that runs entirely offline.
+ * resources) as an AndroidIDE-Dev plugin that runs entirely offline.
  *
  * Shape:
  *   - this file: lifecycle + a side-menu launcher that opens the course full-screen

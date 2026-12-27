@@ -1,6 +1,6 @@
 The problem
 
-Every addon has up to six places its name or slug appears: the published name on the site, the name in the Code on the Go manager that installs it, the artifact filename, the GitHub src directory, the documentation HTML filename, and the title shown inside that documentation page. The current addons already show drift: different hyphenation, plurals, abbreviations, or leftover names from earlier drafts. This standard fixes that by making five of the six values derived automatically from one: the GitHub src directory name.
+Every addon has up to six places its name or slug appears: the published name on the site, the name in the AndroidIDE-Dev manager that installs it, the artifact filename, the GitHub src directory, the documentation HTML filename, and the title shown inside that documentation page. The current addons already show drift: different hyphenation, plurals, abbreviations, or leftover names from earlier drafts. This standard fixes that by making five of the six values derived automatically from one: the GitHub src directory name.
 
 The rules are the same for all four addon types. Only the artifact filename differs by type — a plugin compiles to a .aip, a template zips to a .ait (ADFA-6252).
 
@@ -14,7 +14,7 @@ Replace hyphens with spaces (APK-Analyzer → "APK Analyzer"). The display name 
 
 The published name on the site
 
-The name in the Code on the Go Extensions Manager — on its Plugins tab for a plugin, its Templates tab for a template
+The name in the AndroidIDE-Dev Extensions Manager — on its Plugins tab for a plugin, its Templates tab for a template
 
 The title/heading in the documentation HTML page
 

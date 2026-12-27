@@ -14,7 +14,7 @@ import android.widget.TextView
 
 /**
  * The wireframes' look (Appendix B, wireframe.css): pale background, white bordered cards and
- * fields, dark text, muted hints, and a blue accent for primary actions. CodeOnTheGo is often
+ * fields, dark text, muted hints, and a blue accent for primary actions. AndroidIDE-Dev is often
  * used in dark mode, so there's a matching dark palette, chosen from the system setting.
  */
 class Style(private val ctx: Context) {

@@ -12,7 +12,7 @@ class HelpPage(val mimeType: String, val bytes: ByteArray)
 class HelpException(message: String) : Exception(message)
 
 /**
- * Reads web_server_documentation.db, which uses CodeOnTheGo's documentation.db tables and
+ * Reads web_server_documentation.db, which uses AndroidIDE-Dev's documentation.db tables and
  * columns, with the same queries. Its pages are stored as plain HTML (compression 'none', no
  * template), so neither Brotli nor Pebble is needed; a row declaring either is refused clearly
  * rather than misread.
@@ -21,7 +21,7 @@ class HelpStore(private val sql: HelpSql) {
 
     companion object {
         const val CATEGORY = "shareyourapps_server"
-        /** CodeOnTheGo's CONTENT_CHUNK_SIZE: a row this long continues as <path>-1, <path>-2, … */
+        /** AndroidIDE-Dev's CONTENT_CHUNK_SIZE: a row this long continues as <path>-1, <path>-2, … */
         const val CHUNK_SIZE = 1024 * 1024
 
         private const val QUERY_TOOLTIP = "SELECT T.rowid, T.id, T.summary, T.detail FROM Tooltips AS T, " +
@@ -40,7 +40,7 @@ class HelpStore(private val sql: HelpSql) {
     }
 
     /**
-     * The documentation database rows behind a tooltip, for the ⓘ panel (as CodeOnTheGo's debug popup):
+     * The documentation database rows behind a tooltip, for the ⓘ panel (as AndroidIDE-Dev's debug popup):
      * the database's version; the tooltip's row and category; its button rows; and, for each button's
      * page, its content row and any continuation chunks. Each section is a title and its lines.
      */

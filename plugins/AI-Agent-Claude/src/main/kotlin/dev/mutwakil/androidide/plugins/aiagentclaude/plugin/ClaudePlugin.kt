@@ -205,7 +205,7 @@ class ClaudePlugin : IPlugin, DocumentationExtension {
             summary = "Your Claude API key. Claude won't respond without one.",
             detail = """
                 Keys start with <code>sk-ant-</code> and come from the Claude Console, not
-                from a Claude.ai subscription. When you tap <b>Save Key</b>, CoGo checks the
+                from a Claude.ai subscription. When you tap <b>Save Key</b>, AndroidIDE-Dev checks the
                 key with Claude, then stores it encrypted on this device. If Claude refuses
                 the key, it isn't saved, and any key you saved before is kept.<br><br>If
                 you're offline, you can still save the key without checking it. It will be
@@ -280,11 +280,11 @@ class ClaudePlugin : IPlugin, DocumentationExtension {
             tag = TOOLTIP_TAG_SETTINGS_GET_KEY,
             summary = "Opens the Claude Console in your browser, where you can create an API key. API use isn't free. (Internet access is required.)",
             detail = """
-                The page opens outside CoGo, so you can check the web address and sign in
+                The page opens outside AndroidIDE-Dev, so you can check the web address and sign in
                 normally.<br><br>To get a key, sign in, create a key, and copy it. Then return
                 to this page, paste it into the Claude API Key field, and tap <b>Save Key</b>.<br><br>The
                 Claude API is billed to prepaid credit, separate from a Claude.ai subscription.
-                For a free option, use AI Agent Local or AI Agent Gemini.<br><br>CoGo never sees
+                For a free option, use AI Agent Local or AI Agent Gemini.<br><br>AndroidIDE-Dev never sees
                 your password and never reads your clipboard.
             """.trimIndent(),
             buttons = listOf(

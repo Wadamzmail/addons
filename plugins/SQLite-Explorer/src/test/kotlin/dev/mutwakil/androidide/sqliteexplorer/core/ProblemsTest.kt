@@ -18,7 +18,7 @@ class ProblemsTest {
         assertFalse(sql.reconnect)
 
         val old = Problems.describe(UnsupportedServerException("no column types"))
-        assertTrue(old.message.contains("newer Code on the Go"))
+        assertTrue(old.message.contains("newer AndroidIDE-Dev"))
         assertFalse(old.reconnect)
 
         assertFalse(Problems.describe(SecurityException()).reconnect)
@@ -50,7 +50,7 @@ class ProblemsTest {
     @Test
     fun `a read timeout says the app may be frozen, a gone app does not`() {
         val timeout = Problems.describe(SocketTimeoutException()).message
-        assertTrue(timeout.endsWith("The app may be frozen in the background: bring it to the front (use Launch app in Code on the Go), then try again."))
+        assertTrue(timeout.endsWith("The app may be frozen in the background: bring it to the front (use Launch app in AndroidIDE-Dev), then try again."))
         assertFalse(timeout.contains("will continue"))
         assertFalse(Problems.describe(UnreachableException("x")).message.contains("frozen"))
         assertFalse(Problems.describe(TokenRejectedException()).message.contains("frozen"))

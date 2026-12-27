@@ -29,7 +29,7 @@ import android.os.RemoteException
 
 /**
  * The foreground service, in the app's main process. It keeps the app alive while the owner
- * is in CodeOnTheGo, and owns the server process: every start kills the old server process,
+ * is in AndroidIDE-Dev, and owns the server process: every start kills the old server process,
  * waits for it to die (so the port is free), and starts a fresh one.
  */
 class HostService : Service() {

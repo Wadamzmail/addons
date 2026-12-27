@@ -46,7 +46,7 @@ class ShareYourAppsFragment : Fragment() {
     private lateinit var st: Style
 
     // Registered before the Fragment starts, as the API requires. Launching through it makes the
-    // server see CodeOnTheGo as the caller.
+    // server see AndroidIDE-Dev as the caller.
     private val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         if (r.resultCode == Activity.RESULT_OK) {
             PublishFlow.onLaunchResult(r.data?.getIntExtra(ServerContract.RESULT_PORT, 0) ?: 0, null)
@@ -84,7 +84,7 @@ class ShareYourAppsFragment : Fragment() {
         // The action row, always visible: the status line above the Publish button.
         val bar = LinearLayout(ctx()).apply {
             orientation = LinearLayout.VERTICAL
-            // Tight but even padding: Code On The Go's own panel already leaves space below the plugin.
+            // Tight but even padding: AndroidIDE-Dev's own panel already leaves space below the plugin.
             setPadding(st.dp(20), st.dp(8), st.dp(20), st.dp(8))
             background = GradientDrawable().apply { setColor(st.surface) }
             elevation = st.dp(6).toFloat()

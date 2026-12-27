@@ -34,7 +34,7 @@ object ServerInstaller {
     /**
      * Pre-flight: decides whether to install. Throws PublishException for a downgrade.
      *
-     * CodeOnTheGo declares no package-visibility queries, so it can only see a server it
+     * AndroidIDE-Dev declares no package-visibility queries, so it can only see a server it
      * installed itself (with Run, or through this plugin). Nothing here depends on seeing it:
      * with no bundled APK the launch reports a missing server, and with one, an unseen server
      * is simply installed over.
@@ -82,7 +82,7 @@ object ServerInstaller {
      *
      * Before Android 13 the result receiver can't be registered as not exported, so any app could send it a
      * result. It takes only its own session's, and launches a confirmation screen only when it belongs to a
-     * system app (the package installer), without URI grants: otherwise another app could have Code On The Go
+     * system app (the package installer), without URI grants: otherwise another app could have AndroidIDE-Dev
      * open one of its own private screens.
      */
     fun install(app: Context, apk: File, done: (Result) -> Unit) {
@@ -152,7 +152,7 @@ object ServerInstaller {
     private fun explain(status: Int, msg: String): String = when {
         status == PackageInstaller.STATUS_FAILURE_ABORTED -> "the install was cancelled"
         // A newer server installed another way — from another owner's share screen, say — which this
-        // plugin can't see beforehand, since Code On The Go only sees apps it installed itself.
+        // plugin can't see beforehand, since AndroidIDE-Dev only sees apps it installed itself.
         "DOWNGRADE" in msg.uppercase() -> "This phone has a newer Share Your Apps Server than the one in this plugin, " +
             "perhaps from another owner's share screen. Update the Share Your Apps plugin, then publish again."
         status == PackageInstaller.STATUS_FAILURE_CONFLICT || status == PackageInstaller.STATUS_FAILURE_INCOMPATIBLE ->

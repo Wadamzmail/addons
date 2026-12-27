@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Light-mode palette. Semantic names shared with the other CoGo plugins (see Vector-Search) so
-  both modes have vetted contrast; the accent keeps the in-tree CodeOnTheGo BlueWave default.
+  Light-mode palette. Semantic names shared with the other AndroidIDE-Dev plugins (see Vector-Search) so
+  both modes have vetted contrast; the accent keeps the in-tree AndroidIDE-Dev BlueWave default.
   values-night/colors.xml holds the dark variants, and the host keeps this plugin's inflation
   Context in sync with the IDE's day/night setting, so a plain @color/plugin_* reference flips.
 -->

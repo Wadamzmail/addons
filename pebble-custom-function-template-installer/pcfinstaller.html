@@ -51,14 +51,14 @@
 <body>
 
 <h1>PCFInstaller</h1>
-<p class="meta">A Code on the Go (CoGo) plugin that installs two project templates for authoring and demonstrating Pebble Custom Functions.</p>
+<p class="meta">An AndroidIDE-Dev plugin that installs two project templates for authoring and demonstrating Pebble Custom Functions.</p>
 
 <h2 id="executive-overview">Executive overview</h2>
 <p>
-    PCFInstaller registers two new project templates with the Code on the Go IDE: <strong>PCFBuilder</strong> for authoring a Pebble Custom Function library (the <code>extensions.jar</code> artifact that Pebble loads), and <strong>PCFExample</strong> for consuming the resulting custom functions from a sample app. After installation the templates appear on the IDE's New Project screen, so a developer can scaffold a complete Pebble Custom Function workflow without copying files by hand.
+    PCFInstaller registers two new project templates with the AndroidIDE-Dev IDE: <strong>PCFBuilder</strong> for authoring a Pebble Custom Function library (the <code>extensions.jar</code> artifact that Pebble loads), and <strong>PCFExample</strong> for consuming the resulting custom functions from a sample app. After installation the templates appear on the IDE's New Project screen, so a developer can scaffold a complete Pebble Custom Function workflow without copying files by hand.
 </p>
 <p>
-    The plugin targets Code on the Go versions <strong>26.22 through 26.23</strong>. It requires only <code>filesystem.read</code> and <code>filesystem.write</code> permissions and performs no network calls at runtime.
+    The plugin targets AndroidIDE-Dev versions <strong>26.22 through 26.23</strong>. It requires only <code>filesystem.read</code> and <code>filesystem.write</code> permissions and performs no network calls at runtime.
 </p>
 
 <h2 id="core-functionality">Core functionality</h2>
@@ -72,7 +72,7 @@
 
 <h2 id="technical-architecture">Technical architecture</h2>
 <p>
-    PCFInstaller is a standard Code on the Go plugin module built with the <code>dev.mutwakil.androidide.plugins.build</code> Gradle plugin. The output of <code>./gradlew assemblePlugin</code> is <code>pcfinstaller.aip</code>, the bundle consumed by the IDE's Plugin Manager.
+    PCFInstaller is a standard AndroidIDE-Dev plugin module built with the <code>dev.mutwakil.androidide.plugins.build</code> Gradle plugin. The output of <code>./gradlew assemblePlugin</code> is <code>pcfinstaller.aip</code>, the bundle consumed by the IDE's Plugin Manager.
 </p>
 <p>
     At runtime the main class <code>dev.mutwakil.androidide.pcfinstaller.PCFInstaller</code> implements <code>IPlugin</code> and uses three IDE services obtained from <code>PluginContext.services</code>:
@@ -97,7 +97,7 @@
 
 <h2 id="usage">Usage</h2>
 <ol>
-    <li>Open the Code on the Go app on your Android device.</li>
+    <li>Open the AndroidIDE-Dev app on your Android device.</li>
     <li>Open <strong>Preferences &rarr; Plugin Manager</strong>.</li>
     <li>Either choose <strong>Install from URL</strong> (download icon, upper right) and paste the location of <code>pcfinstaller.aip</code>, or use the <strong>+</strong> button (lower right) to search the plugin catalog for <em>PCFTemplateInstallerPlugin</em>.</li>
     <li>Restart the IDE so the templates register.</li>

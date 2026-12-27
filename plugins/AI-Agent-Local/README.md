@@ -1,6 +1,6 @@
-# AI Agent Local plugin for CodeOnTheGo
+# AI Agent Local plugin for AndroidIDE-Dev
 
-On-device GGUF inference for CodeOnTheGo's AI plugins. Registers itself as the
+On-device GGUF inference for AndroidIDE-Dev's AI plugins. Registers itself as the
 `local` backend with [`ai-core`](../AI-Core/)'s `LlmInferenceService`, which is
 what `ai-core`'s Agent chat, `Code-Suggestions`, `Speech-to-Text` and
 `Vector-Search` actually talk to.
@@ -48,7 +48,7 @@ submodule + NDK/CMake). Notes on the fork live in
 Install **`ai-core` as well** — without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
 ai-core activate. Copy `build/plugin/ai-agent-local.aip` to the device, install
-via CodeOnTheGo's Plugin Manager, then restart the IDE.
+via AndroidIDE-Dev's Plugin Manager, then restart the IDE.
 
 The model file itself is chosen in **AI Core → Agent settings**; this backend
 reads that setting at request time.
@@ -113,4 +113,4 @@ root of `dev/mutwakil/androidide/plugins/aiagentlocal/`.
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / CodeOnTheGo.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.

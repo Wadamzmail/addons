@@ -207,7 +207,7 @@ class HookRunner(
                     // A refused start: the concurrency limit, or a permission the plugin lacks. An
                     // Error too: a LinkageError from a host with another API, or running out of
                     // memory while the IDE builds. Rethrown, it would reach the thread's
-                    // uncaught-exception handler and end Code on the Go, not just this run. Logged as
+                    // uncaught-exception handler and end AndroidIDE-Dev, not just this run. Logged as
                     // well as recorded: the Hooks tab's log is in memory, so a restart or newer runs lose it.
                     val reason = notStarted(e)
                     warn("Shell Hooks: ${script.original.name} for ${event.hook.id} did not start: $reason", e)

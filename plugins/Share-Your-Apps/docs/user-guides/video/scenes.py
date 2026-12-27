@@ -1,9 +1,9 @@
 # Each scene: (screen ID or 'card', the callout to zoom to — or None for the whole screen, part, title, narration).
 LONG = [
- ('card', None, '', 'Share Your Apps', "Share Your Apps lets you share the Android apps you build in Code On The Go with people nearby. No internet, no app store, and no accounts."),
+ ('card', None, '', 'Share Your Apps', "Share Your Apps lets you share the Android apps you build in AndroidIDE-Dev with people nearby. No internet, no app store, and no accounts."),
  ('card', None, '', 'Two parts', "It has two parts. The Share Your Apps plugin, where you describe your apps and publish them. And the Share Your Apps Server app, which serves them over Wi-Fi, or your phone's hotspot."),
  ('card', None, 'Part one', 'Creating your store', "First, creating your store."),
- ('P01', None, 'Creating your store', 'Install the plugin', "Install the plugin from Code On The Go's Addons Manager."),
+ ('P01', None, 'Creating your store', 'Install the plugin', "Install the plugin from AndroidIDE-Dev's Addons Manager."),
  ('P02', 1, 'Creating your store', 'Name your store', "In the Share Your Apps tab, give your store a name. A description, a header picture and a PIN are optional."),
  ('P04', 2, 'Creating your store', 'Add your apps', "Add a product for each app. Each card shows what buyers can download."),
  ('P05', 3, 'Creating your store', 'Choose the APK', "Choose the app's project, and the APK that buyers will install."),
@@ -35,7 +35,7 @@ LONG = [
 ]
 SHORT = [
  ('card', None, '', 'Share Your Apps', "Share Your Apps: share the apps you build, with people nearby."),
- ('P11', (1, 2), 'Publish', 'From Code On The Go', "Publish your apps, right from Code On The Go."),
+ ('P11', (1, 2), 'Publish', 'From AndroidIDE-Dev', "Publish your apps, right from AndroidIDE-Dev."),
  ('S04', 1, 'Let people in', 'Scan to join', "Buyers scan one code to join your phone's hotspot, and another to open the store."),
  ('B01', 2, 'No internet needed', 'Your store', "No internet, and no accounts. Just your store, in their browser."),
  ('B02', 3, 'One tap', 'Download', "One tap, and the app is on their phone."),

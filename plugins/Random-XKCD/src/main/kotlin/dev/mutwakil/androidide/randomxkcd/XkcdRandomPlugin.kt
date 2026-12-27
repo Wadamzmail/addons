@@ -14,7 +14,7 @@ import dev.mutwakil.androidide.plugins.extensions.UIExtension
  *   1. Show a random xkcd comic in the bottom-sheet "XKCD" tab.
  *   2. Demonstrate the canonical UI surface — buttons above the comic
  *      plus Android's standard single/double-tap gestures on the image.
- *   3. Be a small, readable "how to write a CoGo plugin" example.
+ *   3. Be a small, readable "how to write an AndroidIDE-Dev plugin" example.
  *
  * Reading order:
  *   - this file: lifecycle + tab registration + tooltip / docs wiring
@@ -82,7 +82,7 @@ class XkcdRandomPlugin : IPlugin, UIExtension, DocumentationExtension {
 
     // --- DocumentationExtension: three-tier tooltip on the tab ---
     //
-    // CoGo's per-plugin help API. Long-pressing the bottom-sheet tab
+    // AndroidIDE-Dev's per-plugin help API. Long-pressing the bottom-sheet tab
     // shows Tier 1; the tooltip's "See More" button reveals Tier 2;
     // a button inside Tier 2 opens Tier 3 as a full HTML page.
     //

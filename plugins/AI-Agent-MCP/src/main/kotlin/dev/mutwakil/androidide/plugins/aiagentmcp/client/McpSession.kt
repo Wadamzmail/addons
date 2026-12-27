@@ -56,7 +56,7 @@ class McpSession(
         /** The handshake method, named because the retry below has to exclude it. */
         private const val METHOD_INITIALIZE = "initialize"
 
-        private const val CLIENT_NAME = "CodeOnTheGo"
+        private const val CLIENT_NAME = "AndroidIDE-Dev"
         private const val CLIENT_VERSION = "1.0.0"
 
         /** `tools/list` pages followed before giving up, so a huge server cannot loop forever. */
@@ -319,7 +319,7 @@ class McpSession(
             JsonRpc.parseReply(document)
         } catch (e: JsonRpc.UnparsedReplyException) {
             // Refused rather than parsed, so the call or listing fails with the rule the reply broke
-            // instead of a StackOverflowError ending Code on the Go.
+            // instead of a StackOverflowError ending AndroidIDE-Dev.
             throw IOException("The server's reply to '$method' ${e.message}; it was not read.", e)
         } catch (e: Exception) {
             throw IOException("The server's reply to '$method' was not JSON-RPC: ${e.message}")

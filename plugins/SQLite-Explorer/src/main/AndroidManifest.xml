@@ -37,7 +37,7 @@
 
         <!-- 26.51: the first release with the renamed plugin API (dev.mutwakil.androidide,
              ADFA-174), which also has debugger.endpoints (26.49, ADFA-7139). The result format
-             this plugin needs (ADFA-7297, CodeOnTheGo#2319) is in no release yet, so the plugin
+             this plugin needs (ADFA-7297, AndroidIDE-Dev#2319) is in no release yet, so the plugin
              is held out of the gallery by tools/addons/skip.txt; raise this to that release
              when the skip line comes out. -->
         <meta-data

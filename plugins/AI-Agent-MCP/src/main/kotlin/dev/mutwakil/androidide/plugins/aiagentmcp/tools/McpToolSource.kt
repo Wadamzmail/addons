@@ -283,24 +283,24 @@ class McpToolSource internal constructor(
         cancel: () -> Unit,
         callTool: (String, Map<String, Any?>) -> McpCallResult,
     ): McpCallResult {
-        // A Code on the Go without the API has no such class: the lookup fails with a LinkageError, which is
+        // An AndroidIDE-Dev without the API has no such class: the lookup fails with a LinkageError, which is
         // that build's answer, not a fault of the app's debugger.
         val service = try {
             McpPlugin.getContext()?.services?.get(SqlTemplateService::class.java)
         } catch (e: LinkageError) {
-            Log.w(TAG, "This Code on the Go has no SqlTemplateService", e)
+            Log.w(TAG, "This AndroidIDE-Dev has no SqlTemplateService", e)
             null
         } catch (e: InterruptedException) {
             // Kept apart from the failures below, as SqlTemplateRead's host() does: an interrupt is a stop, not a
             // failure of the service, and swallowing it would lose the flag.
             throw e
         } catch (e: Exception) {
-            // The lookup itself failed (a permission revoked, this plugin being disabled): Code on the Go's failure,
+            // The lookup itself failed (a permission revoked, this plugin being disabled): AndroidIDE-Dev's failure,
             // not the app's, which was never contacted. Returned rather than thrown, so the catch in runTool does not
             // record it on the app's entry and mark a healthy app degraded.
-            Log.w(TAG, "Code on the Go's SqlTemplateService could not be looked up", e)
+            Log.w(TAG, "AndroidIDE-Dev's SqlTemplateService could not be looked up", e)
             val failure = SqlTemplateRead.hostFailed(e)
-            return McpCallResult(false, "", "Finding Code on the Go's template service: ${failure.errorMessage}")
+            return McpCallResult(false, "", "Finding AndroidIDE-Dev's template service: ${failure.errorMessage}")
         } ?: return McpCallResult(false, "", string(R.string.mcp_error_templates_unavailable))
         return SqlTemplateRead(service, callTool, cancel = cancel).run(arguments)
     }
@@ -435,7 +435,7 @@ class McpToolSource internal constructor(
      * Every remote tool declares that it requires approval and is not read-only: this plugin cannot
      * know what a server's tool does, and guessing on the permissive side is the one guess that
      * cannot be undone. The one exception is [preApproved]: a readOnlyHint tool of the automatic
-     * debugger entry, whose server Code on the Go itself installed, declares no approval needed. Its
+     * debugger entry, whose server AndroidIDE-Dev itself installed, declares no approval needed. Its
      * `execute`, which writes, never does, whatever hint it carries (`ReadOnlyTrust.isReadOnly`).
      * AI-Core overrides `requiresApproval` to true for every contributed tool
      * (`ContributedToolHandler`), so the Agent still asks. For a read-only tool, AI-Core 3.6.0 or

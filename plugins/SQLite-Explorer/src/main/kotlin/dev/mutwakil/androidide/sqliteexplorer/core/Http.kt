@@ -22,7 +22,7 @@ class UnreachableException(message: String, cause: Throwable? = null) : IOExcept
 /**
  * HTTP to the database debugger, which listens only on 127.0.0.1 and always answers with plain JSON.
  *
- * [HttpURLConnection] rather than a library: plugins run in Code on the Go's class loader, where a bundled
+ * [HttpURLConnection] rather than a library: plugins run in AndroidIDE-Dev's class loader, where a bundled
  * OkHttp clashes with the host's copy.
  */
 class LoopbackTransport(

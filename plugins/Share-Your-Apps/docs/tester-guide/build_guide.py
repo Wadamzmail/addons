@@ -23,15 +23,15 @@ def bullets(items, numbered=False):
 title=ParagraphStyle('t',fontName='Helvetica-Bold',fontSize=19,leading=22,textColor=colors.white)
 sub=ParagraphStyle('st',fontName='Helvetica',fontSize=10,leading=13,textColor=CREAM)
 W=7.5*inch
-head=Table([[Image(os.path.join(HERE,'octopus.png'),0.72*inch,0.72*inch),[P('Share Your Apps — tester guide',title),P('Share the apps you build in Code On The Go with people nearby. No internet or accounts needed.',sub)]]],colWidths=[0.95*inch,W-0.95*inch])
+head=Table([[Image(os.path.join(HERE,'octopus.png'),0.72*inch,0.72*inch),[P('Share Your Apps — tester guide',title),P('Share the apps you build in AndroidIDE-Dev with people nearby. No internet or accounts needed.',sub)]]],colWidths=[0.95*inch,W-0.95*inch])
 head.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),TEAL),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('LEFTPADDING',(0,0),(-1,-1),10),('RIGHTPADDING',(0,0),(-1,-1),10),('TOPPADDING',(0,0),(-1,-1),8),('BOTTOMPADDING',(0,0),(-1,-1),8)]))
 aw=Table([['']*20],colWidths=[W/20]*20,rowHeights=[7])
 aw.setStyle(TableStyle([('BACKGROUND',(i,0),(i,0),RED if i%2==0 else CREAM) for i in range(20)]+[('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),0)]))
 s=[aw,head,Spacer(1,6),
- P('Share Your Apps has two parts: the <b>Share Your Apps plugin</b>, which you install in Code On The Go, and the <b>Share Your Apps Server</b> app, which the plugin installs for you. People nearby open your store in their phone\'s browser, and download your APK, your source, or both.'),
- P('<b>You\'ll need:</b> Android 9 or later, Code On The Go, and an app you\'ve built at least once, so it has an APK.'),
+ P('Share Your Apps has two parts: the <b>Share Your Apps plugin</b>, which you install in AndroidIDE-Dev, and the <b>Share Your Apps Server</b> app, which the plugin installs for you. People nearby open your store in their phone\'s browser, and download your APK, your source, or both.'),
+ P('<b>You\'ll need:</b> Android 9 or later, AndroidIDE-Dev, and an app you\'ve built at least once, so it has an APK.'),
  P('1. Install the plugin',h2),
- bullets(['Download the <b>.aip</b> file attached to ticket ADFA-6207.','In Code On The Go, open the <b>Addons Manager</b>. Uninstall any earlier Share Your Apps plugin, then install that file, and activate the plugin.','A <b>Share Your Apps</b> tab appears.'],True),
+ bullets(['Download the <b>.aip</b> file attached to ticket ADFA-6207.','In AndroidIDE-Dev, open the <b>Addons Manager</b>. Uninstall any earlier Share Your Apps plugin, then install that file, and activate the plugin.','A <b>Share Your Apps</b> tab appears.'],True),
  P('2. Make your store',h2),
  bullets(['Enter a <b>store name</b>. The description and header image are optional.',
   'Tap <b>+ Add product</b>, then <b>Choose</b> its project and its APK. Tick <b>Publish the source</b> to share the source code too; build output and signing files are left out automatically.',
@@ -41,7 +41,7 @@ s=[aw,head,Spacer(1,6),
  P('Everything saves as you type, but buyers only see changes after you publish.'),
  P('3. Publish',h2),
  P('Tap <b>Publish</b>. The first time, Android asks you to allow three things; allow each one:'),
- bullets(['<b>Code On The Go installing apps</b> — needed once, to install Share Your Apps Server.','<b>All files access</b> for Share Your Apps Server — so it can read your store.','<b>Nearby devices</b> — asked only when the server needs to start its own hotspot: no Wi-Fi, and no Mobile hotspot.'],True),
+ bullets(['<b>AndroidIDE-Dev installing apps</b> — needed once, to install Share Your Apps Server.','<b>All files access</b> for Share Your Apps Server — so it can read your store.','<b>Nearby devices</b> — asked only when the server needs to start its own hotspot: no Wi-Fi, and no Mobile hotspot.'],True),
  P('It ends with <b>Published … files verified.</b> If a product has nothing to download, the message names it as <b>Left out</b>, and says why.'),
  P('4. Let buyers in',h2),
  P('Open the <b>Share Your Apps Server</b> app and tap <b>Show QR codes for buyers</b>. Buyers scan the first code to join the network, then the second to open the store.'),
@@ -52,7 +52,7 @@ s=[aw,head,Spacer(1,6),
  P('On a hotspot, which has no internet, a buyer\'s phone may try mobile data instead. If a buyer can\'t open the store, have them turn on airplane mode, then turn Wi-Fi back on — and to turn airplane mode off afterwards.'),
  PageBreak(),
  P('5. Share your store with another seller',h2),
- P('Someone nearby can serve a copy of your store from their own phone, so it reaches buyers where you aren\'t. They don\'t need Code On The Go.'),
+ P('Someone nearby can serve a copy of your store from their own phone, so it reaches buyers where you aren\'t. They don\'t need AndroidIDE-Dev.'),
  bullets(['On your phone: <b>Share Your Apps Server</b> → <b>Manage server</b> → <b>Share this store…</b>',
   'If their phone doesn\'t have Share Your Apps Server, they scan the <b>small</b> QR code with its camera, and install the app it downloads.',
   'They scan the <b>large</b> QR code with the camera and open the link — or, in Share Your Apps Server, tap <b>Import a store…</b> and type the code.',

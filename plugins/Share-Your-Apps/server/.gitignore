@@ -7,7 +7,7 @@ build/
 captures/
 *.hprof
 
-# IDE and editor state (.cg is CodeOnTheGo's)
+# IDE and editor state (.cg is AndroidIDE-Dev's)
 .cg/
 .idea/
 *.iml

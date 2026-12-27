@@ -3,7 +3,7 @@ package dev.mutwakil.androidide.sqliteexplorer.core
 import org.json.JSONObject
 
 /**
- * The database debugger of one app: Code on the Go's stored port and token for it. Equal when all four match, which
+ * The database debugger of one app: AndroidIDE-Dev's stored port and token for it. Equal when all four match, which
  * is how [EndpointChoice.choose] tells an endpoint that already failed from one the app has reported since.
  */
 data class Endpoint(val applicationId: String, val port: Int, val token: String, val updatedAtMillis: Long) {
@@ -20,7 +20,7 @@ object EndpointChoice {
         class One(val endpoint: Endpoint) : Outcome()
 
         /**
-         * Every listed endpoint is one that already failed. Code on the Go never expires an endpoint, so a stopped
+         * Every listed endpoint is one that already failed. AndroidIDE-Dev never expires an endpoint, so a stopped
          * app stays listed with its old port and token until it reports again; connecting would fail the same way.
          */
         class Stale(val endpoints: List<Endpoint>) : Outcome()
@@ -58,7 +58,7 @@ object EndpointChoice {
 }
 
 /**
- * The endpoints that failed as unreachable or with a refused token, for the screen's lifetime. Code on the Go keeps
+ * The endpoints that failed as unreachable or with a refused token, for the screen's lifetime. AndroidIDE-Dev keeps
  * listing a stopped app's old port and token, so [EndpointChoice.choose] skips an endpoint equal to one of these.
  * Written from a background thread too (a verified call), hence the concurrent set.
  */

@@ -58,12 +58,12 @@ class ShareYourAppsPlugin : IPlugin, UIExtension, DocumentationExtension {
         )
     )
 
-    // CodeOnTheGo files these under plugin_<pluginId> itself; this value is informational.
+    // AndroidIDE-Dev files these under plugin_<pluginId> itself; this value is informational.
     override fun getTooltipCategory(): String = "plugin_dev.mutwakil.androidide.shareyourapps"
     override fun getTooltipEntries(): List<PluginTooltipEntry> = Help.entries
     override fun onDocumentationInstall(): Boolean = true
     override fun onDocumentationUninstall() {}
-    /** Tier 3: the offline pages in src/main/assets/docs/, which CodeOnTheGo indexes and serves. */
+    /** Tier 3: the offline pages in src/main/assets/docs/, which AndroidIDE-Dev indexes and serves. */
     override fun getTier3DocsAssetPath(): String = "docs"
 
     override fun getMainMenuItems(): List<MenuItem> = emptyList()

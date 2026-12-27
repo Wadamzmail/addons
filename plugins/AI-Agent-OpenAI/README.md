@@ -1,6 +1,6 @@
-# AI Agent OpenAI plugin for CodeOnTheGo
+# AI Agent OpenAI plugin for AndroidIDE-Dev
 
-OpenAI-compatible inference for CodeOnTheGo's AI plugins. Registers itself as the
+OpenAI-compatible inference for AndroidIDE-Dev's AI plugins. Registers itself as the
 `openai` backend with [`ai-core`](../AI-Core/)'s `LlmInferenceService`, which is
 what `ai-core`'s Agent chat, `Code-Suggestions`, `Speech-to-Text`
 and `Vector-Search` actually talk to.
@@ -117,7 +117,7 @@ one.
 Install **`ai-core` as well** — without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
 ai-core activate. Copy `build/plugin/ai-agent-openai.aip` to the device, install
-via CodeOnTheGo's Plugin Manager, then restart the IDE.
+via AndroidIDE-Dev's Plugin Manager, then restart the IDE.
 
 ## Native function calling
 
@@ -216,4 +216,4 @@ are covered by 245 JVM tests.
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / CodeOnTheGo.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.

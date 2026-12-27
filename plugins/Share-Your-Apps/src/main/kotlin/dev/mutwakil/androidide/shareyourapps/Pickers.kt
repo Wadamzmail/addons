@@ -34,7 +34,7 @@ object Pickers {
     }
 
     /**
-     * The APKs the project has built, newest first, from any module's outputs/apk. CodeOnTheGo 26.45
+     * The APKs the project has built, newest first, from any module's outputs/apk. AndroidIDE-Dev 26.45
      * and later build into its own private storage instead of the project's build folders (see
      * [relocatedBuildTree]); older versions, and projects not yet synced since, still use the project's.
      */
@@ -47,7 +47,7 @@ object Pickers {
             .flatMap { module -> File(module, "outputs/apk").walkTopDown().filter { it.isFile && it.name.endsWith(".apk") } }
         val apks = (inProject + relocated).sortedByDescending { it.lastModified() }.toList()
         if (apks.isEmpty()) {
-            message(ctx, "Choose an APK", "This project hasn't built an APK yet. Build it in CodeOnTheGo, then try again.")
+            message(ctx, "Choose an APK", "This project hasn't built an APK yet. Build it in AndroidIDE-Dev, then try again.")
             return
         }
         val fmt = SimpleDateFormat("MMM d, HH:mm", Locale.US)
@@ -62,15 +62,15 @@ object Pickers {
     }
 
     /**
-     * Where CodeOnTheGo 26.45+ builds [projectRoot]: `no_backup/gradle-build/<key>`, the root build's modules under
-     * `main/`. The key is CodeOnTheGo's ProjectStorageKey.of() of the project's canonical path, copied exactly:
-     * CodeOnTheGo offers plugins no API for build outputs, so if it changes the key, this must change with it.
+     * Where AndroidIDE-Dev 26.45+ builds [projectRoot]: `no_backup/gradle-build/<key>`, the root build's modules under
+     * `main/`. The key is AndroidIDE-Dev's ProjectStorageKey.of() of the project's canonical path, copied exactly:
+     * AndroidIDE-Dev offers plugins no API for build outputs, so if it changes the key, this must change with it.
      * The APKs it finds are stored as paths relative to shared storage, through `..`, like every other path.
      */
     fun relocatedBuildTree(ctx: Context, projectRoot: File): File =
         File(ctx.noBackupFilesDir, "gradle-build/" + storageKey(runCatching { projectRoot.canonicalFile }.getOrElse { projectRoot.absoluteFile }))
 
-    /** CodeOnTheGo's ProjectStorageKey.of(): `<sanitized name>-<first 16 hex digits of the path's SHA-256>`. */
+    /** AndroidIDE-Dev's ProjectStorageKey.of(): `<sanitized name>-<first 16 hex digits of the path's SHA-256>`. */
     fun storageKey(projectRoot: File): String {
         val normalized = projectRoot.absoluteFile.normalize().path
         val hash = java.security.MessageDigest.getInstance("SHA-256").digest(normalized.toByteArray(Charsets.UTF_8))

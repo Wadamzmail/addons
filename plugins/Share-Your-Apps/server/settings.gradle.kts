@@ -9,7 +9,7 @@ pluginManagement {
 // AGP 9 compiles Kotlin itself and refuses the `org.jetbrains.kotlin.android` plugin.
 // It takes the compiler from the kotlin-gradle-plugin jar on this classpath, so this
 // is where the Kotlin version is pinned, beside AGP: the two must share a class loader.
-// Code On The Go injects the on-device Maven repo here so it resolves offline.
+// AndroidIDE-Dev injects the on-device Maven repo here so it resolves offline.
 buildscript {
   repositories {
     google()

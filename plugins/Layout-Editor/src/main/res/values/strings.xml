@@ -9,7 +9,7 @@
     <string name="cd_delete">Delete</string>
     <string name="cd_more_options">More options</string>
     <string name="send_feedback">Send feedback</string>
-    <string name="back_to_cogo">Back to Code on the Go</string>
+    <string name="back_to_cogo">Back to AndroidIDE-Dev</string>
     <string name="date">%1$s: %2$s</string>
     <string name="date_created_label">Created</string>
     <string name="date_modified_label">Modified</string>
@@ -32,7 +32,7 @@
     <string name="xml_error_empty_file">%1$s is empty, so there is nothing to edit.</string>
     <string name="xml_error_not_loaded">This layout could not be opened in the editor, so it was left unchanged on disk.</string>
     <string name="xml_error_nothing_to_save">The canvas is empty. Add a view before saving, or exit without saving to keep the file as it is.</string>
-    <string name="app_name" translatable="false">Code on the Go</string>
+    <string name="app_name" translatable="false">AndroidIDE-Dev</string>
     <string name="msg_font_copy_failed">Could not save the font file. Please try again.</string>
     <string name="msg_unsupported_color_format">Unsupported color format: %s</string>
     <string name="title_preference">Preferences</string>

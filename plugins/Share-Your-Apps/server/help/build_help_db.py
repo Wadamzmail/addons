@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds web_server_documentation.db, the Share Your Apps Server app's three-tier help.
 
-Same tables and columns as CodeOnTheGo's documentation.db, so its queries work unchanged.
+Same tables and columns as AndroidIDE-Dev's documentation.db, so its queries work unchanged.
 Every page is plain HTML (compression 'none', templateId 0), which needs neither Brotli nor
 Pebble to read. Run it, then copy the .db into app/src/main/assets/:
 
@@ -10,7 +10,7 @@ Pebble to read. Run it, then copy the .db into app/src/main/assets/:
 import sqlite3, sys, os
 
 CATEGORY = "shareyourapps_server"
-CHUNK = 1024 * 1024  # CodeOnTheGo's CONTENT_CHUNK_SIZE: longer rows continue as <path>-1, <path>-2, ...
+CHUNK = 1024 * 1024  # AndroidIDE-Dev's CONTENT_CHUNK_SIZE: longer rows continue as <path>-1, <path>-2, ...
 
 # The same pale beige as the tooltips, so every tier of help looks alike; code on a slightly deeper beige.
 # In dark mode, the same warm dark brown as the tooltips (Palette.help), with light text.
@@ -24,12 +24,12 @@ def page(title, body):
 
 PAGES = {
     "index.html": page("Share Your Apps Server", """
-<p>Share Your Apps Server serves the store you publish with the <b>Share Your Apps</b> plugin in Code On The Go.
+<p>Share Your Apps Server serves the store you publish with the <b>Share Your Apps</b> plugin in AndroidIDE-Dev.
 People on the same Wi-Fi network or hotspot open it in their phone's browser to download your apps and their source.</p>
 <h2>How it fits together</h2>
 <ol>
-<li>In Code On The Go, open the <b>Share Your Apps</b> tab, fill in your catalog, and tap <b>Publish</b>.</li>
-<li>The plugin builds a new copy of the store and starts this server on it. You stay in Code On The Go.</li>
+<li>In AndroidIDE-Dev, open the <b>Share Your Apps</b> tab, fill in your catalog, and tap <b>Publish</b>.</li>
+<li>The plugin builds a new copy of the store and starts this server on it. You stay in AndroidIDE-Dev.</li>
 <li>This screen then shows <i>Serving</i> and the store's address, with a button beside it that copies it.</li>
 </ol>
 <h2>Keeping it running</h2>
@@ -250,8 +250,8 @@ on again. The store's own port can't be 6176, as that's kept for MCP control.</p
 }
 
 TOOLTIPS = [  # tag, summary (Tier 1), detail (Tier 2), [(button text, page)]
-    ("server.overview", "<b>Share Your Apps Server</b><br>Serves the store you publish from Code On The Go.",
-     "<p>Publish from the <b>Share Your Apps</b> tab in Code On The Go, and this app serves the result to phones on the same network.</p>",
+    ("server.overview", "<b>Share Your Apps Server</b><br>Serves the store you publish from AndroidIDE-Dev.",
+     "<p>Publish from the <b>Share Your Apps</b> tab in AndroidIDE-Dev, and this app serves the result to phones on the same network.</p>",
      [("About Share Your Apps Server", "index.html")]),
     ("server.status", "Whether the server is running, and what it's serving.",
      "<p>While it's serving, the store's address appears below, with a button beside it that copies it.</p>", []),
@@ -318,7 +318,7 @@ TOOLTIPS = [  # tag, summary (Tier 1), detail (Tier 2), [(button text, page)]
      "On its expiry date it's deleted from this phone. To serve it longer, or to get a newer version, import a new copy from its owner.</p>", []),
     ("server.copy_serve", "Serve the copy to buyers nearby, from this phone.",
      "<p>Buyers use it exactly as they would any store: <b>Show QR codes for buyers</b> works the same way. "
-     "Publishing your own store from Code On The Go serves that instead, and keeps the copy for later.</p>", []),
+     "Publishing your own store from AndroidIDE-Dev serves that instead, and keeps the copy for later.</p>", []),
     ("server.copy_pin", "Optional: a PIN buyers enter before reaching the store.",
      "<p>Up to six digits, or leave it blank for no PIN. It's yours, not the owner's: it's never part of the copy. "
      "A change applies the next time you serve the store.</p>", []),

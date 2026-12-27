@@ -19,7 +19,7 @@
 
         <meta-data
             android:name="plugin.description"
-            android:value="Adds two Python project templates to Code On the Go (a Flask web app and a starter project), with on-device Python install and built-in run, install, and test actions." />
+            android:value="Adds two Python project templates to AndroidIDE-Dev (a Flask web app and a starter project), with on-device Python install and built-in run, install, and test actions." />
 
         <meta-data
             android:name="plugin.author"

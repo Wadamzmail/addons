@@ -40,7 +40,7 @@ import org.junit.Test
  * A host whose plugin-api differs from the one this plugin was built against answers a call with an
  * Error (AbstractMethodError, NoSuchMethodError, another LinkageError), not an Exception. On this
  * plugin's own coroutines such an Error reached the IDE's uncaught-exception handler, which crashes
- * Code on the Go, since a plugin runs in its process.
+ * AndroidIDE-Dev, since a plugin runs in its process.
  */
 class McpPluginHostErrorTest {
 

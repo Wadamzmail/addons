@@ -1,6 +1,6 @@
 # Project templates
 
-A template adds an entry to the **New Project** screen in Code on the Go. It ships as a
+A template adds an entry to the **New Project** screen in AndroidIDE-Dev. It ships as a
 `.ait` file: a ZIP holding one or more project skeletons and their metadata. The IDE reads it
 directly.
 
@@ -57,7 +57,7 @@ change per project with placeholders.
 
 ## 3. Mark the files that need substitution
 
-Add `.peb` to any file that contains a placeholder. Code on the Go renders it and removes the
+Add `.peb` to any file that contains a placeholder. AndroidIDE-Dev renders it and removes the
 suffix. Every other file is copied byte for byte, so binary files are safe.
 
 `app/build.gradle.kts` becomes `app/build.gradle.kts.peb`.
@@ -212,7 +212,7 @@ This is what the gallery shows.
 ```
 
 `template.id` must be unique and must never change across releases. `template.version` is a
-dotted number. `minAppVersion` is the oldest Code on the Go release your bundle works on,
+dotted number. `minAppVersion` is the oldest AndroidIDE-Dev release your bundle works on,
 written as `YY.ww`. 26.36 is the first release with the Extensions Manager, so no bundle can
 go lower.
 
@@ -230,7 +230,7 @@ repository.
 - `<title>` is the display name exactly: the directory name with hyphens replaced by spaces.
 - The `<h1>` contains that name.
 - No `<script>` and no inline event handler. These pages are served from the site origin.
-- Write **Code on the Go** in full. Not CoGo, not CotG, not CodeOnTheGo.
+- Write **AndroidIDE-Dev** in full. Not AndroidIDE-Dev, not AndroidIDE-Dev, not AndroidIDE-Dev.
 
 `icon_day.png` and `icon_night.png` are both required.
 
@@ -253,7 +253,7 @@ unzip -l dist/my-templates.ait
 This is the same script the publish workflow runs, so a local build and a published one agree.
 It calls `scripts/build-ait.sh`, which takes the file list from `templates.json`, pins every
 mtime, and writes a stored, sorted archive. With no name it builds every template. A template
-needs no Code on the Go jars and no Gradle.
+needs no AndroidIDE-Dev jars and no Gradle.
 
 Confirm `templates.json` appears bare at the root, with no directory in front of it. The IDE
 looks it up by that exact name and finds nothing otherwise. Confirm too that `addon.json`,
@@ -278,7 +278,7 @@ generation**, on the device, and nowhere earlier.
 
 1. Copy the `.ait` onto the device — `adb push out/my-templates.ait /sdcard/Download/` is
    enough.
-2. In Code on the Go, open **Preferences → Extensions Manager**. The screen is titled
+2. In AndroidIDE-Dev, open **Preferences → Extensions Manager**. The screen is titled
    **Plugins & Templates**.
 3. Switch to the **Templates** tab.
 4. Tap the **+** button, bottom right. The system file picker opens.

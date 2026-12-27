@@ -25,7 +25,7 @@ class SqlTemplateReadTest {
     /** A host that records the render's input and runs [script] in place of a template. */
     private class FakeHost(
         val schemas: List<RoomSchema> = emptyList(),
-        /** Thrown by the matching call as Code on the Go's own service would, not wrapped as a template failure. */
+        /** Thrown by the matching call as AndroidIDE-Dev's own service would, not wrapped as a template failure. */
         val listFails: Exception? = null,
         val schemasFail: Exception? = null,
         val renderFails: Exception? = null,
@@ -485,24 +485,24 @@ class SqlTemplateReadTest {
         assertEquals("path escapes the project", result.errorMessage)
     }
 
-    // Code on the Go's own failures say nothing of the app: they come back as a failed result, never thrown, so
+    // AndroidIDE-Dev's own failures say nothing of the app: they come back as a failed result, never thrown, so
     // McpToolSource does not mark the debugger entry degraded for them.
     @Test fun failuresOfCodeOnTheGosServiceAreFailedResultsNotExceptions() {
         val listing = SqlTemplateRead(FakeHost(listFails = SecurityException("no permission")), app()).run(emptyMap())
         assertFalse(listing.success)
-        assertEquals("Listing the project's templates: Code on the Go did not allow it: no permission", listing.errorMessage)
+        assertEquals("Listing the project's templates: AndroidIDE-Dev did not allow it: no permission", listing.errorMessage)
 
         val schemas = read(FakeHost(schemasFail = IllegalStateException("main thread")))
-        assertEquals("Reading the project's Room schemas: Code on the Go could not do it: main thread", schemas.errorMessage)
+        assertEquals("Reading the project's Room schemas: AndroidIDE-Dev could not do it: main thread", schemas.errorMessage)
 
         val stopped = read(FakeHost(renderFails = java.util.concurrent.CancellationException("plugin disabled")))
         assertFalse(stopped.success)
         assertTrue(stopped.errorMessage, stopped.errorMessage!!.contains("disabled or unloaded: plugin disabled"))
 
         val denied = read(FakeHost(renderFails = SecurityException("no permission")))
-        assertEquals("Code on the Go did not allow it: no permission", denied.errorMessage)
+        assertEquals("AndroidIDE-Dev did not allow it: no permission", denied.errorMessage)
         val state = read(FakeHost(renderFails = IllegalStateException("no project is open")))
-        assertEquals("Code on the Go could not do it: no project is open", state.errorMessage)
+        assertEquals("AndroidIDE-Dev could not do it: no project is open", state.errorMessage)
         assertThrows(InterruptedException::class.java) { read(FakeHost(renderFails = InterruptedException())) }
     }
 

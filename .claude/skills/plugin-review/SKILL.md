@@ -1,6 +1,6 @@
 ---
 name: cogo-plugin-review
-description: Review a Code on the Go (CoGo or cotg) plugin project for submission readiness — verify the assemblePlugin build, audit actual security risks, and score the code against the submission rubric (compatibility, resource discipline, build reproducibility, native binaries, reflection ban, html documentation, tooltips and in-app help, manifest completeness, icons and imagery). Use when the user asks to review, audit, or check a Code on the Go plugin repo.
+description: Review an AndroidIDE-Dev (or cotg) plugin project for submission readiness — verify the assemblePlugin build, audit actual security risks, and score the code against the submission rubric (compatibility, resource discipline, build reproducibility, native binaries, reflection ban, html documentation, tooltips and in-app help, manifest completeness, icons and imagery). Use when the user asks to review, audit, or check an AndroidIDE-Dev plugin repo.
 metadata:
   author: Hal Eisen
   keywords:
@@ -13,14 +13,14 @@ metadata:
 
 ## When to invoke
 
-Triggered by requests like "review this CotG plugin", "does this plugin build", or any plugin project that shows these markers:
+Triggered by requests like "review this AndroidIDE-Dev plugin", "does this plugin build", or any plugin project that shows these markers:
 
 - `build.gradle.kts` applies `dev.mutwakil.androidide.plugins.build`
 - `libs/plugin-api.jar` and/or `libs/gradle-plugin.jar` present
 - `src/main/AndroidManifest.xml` uses `plugin.*` meta-data keys (`plugin.id`, `plugin.main_class`, `plugin.permissions`, etc.)
 - Main class implements `dev.mutwakil.androidide.plugins.IPlugin`
 
-If none match, stop and tell the user this doesn't look like a CoGo plugin.
+If none match, stop and tell the user this doesn't look like an AndroidIDE-Dev plugin.
 
 ## Workflow
 
@@ -104,7 +104,7 @@ Search the source tree:
 - Must be at the top-level of the plugin folder, named after the **plugin folder** (kebab-case) with a `.html` extension: `template-manager/` → `template-manager.html`. The short folder-name form is preferred; a `-documentation` suffix (`random-xkcd-documentation.html`) is also acceptable. Do **not** name it after the lowercase `pluginBuilder { pluginName }` when that differs from the folder (i.e. not `templatemanagerplugin.html`).
 
 #### 6.7 Tooltips and in-app help
-Code on the Go has a three-tier in-IDE help model: Tier 1 (brief) and Tier 2 (more detail) are tooltips; Tier 3 is a full offline web page reached from a button on the tooltip. Plugins participate through `DocumentationExtension` (all symbols verifiable in `plugin-api.jar`). This is separate from the 6.6 install-decision page — grade them independently.
+AndroidIDE-Dev has a three-tier in-IDE help model: Tier 1 (brief) and Tier 2 (more detail) are tooltips; Tier 3 is a full offline web page reached from a button on the tooltip. Plugins participate through `DocumentationExtension` (all symbols verifiable in `plugin-api.jar`). This is separate from the 6.6 install-decision page — grade them independently.
 
 - **Implements the extension**: confirm the main class (or one of the plugin's classes) implements `DocumentationExtension`. `grep -rlE 'DocumentationExtension' src --include='*.kt' --include='*.java'`. Absent → **Fail** (no in-app help at all).
 - **Every UI element has a tooltip**: reuse the extension enumeration from *Manifest completeness* below. For each contributed `NavigationItem` / `MenuItem` / `TabItem` / FAB / toolbar action, confirm `tooltipTag` is set; for each `EditorTabItem`, confirm `tooltip` is set. Any custom `View` the plugin shows (dialog, fragment, bottom sheet) must be wired to the tooltip system (`IdeTooltipService.showTooltip(...)` or `View.displayTooltipOnLongPress(...)`). One or more contributed elements with no tooltip → **Fail** ("all UI elements" is the bar); a stray non-interactive view missing one → **Partial**.

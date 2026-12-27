@@ -193,10 +193,10 @@ class LocalLlmPlugin : IPlugin, DocumentationExtension {
             tag = TOOLTIP_TAG_SETTINGS_LOCAL_MODEL,
             summary = "Choose the <code>.gguf</code> model file to run.",
             detail = """
-                After you select a <code>.gguf</code> model, CoGo uses the file from where
+                After you select a <code>.gguf</code> model, AndroidIDE-Dev uses the file from where
                 it's saved. If you move the file, tap <b>Browse for Model File</b> and choose
                 it from its new location. You'll also need to choose it again if you delete
-                it, remove its storage card, or clear CoGo's app data.
+                it, remove its storage card, or clear AndroidIDE-Dev's app data.
             """.trimIndent(),
             buttons = listOf(
                 PluginTooltipButton(
@@ -211,7 +211,7 @@ class LocalLlmPlugin : IPlugin, DocumentationExtension {
             tag = TOOLTIP_TAG_SETTINGS_LOCAL_SHA,
             summary = "A place to note the model file's SHA-256 checksum, if you want a record of it. This field is optional.",
             detail = """
-                CoGo doesn't check the file against this value. It only saves what you type,
+                AndroidIDE-Dev doesn't check the file against this value. It only saves what you type,
                 and never sends it anywhere. If the model's download page lists a checksum,
                 you can paste it here to remember exactly which file you chose.
             """.trimIndent(),
@@ -228,7 +228,7 @@ class LocalLlmPlugin : IPlugin, DocumentationExtension {
             tag = TOOLTIP_TAG_SETTINGS_SIMPLE_PROMPT,
             summary = "Gives small models shorter instructions, which they follow more reliably. This option is on by default.",
             detail = """
-                With every message, CoGo sends the model a set of instructions about how to
+                With every message, AndroidIDE-Dev sends the model a set of instructions about how to
                 work with your project. Small models running on a device often get confused
                 by the full set. If you're running a larger model that can handle the full
                 instructions, clear this checkbox.
@@ -247,7 +247,7 @@ class LocalLlmPlugin : IPlugin, DocumentationExtension {
             summary = "Loads the model even though this device may not have enough free memory for it.",
             detail = """
                 Loading may work, fail quickly, or fail after several minutes. While it's
-                loading, CoGo may stop responding. To free up memory, close other apps
+                loading, AndroidIDE-Dev may stop responding. To free up memory, close other apps
                 before you tap this button.
             """.trimIndent(),
             buttons = listOf(

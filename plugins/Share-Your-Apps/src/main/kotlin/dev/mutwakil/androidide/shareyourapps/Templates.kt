@@ -84,7 +84,7 @@ Wi-Fi network or hotspot.
   and everything in this folder can be read by other apps on this device.
   Don't publish anything you want to keep private.
 
-- To change what's published, use the Share Your Apps plugin in Code On The Go.
+- To change what's published, use the Share Your Apps plugin in AndroidIDE-Dev.
   Don't edit these files by hand.
 
 - If you no longer use Share Your Apps, you can delete this folder. The store

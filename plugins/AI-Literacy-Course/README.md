@@ -1,6 +1,6 @@
 # AI Literacy Course
 
-A Code On The Go plugin that bundles Learn AI Anywhere's offline
+An AndroidIDE-Dev plugin that bundles Learn AI Anywhere's offline
 **"Introduction to AI"** course and plays it full-screen, fully offline.
 Twenty-six short lesson videos plus interactive activities, the NeuroPocket
 machine-learning app, and teacher resources — all on-device, no internet

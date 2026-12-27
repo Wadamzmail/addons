@@ -204,7 +204,7 @@ object McpTools {
             throw McpToolError("There's no imported copy on this phone to serve.", JSONObject().put("state", "no_copy"))
         }
         if (which == "own") {
-            if (ownDir == null) throw McpToolError("Nothing has been published on this phone yet: publish from the Share Your Apps plugin in Code on the Go first.",
+            if (ownDir == null) throw McpToolError("Nothing has been published on this phone yet: publish from the Share Your Apps plugin in AndroidIDE-Dev first.",
                 JSONObject().put("state", "nothing_published"))
             if (!Store.hasStorageAccess(ctx)) throw personNeeded("storage access hasn't been granted. Ask a person to open Share Your Apps Server and tap Grant storage access.")
         }

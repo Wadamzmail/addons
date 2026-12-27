@@ -20,7 +20,7 @@
 
         <meta-data
             android:name="plugin.description"
-            android:value="Generate Android keystores for release builds directly from Code On the Go" />
+            android:value="Generate Android keystores for release builds directly from AndroidIDE-Dev" />
 
         <meta-data
             android:name="plugin.author"

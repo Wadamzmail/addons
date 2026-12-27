@@ -33,7 +33,7 @@
         <!-- network.access — required by the manifest validator and conveys
              intent to the user at install time. xkcd JSON + image fetch.
 
-             CoGo's filesystem.* permissions only gate the *host IDE's*
+             AndroidIDE-Dev's filesystem.* permissions only gate the *host IDE's*
              project-file services. Writes to the plugin's own filesDir
              (used by the copy-image clipboard flow's FileProvider hop)
              and access to the system clipboard are sandbox-allowed and

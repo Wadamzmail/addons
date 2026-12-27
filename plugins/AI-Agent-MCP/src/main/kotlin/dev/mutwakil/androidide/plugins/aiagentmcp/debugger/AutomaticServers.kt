@@ -36,7 +36,7 @@ class RepeatedFailureLog(
 }
 
 /**
- * The server entries Code on the Go supplies for the open project's debuggable apps.
+ * The server entries AndroidIDE-Dev supplies for the open project's debuggable apps.
  *
  * Held in memory only: port and token change on every app start, so nothing here is worth
  * persisting, and the token stays out of the Keystore-backed store the user's own servers use.

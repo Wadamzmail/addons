@@ -204,10 +204,10 @@ class GeminiPlugin : IPlugin, DocumentationExtension {
         ),
         PluginTooltipEntry(
             tag = TOOLTIP_TAG_SETTINGS_GEMINI_KEY,
-            summary = "Your Google AI Studio API key. CoGo checks it with Google before saving it.",
+            summary = "Your Google AI Studio API key. AndroidIDE-Dev checks it with Google before saving it.",
             detail = """
                 The check happens when you tap <b>Save Key</b>, so a mistyped key is caught
-                before you start a chat. CoGo then stores the key encrypted on this
+                before you start a chat. AndroidIDE-Dev then stores the key encrypted on this
                 device.<br><br>If you're offline, you can still save the key without
                 checking it. It's marked as unverified until it can be checked.
             """.trimIndent(),
@@ -241,10 +241,10 @@ class GeminiPlugin : IPlugin, DocumentationExtension {
             tag = TOOLTIP_TAG_SETTINGS_GET_KEY,
             summary = "Opens Google AI Studio in your browser, where you can create an API key for free. (Internet access is required.)",
             detail = """
-                The page opens outside CoGo, so you can check the web address and sign in to
+                The page opens outside AndroidIDE-Dev, so you can check the web address and sign in to
                 Google normally.<br><br>To get a key, sign in, create a key, and copy it.
                 Then return to this page, paste it into the API Key field, and tap <b>Save
-                Key</b>.<br><br>CoGo never sees your Google password and never reads your
+                Key</b>.<br><br>AndroidIDE-Dev never sees your Google password and never reads your
                 clipboard.
             """.trimIndent(),
             buttons = listOf(

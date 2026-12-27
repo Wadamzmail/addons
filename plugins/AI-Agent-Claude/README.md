@@ -1,6 +1,6 @@
-# AI Agent Claude plugin for CodeOnTheGo
+# AI Agent Claude plugin for AndroidIDE-Dev
 
-Claude inference for CodeOnTheGo's AI plugins. Registers itself as the `claude`
+Claude inference for AndroidIDE-Dev's AI plugins. Registers itself as the `claude`
 backend with [`ai-core`](../AI-Core/)'s `LlmInferenceService`, which is what
 `ai-core`'s Agent chat, `Code-Suggestions` and `Speech-to-Text` talk to.
 
@@ -119,7 +119,7 @@ one printable token, no whitespace or line breaks.
 Install **`ai-core` as well**; without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
 ai-core activate. Copy `build/plugin/ai-agent-claude.aip` to the device, install
-via CodeOnTheGo's Plugin Manager, then restart the IDE.
+via AndroidIDE-Dev's Plugin Manager, then restart the IDE.
 
 ## System prompt config
 
@@ -184,4 +184,4 @@ Only `ClaudePromptConfig`, its mapping in `ClaudePromptConfigParser`, and `share
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / CodeOnTheGo.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.

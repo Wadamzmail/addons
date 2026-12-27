@@ -55,7 +55,7 @@ object HelpUi {
         if (tip == null) {
             box.addView(text("No help for this yet.", 15f))
         } else {
-            // Tier 1, with a faint ⓘ in the corner: the documentation rows behind this help, as in CodeOnTheGo.
+            // Tier 1, with a faint ⓘ in the corner: the documentation rows behind this help, as in AndroidIDE-Dev.
             val info = TextView(ctx).apply {
                 text = "ⓘ"; textSize = 16f; setTextColor(pal.helpInk); alpha = 0.35f
                 val touch = (48 * dp).toInt(); minWidth = touch; minHeight = touch; gravity = Gravity.TOP or Gravity.END
@@ -68,7 +68,7 @@ object HelpUi {
                 addView(info)
             })
             if (tip.detail.isNotBlank() || tip.buttons.isNotEmpty()) {
-                // "+ See more": a link, not a button, as CodeOnTheGo shows it — still a full-size touch target.
+                // "+ See more": a link, not a button, as AndroidIDE-Dev shows it — still a full-size touch target.
                 val more = TextView(ctx).apply {
                     text = android.text.SpannableString("+ See more").apply { setSpan(android.text.style.UnderlineSpan(), 0, length, 0) }
                     textSize = 15f; setTextColor(pal.link); minHeight = (48 * dp).toInt(); gravity = Gravity.CENTER_VERTICAL

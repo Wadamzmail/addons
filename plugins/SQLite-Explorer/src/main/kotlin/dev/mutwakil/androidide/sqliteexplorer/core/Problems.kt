@@ -10,19 +10,19 @@ object Problems {
         "No app of the open project has reported a database debugger. Open the project in the editor, then build and run " +
             "its debug build. The debugger is added when the project's gradle.properties has cogo.sqliteDebugger=true."
 
-    /** Code on the Go still lists the last run of each of [apps], with a port and token that no longer work. */
+    /** AndroidIDE-Dev still lists the last run of each of [apps], with a port and token that no longer work. */
     fun stale(apps: List<String>) =
-        "Code on the Go still lists the last run of ${apps.joinToString(", ")}, which no longer " +
-            "${if (apps.size > 1) "answer" else "answers"} on that port and token. Use Launch app in Code on the Go, then try again."
+        "AndroidIDE-Dev still lists the last run of ${apps.joinToString(", ")}, which no longer " +
+            "${if (apps.size > 1) "answer" else "answers"} on that port and token. Use Launch app in AndroidIDE-Dev, then try again."
 
     /** Android freezes a cached app: every thread stops, so its debugger cannot answer until the app is in front again. */
     const val FROZEN_HINT =
-        "If this takes long, the app may be frozen in the background. Bring it to the front (use Launch app in Code on the Go), " +
+        "If this takes long, the app may be frozen in the background. Bring it to the front (use Launch app in AndroidIDE-Dev), " +
             "and Explorer will continue."
 
     /** The ending of the timeout message: the call has failed, so the user retries rather than waits. */
     const val FROZEN_TIMEOUT_ENDING =
-        "The app may be frozen in the background: bring it to the front (use Launch app in Code on the Go), then try again."
+        "The app may be frozen in the background: bring it to the front (use Launch app in AndroidIDE-Dev), then try again."
 
     /** How long a call waits before the loading text adds [FROZEN_HINT]. */
     const val FROZEN_HINT_DELAY_MS = 5_000L
@@ -35,7 +35,7 @@ object Problems {
             is UnreachableException ->
                 Problem("The app is not running, or it restarted. Start the app's debug build, then reconnect.", reconnect = true)
             is TokenRejectedException ->
-                Problem("The app restarted and has a new token. Reconnect to read it from Code on the Go.", reconnect = true)
+                Problem("The app restarted and has a new token. Reconnect to read it from AndroidIDE-Dev.", reconnect = true)
             is SocketTimeoutException ->
                 Problem(
                     "The app did not answer in time. It may be paused in a debugger, or the query may be too slow. $FROZEN_TIMEOUT_ENDING",
@@ -48,7 +48,7 @@ object Problems {
             is McpException -> Problem(e.message.orEmpty(), reconnect = true)
             is SecurityException ->
                 Problem("SQLite Explorer lacks the debugger.endpoints permission. Reinstall the plugin.", reconnect = false)
-            // The plugin is disabled, not loaded, or Code on the Go is too old: reconnecting runs the same lookup and
+            // The plugin is disabled, not loaded, or AndroidIDE-Dev is too old: reconnecting runs the same lookup and
             // fails the same way. A cancelled read is retried with the Connect button, which stays on the page.
             is IllegalStateException -> Problem(e.message ?: e.javaClass.simpleName, reconnect = false)
             else -> Problem(e.message ?: e.javaClass.simpleName, reconnect = true)

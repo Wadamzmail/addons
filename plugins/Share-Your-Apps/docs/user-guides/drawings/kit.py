@@ -37,12 +37,12 @@ body{margin:0} *{-webkit-font-smoothing:antialiased}
 def page(body, bg):
     return f'<!doctype html><html><head><meta charset=utf-8>{FONTS}</head><body style="background:{bg}"><div style="width:390px;background:{bg};position:relative">{body}</div>{CALLOUTS_JS}</body></html>'
 
-# ---------------------------------------------------------------- the Share Your Apps tab, in Code On The Go's dark theme
+# ---------------------------------------------------------------- the Share Your Apps tab, in AndroidIDE-Dev's dark theme
 BG = '#17181C'; CARD = '#22252C'; EDGE = '#5A616B'; BEDGE = '#3A3E47'; WHITE = '#E9EAEE'; GREY = '#9EA2AB'
 SECTION = '#9DA1AD'; BLUE = '#A1B3D9'; RED = '#D75D5A'; PUB = '#9EB2E5'; PUBINK = '#111723'; GREEN = '#7FC89A'
 
 def cg_bar(title='Share Your Apps'):
-    """Code On The Go's editor, cut down: its status bar, and the tab strip, with the Share Your Apps tab chosen."""
+    """AndroidIDE-Dev's editor, cut down: its status bar, and the tab strip, with the Share Your Apps tab chosen."""
     return (f'<div style="background:#000;color:#fff;height:24px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font:12px Roboto">'
             f'<span>4:05</span><span>Wi‑Fi ▾ 86%</span></div>'
             f'<div style="background:{CARD};height:44px;display:flex;align-items:flex-end;padding:0 12px;gap:18px;font:500 14px Roboto;color:{GREY};border-bottom:1px solid {BEDGE}">'
@@ -78,14 +78,14 @@ def plugin_screen(*content, status='', error=False, show_bottom=True, status_co=
     return page(cg_bar() + f'<div style="padding:4px 18px 8px">{"".join(content)}</div>' + (bottom(status, error, status_co=status_co) if show_bottom else ''), BG)
 
 def dark_dialog(title, *content, buttons=()):
-    """A dialog in Code On The Go's dark theme, over a dimmed tab."""
+    """A dialog in AndroidIDE-Dev's dark theme, over a dimmed tab."""
     bs = ''.join(f'<span style="font:500 14px Roboto;color:{BLUE};padding:10px 8px">{E(b)}</span>' for b in buttons)
     return page(cg_bar() + f'<div style="background:rgba(0,0,0,.55);padding:70px 22px 200px">'
                 f'<div style="background:#2B2E36;border-radius:24px;padding:22px 22px 12px">'
                 f'<p style="margin:0 0 12px;font:500 20px/1.3 Roboto;color:{WHITE}">{title}</p>{"".join(content)}'
                 f'<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px">{bs}</div></div></div>', BG)
 
-# ---------------------------------------------------------------- plain Android screens, for what Android or Code On The Go draws
+# ---------------------------------------------------------------- plain Android screens, for what Android or AndroidIDE-Dev draws
 def android_dialog(title, text, buttons, note='Drawn from memory: replace with a real screenshot.'):
     bs = ''.join(co(n, f'<span style="font:500 14px Roboto;color:#0B57D0;padding:10px 12px">{E(b)}</span>', inline=True) if n else
                  f'<span style="font:500 14px Roboto;color:#0B57D0;padding:10px 12px">{E(b)}</span>' for b, n in buttons)

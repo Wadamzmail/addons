@@ -18,12 +18,12 @@ A simple 3D space game for Android built with [jMonkeyEngine 3.6](https://jmonke
 | Item | Version |
 |------|---------|
 | Android NDK | not needed; the native libraries come in `jme3-android-native` |
-| SDK levels | set by Code on the Go when the project is created |
+| SDK levels | set by AndroidIDE-Dev when the project is created |
 | OpenGL ES | 2.0+ |
 
 ## Getting Started
 
-1. Tap **Run** in Code on the Go.
+1. Tap **Run** in AndroidIDE-Dev.
 
 jMonkeyEngine 3.6.1 is already in `app/libs`, so the build does not fetch it from Maven Central.
 

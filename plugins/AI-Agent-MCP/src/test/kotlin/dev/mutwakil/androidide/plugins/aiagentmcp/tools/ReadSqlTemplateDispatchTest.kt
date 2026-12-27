@@ -38,8 +38,8 @@ import org.junit.Test
 
 /**
  * `read_sql_template` as [McpToolSource] runs it (ADFA-7302): the call reaches the plugin's own tool and not the
- * server's, and only a call that reached the app says the app answered. A listing, a Code on the Go without the
- * API, and a failure of Code on the Go's own service say nothing of the app, so they leave its health alone.
+ * server's, and only a call that reached the app says the app answered. A listing, an AndroidIDE-Dev without the
+ * API, and a failure of AndroidIDE-Dev's own service say nothing of the app, so they leave its health alone.
  */
 class ReadSqlTemplateDispatchTest {
 
@@ -148,11 +148,11 @@ class ReadSqlTemplateDispatchTest {
 
         assertTrue(outcome.errorMessage, outcome.isSuccess)
         assertEquals("""{"templates":["sqlite/a.sql.peb"]}""", outcome.output)
-        assertEquals("only Code on the Go was asked", McpServerHealth.State.DEGRADED, state())
+        assertEquals("only AndroidIDE-Dev was asked", McpServerHealth.State.DEGRADED, state())
     }
 
     @Test
-    fun `a failure of Code on the Go's own service does not degrade the app`() {
+    fun `a failure of AndroidIDE-Dev's own service does not degrade the app`() {
         every { services.get(SqlTemplateService::class.java) } returns Host(listFails = SecurityException("no permission"))
         val listing = invoke(emptyMap())
         assertFalse(listing.isSuccess)
@@ -168,14 +168,14 @@ class ReadSqlTemplateDispatchTest {
     }
 
     @Test
-    fun `a Code on the Go without the template API says so and leaves the app's health alone`() {
+    fun `an AndroidIDE-Dev without the template API says so and leaves the app's health alone`() {
         every { services.get(SqlTemplateService::class.java) } throws NoClassDefFoundError("SqlTemplateService")
 
         val outcome = invoke(mapOf("template" to "sqlite/a.sql.peb"))
 
         assertFalse(outcome.isSuccess)
         assertEquals(
-            "This version of Code on the Go cannot render SQL templates. Update it to use read_sql_template.",
+            "This version of AndroidIDE-Dev cannot render SQL templates. Update it to use read_sql_template.",
             outcome.errorMessage,
         )
         assertEquals(McpServerHealth.State.AVAILABLE, state())
@@ -188,7 +188,7 @@ class ReadSqlTemplateDispatchTest {
         val outcome = invoke(mapOf("template" to "sqlite/a.sql.peb"))
 
         assertFalse(outcome.isSuccess)
-        assertTrue(outcome.errorMessage, outcome.errorMessage!!.startsWith("This version of Code on the Go cannot render SQL templates"))
+        assertTrue(outcome.errorMessage, outcome.errorMessage!!.startsWith("This version of AndroidIDE-Dev cannot render SQL templates"))
     }
 
     @Test
@@ -230,7 +230,7 @@ class ReadSqlTemplateDispatchTest {
     }
 
     @Test
-    fun `an interrupt during the template service lookup is not reported as Code on the Go failing`() {
+    fun `an interrupt during the template service lookup is not reported as AndroidIDE-Dev failing`() {
         every { services.get(SqlTemplateService::class.java) } throws InterruptedException("plugin unloading")
 
         val outcome = invoke(mapOf("template" to "sqlite/a.sql.peb"))
@@ -238,7 +238,7 @@ class ReadSqlTemplateDispatchTest {
         assertFalse(outcome.isSuccess)
         assertFalse(
             "the interrupt was swallowed as a lookup failure: ${outcome.errorMessage}",
-            outcome.errorMessage.orEmpty().startsWith("Finding Code on the Go's template service"),
+            outcome.errorMessage.orEmpty().startsWith("Finding AndroidIDE-Dev's template service"),
         )
         // A stop (a user's cancel, the plugin unloading), not a failure: the call says it was cancelled, and the app,
         // never contacted, stays available.

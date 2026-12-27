@@ -19,7 +19,7 @@
 
 <h1>Shell Hooks guide</h1>
 <p>
-  Shell Hooks runs your own shell scripts when Code on the Go opens a project, opens, saves or
+  Shell Hooks runs your own shell scripts when AndroidIDE-Dev opens a project, opens, saves or
   closes a file, or starts or finishes a build. If you can write a shell script, you can fit the
   IDE into your workflow.
 </p>
@@ -42,7 +42,7 @@ chmod +x file-saved</pre></li>
 <h2>Hooks</h2>
 <table>
   <tr><th>Script name</th><th>Runs when</th><th>Arguments</th></tr>
-  <tr><td><code>ide-started</code></td><td>once in each launch of Code on the Go, the first time Shell Hooks starts with hooks on</td><td>none</td></tr>
+  <tr><td><code>ide-started</code></td><td>once in each launch of AndroidIDE-Dev, the first time Shell Hooks starts with hooks on</td><td>none</td></tr>
   <tr><td><code>project-opened</code></td><td>a project opens (its sync does not wait for the hook)</td><td><code>$1</code> = project folder</td></tr>
   <tr><td><code>project-closed</code></td><td>a project closes</td><td><code>$1</code> = project folder</td></tr>
   <tr><td><code>file-opened</code></td><td>a file opens in the editor</td><td><code>$1</code> = file</td></tr>

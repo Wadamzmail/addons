@@ -8,7 +8,7 @@
 #
 # WHY THESE NUMBERS: they are not "latest". They track the toolchain that Code
 # On The Go itself ships on-device, because these plugins are meant to be built
-# *with* Code on the Go (ADFA-4693). Verified against CoGo stage c263653bcf:
+# *with* AndroidIDE-Dev (ADFA-4693). Verified against AndroidIDE-Dev stage c263653bcf:
 #
 #   * org.adfa.constants pins AGP 9.3.1, Gradle 9.6.1, Kotlin 2.3.21, Java 17
 #   * the localMvnRepository asset onboarding installs carries exactly one AGP
@@ -16,14 +16,14 @@
 #     other version cannot resolve its own buildscript offline
 #   * the bundled Gradle 9.6.1 is what runs on device by default, not the
 #     project wrapper (BuildPreferences.gradleInstallationDir)
-#   * android-36 is still the only installed platform in CoGo's bundled SDK
+#   * android-36 is still the only installed platform in AndroidIDE-Dev's bundled SDK
 #
 # AGP 9 compiles Kotlin itself and refuses org.jetbrains.kotlin.android, so no
 # module here applies it. Kotlin is pinned on the buildscript classpath in
 # settings.gradle.kts instead, which is where AGP 9 takes its compiler from
 # (ADFA-6246).
 #
-# Bumping any value below therefore means re-verifying against a real CoGo
+# Bumping any value below therefore means re-verifying against a real AndroidIDE-Dev
 # build first -- not just picking something newer.
 #
 # SCOPE: this walks *every* build.gradle.kts, deliberately broader than the
@@ -183,7 +183,7 @@ check_build_file() {
 check_settings_file() {
   local f=$1
   check_value "$f" AGP 'com\.android\.tools\.build:gradle:([0-9][^"]*)' \
-    "$EXPECTED_AGP" "the only AGP in CoGo's caches" || true
+    "$EXPECTED_AGP" "the only AGP in AndroidIDE-Dev's caches" || true
   check_value "$f" Kotlin 'kotlin-gradle-plugin:([0-9][^"]*)' \
     "$EXPECTED_KOTLIN" || true
   check_value "$f" compose-compiler 'compose-compiler-gradle-plugin:([0-9][^"]*)' \
@@ -193,7 +193,7 @@ check_settings_file() {
 check_wrapper_file() {
   local f=$1
   check_value "$f" Gradle 'distributions/gradle-([0-9][^-]*)-' \
-    "$EXPECTED_GRADLE" "CoGo's Gradle" || true
+    "$EXPECTED_GRADLE" "AndroidIDE-Dev's Gradle" || true
   check_value "$f" distribution 'gradle-[0-9][^-]*-(bin|all)\.zip' \
     "$EXPECTED_GRADLE_DIST" "use -$EXPECTED_GRADLE_DIST.zip, matching the root wrapper" || true
 }
@@ -213,12 +213,12 @@ check_catalog_file() {
 # ---------------------------------------------------------------------------
 # Walk
 #
-# .cache/ holds the CodeOnTheGo clone that scripts/update-libs.sh makes. It is
+# .cache/ holds the AndroidIDE-Dev clone that scripts/update-libs.sh makes. It is
 # gitignored and is not ours to hold to this standard; CI never sees it, so
 # without this a local run reports dozens of failures CI does not.
 #
 # Files under src/main/assets/ are shipped project *templates* -- skeletons that
-# Code on the Go stamps out for the user's own app. They are not our builds and
+# AndroidIDE-Dev stamps out for the user's own app. They are not our builds and
 # must not be held to our toolchain.
 # ---------------------------------------------------------------------------
 while IFS= read -r -d '' f; do
@@ -259,9 +259,9 @@ fi
   printf '  %s\n' "${failures[@]}"
   echo
   echo "The standard is defined at the top of scripts/check-toolchain.sh and tracks"
-  echo "Code on the Go's own on-device toolchain (ADFA-4907). Fix the files above, or"
-  echo "-- if Code on the Go itself has moved -- update the script's constants and say"
-  echo "which CoGo build you verified against."
+  echo "AndroidIDE-Dev's own on-device toolchain (ADFA-4907). Fix the files above, or"
+  echo "-- if AndroidIDE-Dev itself has moved -- update the script's constants and say"
+  echo "which AndroidIDE-Dev build you verified against."
   echo
 } >&2
 exit 1

@@ -36,12 +36,12 @@ class cotgndk : IPlugin, UIExtension, EditorTabExtension {
         return listOf(
             NavigationItem(
                 id = "com_cotg_cotgndk_sidebar",
-                title = "COTG C++ Engine",
+                title = "AndroidIDE-Dev C++ Engine",
                 icon = R.drawable.ic_plugin, 
                 isEnabled = true,
                 isVisible = true,
                 group = "plugins",
-                // FIX: Changed order from 0 to 1 to avoid clash with COTG KIT
+                // FIX: Changed order from 0 to 1 to avoid clash with AndroidIDE-Dev KIT
                 order = 1, 
                 action = { openPluginTab() }
             )

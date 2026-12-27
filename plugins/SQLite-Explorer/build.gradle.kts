@@ -44,7 +44,7 @@ dependencies {
     // plugin-api is the IDE-side contract: compile against it, the IDE provides it.
     compileOnly(files("../../libs/plugin-api.jar"))
 
-    // Code on the Go loads classes parent-first and carries its own AndroidX, so the Fragment and back-press
+    // AndroidIDE-Dev loads classes parent-first and carries its own AndroidX, so the Fragment and back-press
     // classes this screen uses come from the host, never from a bundled copy.
     compileOnly("androidx.fragment:fragment:1.8.8")
 

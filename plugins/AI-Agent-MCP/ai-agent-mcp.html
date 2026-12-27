@@ -40,7 +40,7 @@
   <h1>AI Agent MCP</h1>
 
   <h2>Executive overview</h2>
-  <p><b>AI Agent MCP</b> connects Code on the Go's <b>Agent</b> to <b>Model Context
+  <p><b>AI Agent MCP</b> connects AndroidIDE-Dev's <b>Agent</b> to <b>Model Context
   Protocol</b> servers. A server you configure advertises tools — search a
   documentation index, open a ticket, query an internal API — and those tools
   appear in the Agent's tool list beside its built-in ones, so the assistant can
@@ -53,8 +53,8 @@
   declares the filesystem, shell and project permissions its own tools need and
   <b>no network access</b>; this plugin is the mirror image, declaring
   <b>network.access</b>, plus <b>debugger.endpoints</b>, <b>and nothing else</b>.
-  <b>debugger.endpoints</b> reads the SQLite debugger endpoints Code on the Go stores and,
-  for <code>read_sql_template</code> only, lets the plugin ask Code on the Go to list and
+  <b>debugger.endpoints</b> reads the SQLite debugger endpoints AndroidIDE-Dev stores and,
+  for <code>read_sql_template</code> only, lets the plugin ask AndroidIDE-Dev to list and
   render your project's <code>*.sql.peb</code> templates and to read the Room schemas
   your project exports. That split is what lets you run the
   Agent without granting it the network, or add remote tools without widening
@@ -129,9 +129,9 @@
   HTTP engine, and required a Kotlin version these plugins do not standardise
   on.</p>
   <p>The plugin declares <b>network.access</b> and <b>debugger.endpoints</b>, and nothing
-  else. <b>debugger.endpoints</b> reads the SQLite debugger endpoints Code on the Go stores
+  else. <b>debugger.endpoints</b> reads the SQLite debugger endpoints AndroidIDE-Dev stores
   and, for <code>read_sql_template</code> only, your project's <code>*.sql.peb</code>
-  templates and the Room schemas it exports, which Code on the Go reads and renders for
+  templates and the Room schemas it exports, which AndroidIDE-Dev reads and renders for
   the plugin. The plugin holds no filesystem or shell permission and opens no file or
   process itself, so it reads nothing else of your project. Project content reaches a
   server only in a tool call the Agent makes, and each call asks you first unless you
@@ -164,7 +164,7 @@
   <div class="note">
     New tools always arrive switched <b>off</b>, including on the connection
     that discovers them. The one exception is up to five read-only tools (list databases, get schema,
-    query, get events and, when the debugger offers it, read SQL template) of the SQLite debugger entry that Code on the Go
+    query, get events and, when the debugger offers it, read SQL template) of the SQLite debugger entry that AndroidIDE-Dev
     supplies for your own debug app. Its tool that changes the app's database, execute, is offered
     only after you turn on <b>Let the Agent change app databases</b>, and every call of it asks for
     your approval. Nothing a server adds later becomes visible to the model
@@ -224,7 +224,7 @@
       to the front and try again.</td></tr>
     <tr><td>"The app … is not running with the SQLite debugger"</td><td>The app
       has stopped, or it was rebuilt without the SQLite debugger. Open the app
-      again from Code on the Go.</td></tr>
+      again from AndroidIDE-Dev.</td></tr>
   </table>
 </body>
 </html>

@@ -2,8 +2,8 @@ package dev.mutwakil.androidide.shareyourapps
 
 /**
  * Tier 3 of the plugin's help: for each tooltip tag, the button to its section of the offline pages in
- * src/main/assets/docs/, which CodeOnTheGo serves (DocumentationExtension.getTier3DocsAssetPath).
- * Uris are relative, so CodeOnTheGo scopes them to this plugin's own pages.
+ * src/main/assets/docs/, which AndroidIDE-Dev serves (DocumentationExtension.getTier3DocsAssetPath).
+ * Uris are relative, so AndroidIDE-Dev scopes them to this plugin's own pages.
  */
 object HelpPages {
     val buttons: Map<String, Pair<String, String>> = mapOf(

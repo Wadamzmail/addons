@@ -70,7 +70,7 @@ class AppEndpointReasonTest {
     }
 
     @Test
-    fun `a refused connection to an app says to open it again from Code on the Go`() {
+    fun `a refused connection to an app says to open it again from AndroidIDE-Dev`() {
         // A port that was free a moment ago: nothing listens there, as after the app's process died.
         val port = ServerSocket(0, 1, InetAddress.getLoopbackAddress()).use { it.localPort }
         val server = appEntry(port)
@@ -79,7 +79,7 @@ class AppEndpointReasonTest {
 
         assertEquals(
             "The app com.example.probe is not running with the SQLite debugger. " +
-                "Open the app again from Code on the Go.",
+                "Open the app again from AndroidIDE-Dev.",
             reason(server),
         )
     }
@@ -95,7 +95,7 @@ class AppEndpointReasonTest {
 
         assertEquals(
             "The app com.example.probe is not running with the SQLite debugger. " +
-                "Open the app again from Code on the Go.",
+                "Open the app again from AndroidIDE-Dev.",
             reason(server),
         )
     }
@@ -129,7 +129,7 @@ class AppEndpointReasonTest {
         )
     }
 
-    /** The automatic entry for [app], listening on [port] as far as Code on the Go knows. */
+    /** The automatic entry for [app], listening on [port] as far as AndroidIDE-Dev knows. */
     private fun appEntry(port: Int): McpServer {
         AutomaticServers.install({ listOf(AutomaticEndpoint(app, port, "t1")) })
         return AutomaticServers.servers().single()

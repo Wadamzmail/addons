@@ -23,7 +23,7 @@ object ReadOnlyTrust {
      * `lint_foreign_keys`, `dump` and `export`) stay known but off.
      *
      * The fifth, `read_sql_template` (ADFA-7302), is this plugin's own, not the server's: it renders a
-     * template of the project through Code on the Go and returns the SQL without running it, so it reads
+     * template of the project through AndroidIDE-Dev and returns the SQL without running it, so it reads
      * only. Listed last, so in compact mode the four below keep their places and it is the one dropped.
      *
      * Why only these: AI-Core describes at most 12 contributed tools per message

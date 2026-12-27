@@ -2,8 +2,8 @@
 
 **You'll need two phones:**
 
-- **Phone A, the owner's:** Android 9 or later, with Code On The Go, and one or two apps you've built, so each has an APK.
-- **Phone B, a buyer's:** any Android phone with a browser and a camera. In section J, it's also a second seller: it gets Share Your Apps Server from Phone A, and needs no Code On The Go.
+- **Phone A, the owner's:** Android 9 or later, with AndroidIDE-Dev, and one or two apps you've built, so each has an APK.
+- **Phone B, a buyer's:** any Android phone with a browser and a camera. In section J, it's also a second seller: it gets Share Your Apps Server from Phone A, and needs no AndroidIDE-Dev.
 
 Install the plugin with the tester guide attached to this ticket. For each step that fails, add a comment with the step number, what happened, a screenshot, and the logs: in Share Your Apps Server, tap **Export logs**.
 
@@ -11,7 +11,7 @@ Some public and guest Wi-Fi networks stop phones reaching each other. If Phone B
 
 ## A. Install
 
-1. **Install the plugin.** In Code On The Go, open the **Addons Manager**. If an earlier Share Your Apps plugin is installed, uninstall it first: this one is a release build, signed with a different key, so it may be refused otherwise. Then install the `.aip` from this ticket, and activate it.
+1. **Install the plugin.** In AndroidIDE-Dev, open the **Addons Manager**. If an earlier Share Your Apps plugin is installed, uninstall it first: this one is a release build, signed with a different key, so it may be refused otherwise. Then install the `.aip` from this ticket, and activate it.
    **Expected:** a **Share Your Apps** tab appears.
 2. **Open the tab.**
    **Expected:** **Manage Catalog**, grouped into **Store**, **Products** and **Advanced**, with a **Publish** bar at the bottom. It's light or dark to match your phone's setting.
@@ -20,7 +20,7 @@ Some public and guest Wi-Fi networks stop phones reaching each other. If Phone B
 
 1. **Fill it in.** Enter a store name. Tap **+ Add product**, then **Choose** a project and its APK.
    **Expected:** the product's card shows `Source –` and `APK ✓` with the APK's size, in green.
-2. **It's kept.** Leave Code On The Go, then return to the tab. Then close Code On The Go completely and reopen it.
+2. **It's kept.** Leave AndroidIDE-Dev, then return to the tab. Then close AndroidIDE-Dev completely and reopen it.
    **Expected:** the catalog is exactly as you left it both times.
 3. **Rotation and font size.** While typing in a field, rotate the phone. Then change the phone's font size and come back.
    **Expected:** nothing you typed is lost.
@@ -81,10 +81,10 @@ Put both phones on the same Wi-Fi network.
    **Expected:** the numbers sit inside the card, not past its edge.
 7. **A stalled download.** Give a product a large source zip, over 50 MB. On Phone B, start **Download source**, then switch Phone B's Wi-Fi off. Straight away, open the store on a third device, or on Phone A's browser.
    **Expected:** the store opens straight away. About two minutes later, Share Your Apps Server's log shows `closed a connection … that received nothing for 120 s`.
-8. **A paused video.** On Phone B, play one of Code on the Go's videos, and pause it partway. Straight away, open the store on a third device, or on Phone A's browser, and download an APK.
+8. **A paused video.** On Phone B, play one of AndroidIDE-Dev's videos, and pause it partway. Straight away, open the store on a third device, or on Phone A's browser, and download an APK.
    **Expected:** the store opens and the download starts straight away, with the video still paused on Phone B.
 
-9. **Skipping in a video.** On Phone B, play one of Code on the Go's videos, and drag its position bar to near the end. Then pause a video for over two minutes, and play it again.
+9. **Skipping in a video.** On Phone B, play one of AndroidIDE-Dev's videos, and drag its position bar to near the end. Then pause a video for over two minutes, and play it again.
    **Expected:** the video jumps to the new position, and plays from there. The paused video carries on from where it stopped, not from the beginning.
 
 10. **Leaving Wi-Fi.** While Phone A serves on Wi-Fi, switch its Wi-Fi off.
@@ -264,7 +264,7 @@ Phone A serves its own store; Phone B becomes a second seller, serving a copy. P
     **Expected:** within a minute, the server stops, and **Manage server** shows *A store has expired*, with no date. A download under way at that moment finishes first. Turn **Automatic date and time** back on, and tap **OK**.
 18. **The clock.** Import a fresh copy with **In a week**, and another time with **Never**. Each time, turn off **Automatic date and time**, set the time 10 minutes back, then open Share Your Apps Server. The copy is checked when the app opens or while the server is serving it, not while the server is stopped and the app is closed.
     **Expected:** the **In a week** copy is deleted, with exactly the same *A store has expired* notice as step 17, and nothing mentioning the clock, on screen or in **View logs**. The **Never** copy is kept. Turn **Automatic date and time** back on afterwards.
-19. **Optional, with a third phone that has Code On The Go:** publishing on a phone holding a copy. On Phone A, stop serving, and import a copy from the third phone. Then publish from Code On The Go on Phone A.
+19. **Optional, with a third phone that has AndroidIDE-Dev:** publishing on a phone holding a copy. On Phone A, stop serving, and import a copy from the third phone. Then publish from AndroidIDE-Dev on Phone A.
     **Expected:** Phone A serves its own store, not the copy, without asking. The copy's panel stays, offering **Serve this store**.
 
 20. **The share screen, for Phone B.** On Phone A's share screen, read each line, then look under the small QR code.
@@ -272,7 +272,7 @@ Phone A serves its own store; Phone B becomes a second seller, serving a copy. P
 
 ## K. Optional: checks that need a terminal
 
-Run these on Phone A, in Code On The Go's terminal, using the address shown in Share Your Apps Server in place of `ADDRESS`.
+Run these on Phone A, in AndroidIDE-Dev's terminal, using the address shown in Share Your Apps Server in place of `ADDRESS`.
 
 1. **Compression.** A few seconds after publishing, once the server has compressed the page in the background: `curl -sI -H 'Accept-Encoding: gzip' http://ADDRESS/`
    **Expected:** the headers include `Content-Encoding: gzip` and `Cache-Control: no-cache`.

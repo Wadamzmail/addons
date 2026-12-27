@@ -194,10 +194,10 @@ class OpenAiSystemPromptTest {
     @Test
     fun givenANewIdentity_whenBuilt_thenTheToneChangesWithNoCodeChange() {
         val config = shippedWith("agent.yml") {
-            it.replace(Regex("(?s)identity: >-\n.*?\n\n"), "identity: Eres el asistente de CodeOnTheGo.\n\n")
+            it.replace(Regex("(?s)identity: >-\n.*?\n\n"), "identity: Eres el asistente de AndroidIDE-Dev.\n\n")
         }
 
-        assertTrue(build(request(), config).startsWith("Eres el asistente de CodeOnTheGo.\n\nSCOPE:"))
+        assertTrue(build(request(), config).startsWith("Eres el asistente de AndroidIDE-Dev.\n\nSCOPE:"))
     }
 
     @Test

@@ -5,7 +5,7 @@ import org.json.JSONObject
 
 /** The app's server predates the result shapes this plugin reads (ADFA-7297). */
 class UnsupportedServerException(what: String) :
-    McpException("The app's database debugger is too old ($what). Rebuild the app with a newer Code on the Go.")
+    McpException("The app's database debugger is too old ($what). Rebuild the app with a newer AndroidIDE-Dev.")
 
 class Database(val path: String, val available: Boolean, val connections: Int) {
     /** The file name, which is what a person recognises. */

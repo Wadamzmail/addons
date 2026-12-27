@@ -2,7 +2,7 @@
 
 ## Summary
 
-A daily job that checks the published Code on the Go add-ons catalog and posts to the `#documentation` Slack channel when add-ons are added to or removed from it.
+A daily job that checks the published AndroidIDE-Dev add-ons catalog and posts to the `#documentation` Slack channel when add-ons are added to or removed from it.
 
 ## Background
 

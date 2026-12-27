@@ -21,7 +21,7 @@ def build(which, stem, title):
           f"Length **{int(total // 60)}:{total % 60:04.1f}**, at about **{int(scenes.WPS * 60)} words a minute**. Each line starts {LEAD} s into its scene, after the fade-in, and must end by its *End* time; the rest of the scene is a pause.", "",
           "**For a voice tool:** import the `.srt` or `.vtt` file, whose timings match the video, or read the lines from the `-lines.txt` file, one per scene. If a generated line runs longer than its *Max*, speed it up slightly, or shorten the pause after it. The `.json` file has the same timings, for tools that take structured input.", "",
           "**Voice:** warm, clear and unhurried, like a friendly guide showing someone an app. Neutral accent. Pause briefly at each full stop.", "",
-          "**Pronunciations:** *APK* is spelled out, A-P-K. *PIN* rhymes with *tin*. *Wi-Fi* is *why-fye*. *Code On The Go* is one name, said evenly.", "",
+          "**Pronunciations:** *APK* is spelled out, A-P-K. *PIN* rhymes with *tin*. *Wi-Fi* is *why-fye*. *AndroidIDE-Dev* is one name, said evenly.", "",
           "| # | Start | End | Max | On screen | Narration |", "|---|---|---|---|---|---|"]
     for r in rows: md.append(f"| {r['scene']} | {ts(r['start'], '.')[3:]} | {ts(r['end'], '.')[3:]} | {r['max_seconds']:.1f} s | {r['on_screen']} | {r['text']} |")
     open(f'{stem}-script.md', 'w').write('\n'.join(md) + '\n')

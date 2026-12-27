@@ -1,6 +1,6 @@
 # Fun and Games JME
 
-A [Code on the Go](https://github.com/appdevforall/CodeOnTheGo) template bundle that adds
+A [AndroidIDE-Dev](https://github.com/appdevforall/CodeOnTheGo) template bundle that adds
 **three small Android games** built with [jMonkeyEngine](https://jmonkeyengine.org/) to the New
 Project screen. Each one creates a complete, playable game project that builds and runs on the
 device.
@@ -17,7 +17,7 @@ A libGDX version of the same three games lives in
 ## How it works
 
 There is no code. The bundle is a `.ait` file: a zip of the three directories plus
-`templates.json`, which Code on the Go reads directly. Install it under **Preferences →
+`templates.json`, which AndroidIDE-Dev reads directly. Install it under **Preferences →
 Extensions Manager → Templates** with the **+** button, and the three templates appear in
 **New Project**. Nothing to enable, no permissions.
 
@@ -25,7 +25,7 @@ Files ending in `.peb` are rendered by Pebble at project-creation time and lose 
 everything else is copied byte for byte. Besides `${{APP_NAME}}` and `${{PACKAGE_NAME}}`, these
 templates take the toolchain from the IDE: `${{AGP_VERSION}}`, `${{KOTLIN_VERSION}}`,
 `${{GRADLE_VERSION}}`, `${{COMPILE_SDK}}`, `${{TARGET_SDK}}`, `${{MIN_SDK}}` and the Java
-compatibility tokens. The projects follow whatever toolchain the installed Code on the Go ships.
+compatibility tokens. The projects follow whatever toolchain the installed AndroidIDE-Dev ships.
 
 jMonkeyEngine ships inside the bundle. `templates.json` lists each game's jME jars under
 `libraries`, the build downloads them into `app/libs`, and each game's `app/build.gradle` uses
@@ -50,7 +50,7 @@ A hardware keyboard also works (arrow keys, space, WASD).
   space (`compileSdk = ${{COMPILE_SDK}} `), or the next line is joined onto it. Do not strip the
   trailing whitespace in these files.
 - **ABIs:** builds include `armeabi-v7a` and `arm64-v8a` only. That covers every phone and tablet
-  that runs Code on the Go, but not x86 emulators.
+  that runs AndroidIDE-Dev, but not x86 emulators.
 
 ## Building
 

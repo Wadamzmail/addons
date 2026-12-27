@@ -3,7 +3,7 @@ package dev.mutwakil.androidide.shareyourapps
 import dev.mutwakil.androidide.plugins.extensions.PluginTooltipEntry
 
 /**
- * Tooltips for Manage Catalog. CodeOnTheGo stores these under the category
+ * Tooltips for Manage Catalog. AndroidIDE-Dev stores these under the category
  * `plugin_dev.mutwakil.androidide.shareyourapps`, derived from the plugin ID, and resolves the category
  * itself when one is shown, so tags only need to be unique within this plugin.
  * Summary is the one-line tooltip; detail is what "See more" shows.
@@ -61,11 +61,11 @@ object Help {
             "<p>Tap <b>+ Add product</b> to add one, and tap a product's name to open or close its details. " +
                 "A product marked <i>draft</i> has nothing to download yet — no APK chosen with Publish the APK ticked, and " +
                 "Publish the source unticked — so it's left out of the store. The message after publishing names any product left out, and why.</p>"),
-        e(PRODUCT_PROJECT, "The CodeOnTheGo project this product comes from.",
+        e(PRODUCT_PROJECT, "The AndroidIDE-Dev project this product comes from.",
             "<p>Needed for publishing the source, and for finding the project's APKs.</p>"),
         e(PRODUCT_APK, "The APK buyers download and install.",
             "<p>The list shows the APKs this project has built, newest first. Build the project in " +
-                "CodeOnTheGo if it's empty.</p>"),
+                "AndroidIDE-Dev if it's empty.</p>"),
         e(PUBLISH_APK, "Include the APK in the store.",
             "<p>When this is off, the product has no Download APK button.</p>"),
         e(PUBLISH_SOURCE, "Include the project's source code in the store, as a zip.",

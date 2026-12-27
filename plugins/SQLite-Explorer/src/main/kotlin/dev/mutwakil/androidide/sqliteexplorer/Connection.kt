@@ -27,7 +27,7 @@ object Connection {
             try {
                 context.services.get(DebuggerEndpointService::class.java)
             } catch (e: LinkageError) {
-                // A Code on the Go before ADFA-7139 has no such class; an Error, so it must not escape as one.
+                // An AndroidIDE-Dev before ADFA-7139 has no such class; an Error, so it must not escape as one.
                 null
             } ?: throw IllegalStateException(TOO_OLD)
         val endpoints =
@@ -36,7 +36,7 @@ object Connection {
             } catch (e: java.util.concurrent.CancellationException) {
                 // The same class as a coroutine's cancellation, which load() rethrows silently: the user would be left
                 // with a spinner. The service throws it when the plugin is disabled or its read is cancelled.
-                throw IllegalStateException("Code on the Go stopped the read: SQLite Explorer was disabled, or the read was cancelled. Try again.", e)
+                throw IllegalStateException("AndroidIDE-Dev stopped the read: SQLite Explorer was disabled, or the read was cancelled. Try again.", e)
             }
         return endpoints.map { Endpoint(it.applicationId, it.port, it.token, it.updatedAtMillis) }
     }
@@ -49,7 +49,7 @@ object Connection {
     }
 
     private const val TOO_OLD =
-        "This Code on the Go is too old for SQLite Explorer: it cannot tell the plugin where the app's database debugger is. Update Code on the Go."
+        "This AndroidIDE-Dev is too old for SQLite Explorer: it cannot tell the plugin where the app's database debugger is. Update AndroidIDE-Dev."
 
     fun forget() {
         endpoint = null

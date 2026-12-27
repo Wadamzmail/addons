@@ -2,7 +2,7 @@
   "storeDir": null,
   "pendingDir": null,
   "storeName": "Top Android apps",
-  "storeDescriptionHtml": "<p>The ten most downloaded apps on F-Droid, with App Dev for All's Code on the Go and Knowledge to Go.</p><p><b>This is a demo store:</b> every download is a small placeholder, not the real app or its source. Follow each app's link to get the real one.</p>",
+  "storeDescriptionHtml": "<p>The ten most downloaded apps on F-Droid, with App Dev for All's AndroidIDE-Dev and Knowledge to Go.</p><p><b>This is a demo store:</b> every download is a small placeholder, not the real app or its source. Follow each app's link to get the real one.</p>",
   "headerImage": null,
   "pin": null,
   "templateOverride": null,
@@ -159,7 +159,7 @@
       "ordinal": 10
     },
     {
-      "name": "Code on the Go (32-bit)",
+      "name": "AndroidIDE-Dev (32-bit)",
       "project": "Documents/ShareYourAppsDemo/source/code-on-the-go",
       "apk": "Documents/ShareYourAppsDemo/apks/code-on-the-go-32-bit.apk",
       "apkPublished": true,
@@ -176,7 +176,7 @@
       "ordinal": 11
     },
     {
-      "name": "Code on the Go (64-bit)",
+      "name": "AndroidIDE-Dev (64-bit)",
       "project": "Documents/ShareYourAppsDemo/source/code-on-the-go",
       "apk": "Documents/ShareYourAppsDemo/apks/code-on-the-go-64-bit.apk",
       "apkPublished": true,

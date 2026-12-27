@@ -23,11 +23,11 @@ import java.util.zip.ZipOutputStream
  */
 object SourceFiles {
 
-    /** Build output, caches and IDE state (.cg is CodeOnTheGo's), at any depth. */
+    /** Build output, caches and IDE state (.cg is AndroidIDE-Dev's), at any depth. */
     private val DENIED_DIRS = setOf(
         ".git", "build", ".gradle", ".idea", ".cxx", ".externalNativeBuild", ".kotlin", "captures", ".cg",
     )
-    /** release.properties holds signing passwords in CodeOnTheGo's project templates. */
+    /** release.properties holds signing passwords in AndroidIDE-Dev's project templates. */
     private val DENIED_FILES = setOf(
         "local.properties", "keystore.properties", "release.properties", ".DS_Store", "Thumbs.db",
     )

@@ -1,6 +1,6 @@
 1
 00:00:00,400 --> 00:00:08,402
-Share Your Apps lets you share the Android apps you build in Code On The Go with people nearby. No internet, no app store, and no accounts.
+Share Your Apps lets you share the Android apps you build in AndroidIDE-Dev with people nearby. No internet, no app store, and no accounts.
 
 2
 00:00:10,300 --> 00:00:20,145
@@ -12,7 +12,7 @@ First, creating your store.
 
 4
 00:00:25,580 --> 00:00:28,667
-Install the plugin from Code On The Go's Addons Manager.
+Install the plugin from AndroidIDE-Dev's Addons Manager.
 
 5
 00:00:30,570 --> 00:00:36,705

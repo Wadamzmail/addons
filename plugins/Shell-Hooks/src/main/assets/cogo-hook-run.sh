@@ -55,7 +55,7 @@ run() {
 		exit "$status"
 	fi
 	# Without timeout the script would share the IDE's process group, so one that signals its own
-	# group (`trap 'kill 0' EXIT`) would signal Code on the Go. setsid gives it a session and group
+	# group (`trap 'kill 0' EXIT`) would signal AndroidIDE-Dev. setsid gives it a session and group
 	# of its own; as this shell does not lead its group, setsid does not fork, and the script keeps
 	# this process ID, which the IDE stops it by. Not when run in the Terminal (input from a
 	# terminal): there the script stays in the Terminal's foreground group, so Ctrl-C reaches it.

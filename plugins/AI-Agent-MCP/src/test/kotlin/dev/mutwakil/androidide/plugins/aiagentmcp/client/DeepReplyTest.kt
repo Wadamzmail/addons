@@ -16,7 +16,7 @@ import org.junit.Test
  *
  * Android's org.json recurses once per level with no limit, and the StackOverflowError it throws
  * is not caught on the way: during Connect, the activation's first listing or the health probe it
- * would end Code on the Go. The reply is now refused before it is parsed. The org.json these tests
+ * would end AndroidIDE-Dev. The reply is now refused before it is parsed. The org.json these tests
  * run on fails such a parse with a JSONException of its own, so the message is what tells the
  * guard's refusal apart.
  *

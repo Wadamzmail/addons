@@ -5,9 +5,9 @@ Part of the database debugger, ADFA-7131; this plugin is ADFA-7342.
 
 ## How it works
 
-- The app's debug build carries Code on the Go's database debugger (`cogo.sqliteDebugger=true` in the project's
+- The app's debug build carries AndroidIDE-Dev's database debugger (`cogo.sqliteDebugger=true` in the project's
   `gradle.properties`), an MCP server on `127.0.0.1` with a random port and token.
-- Code on the Go stores each app's port and token (ADFA-7137), and plugins read them through
+- AndroidIDE-Dev stores each app's port and token (ADFA-7137), and plugins read them through
   `DebuggerEndpointService` (ADFA-7139), which needs the `debugger.endpoints` permission.
 - The plugin speaks MCP over HTTP with a small client of its own (`core/McpClient.kt`, `HttpURLConnection` and
   `org.json`): a bundled OkHttp would clash with the host's copy.

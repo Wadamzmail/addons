@@ -289,8 +289,8 @@ class ShellHooksPlugin :
             try {
                 service(IdeTerminalService::class.java)
             } catch (e: LinkageError) {
-                // The class itself is missing: plugins got a Terminal service in Code on the Go 26.42.
-                return failed("This IDE has no Terminal service for plugins; Code on the Go 26.42 or later is needed")
+                // The class itself is missing: plugins got a Terminal service in AndroidIDE-Dev 26.42.
+                return failed("This IDE has no Terminal service for plugins; AndroidIDE-Dev 26.42 or later is needed")
             } ?: return failed("The IDE's Terminal is not available")
         val environment = HookInvocation.actionEnvironment(action, paths.actions, currentProjectDir(), ideVersion())
         val launchers = File(context.getPluginDataDir(), ActionLauncher.DIR)

@@ -13,7 +13,7 @@ import org.json.JSONObject
 /**
  * The SQLite debugger's `.read` with a Pebble template (ADFA-7302): a tool this plugin adds to each debugger entry whose
  * server has `get_template_variables`. It fetches the variables from the app, adds the project's Room schemas and
- * whether each database matches one, and has Code on the Go render the template ([SqlTemplateService]); the functions
+ * whether each database matches one, and has AndroidIDE-Dev render the template ([SqlTemplateService]); the functions
  * a template calls are tool calls back to the same app. Nothing the SQL says is run: the model runs it with `query`
  * or `execute`, one statement at a time, until the user can manage transactions.
  *
@@ -76,7 +76,7 @@ class SqlTemplateRead(
                         "The result's first line, -- database: <path>, names the database it read; pass database " +
                         "(a database file path from list_databases, not the app or package) only when the app has " +
                         "several; the app's own SQL goes through query or execute, with user values as args. " +
-                        "This is the sqlite3 shell's .read, with a Pebble template rendered by Code on the Go; the " +
+                        "This is the sqlite3 shell's .read, with a Pebble template rendered by AndroidIDE-Dev; the " +
                         "templates are the open project's *.sql.peb files. A template sees app, device, databases " +
                         "(each as $VARIABLES_TOOL returns it, plus schema_matches: true when the project's Room " +
                         "schema for its version has its identity hash, false when it differs, null when the project " +
@@ -141,25 +141,25 @@ class SqlTemplateRead(
         fun quoteIdentifier(name: String) = "\"" + name.replace("\"", "\"\"") + "\""
 
         /**
-         * The failed result for [e], a failure of Code on the Go's own service (a missing permission, this plugin
+         * The failed result for [e], a failure of AndroidIDE-Dev's own service (a missing permission, this plugin
          * disabled meanwhile): it says nothing of the app, so it is a result, never an exception.
          */
         fun hostFailed(e: Exception): McpCallResult {
             val reason = e.message?.takeIf { it.isNotBlank() } ?: e.javaClass.simpleName
             val text =
                 when (e) {
-                    is SecurityException -> "Code on the Go did not allow it: $reason"
-                    is java.util.concurrent.CancellationException -> "Code on the Go stopped the call, as this plugin was disabled or unloaded: $reason"
-                    else -> "Code on the Go could not do it: $reason"
+                    is SecurityException -> "AndroidIDE-Dev did not allow it: $reason"
+                    is java.util.concurrent.CancellationException -> "AndroidIDE-Dev stopped the call, as this plugin was disabled or unloaded: $reason"
+                    else -> "AndroidIDE-Dev could not do it: $reason"
                 }
             return McpCallResult(false, "", text)
         }
     }
 
-    /** A failure of Code on the Go's own service, as opposed to one of the app: it says nothing of the app's health. */
+    /** A failure of AndroidIDE-Dev's own service, as opposed to one of the app: it says nothing of the app's health. */
     private class HostFailure(val what: String, cause: Exception) : Exception(cause.message ?: cause.javaClass.simpleName, cause)
 
-    /** Runs a call to Code on the Go's service, naming what it was doing when it failed. */
+    /** Runs a call to AndroidIDE-Dev's service, naming what it was doing when it failed. */
     private inline fun <T> host(
         what: String,
         block: () -> T,
@@ -176,7 +176,7 @@ class SqlTemplateRead(
      * Runs the tool.
      *
      * @return the SQL, or the template list, as the tool's text; a failure says what went wrong, including
-     *   one of Code on the Go's own service (a missing permission, a plugin disabled meanwhile), which is not
+     *   one of AndroidIDE-Dev's own service (a missing permission, a plugin disabled meanwhile), which is not
      *   an exception because it says nothing of the app.
      * @throws InterruptedException if the calling thread is interrupted while the host renders.
      * @throws Exception what a tool call to the app threw, such as an IOException when the app went

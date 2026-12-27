@@ -4,11 +4,11 @@ def shot(id, section, title, html, key, how, real=False):
     SHOTS.append(dict(id=id, guide='plugin', section=section, title=title, html=html, key=key, how=how, real=real))
 
 PIN_NOTE = "Up to 6 digits. Buyers enter it before reaching the store. It isn't real security."
-shot('P01', 'Installing the plugin', "Code On The Go's Addons Manager, installing the plugin",
+shot('P01', 'Installing the plugin', "AndroidIDE-Dev's Addons Manager, installing the plugin",
     android_dialog('Install plugin?', 'Share Your Apps 1.0.0<br>dev.mutwakil.androidide.shareyourapps<br><br>Shares the apps you build with people nearby, over Wi-Fi or a hotspot.',
-                   [('Cancel', None), ('Install', 1)], note="Code On The Go draws this: replace with a real screenshot."),
+                   [('Cancel', None), ('Install', 1)], note="AndroidIDE-Dev draws this: replace with a real screenshot."),
     [(1, 'Install the plugin.')],
-    'In Code On The Go, open the Addons Manager, and choose the Share Your Apps .aip file. Capture the screen that asks to install it.', real=True)
+    'In AndroidIDE-Dev, open the Addons Manager, and choose the Share Your Apps .aip file. Capture the screen that asks to install it.', real=True)
 shot('P02', 'Your store', 'The Store section',
     plugin_screen(section('Store'),
         co(1, label('Store name') + field('Top Android apps')),
@@ -37,7 +37,7 @@ shot('P05', 'Project and APK', "A product's name, project and APK",
         co(2, label('Project') + row(f'<span style="flex:1;font:13px Roboto;color:{GREY}">TodoApp</span>', btn('Choose', grow=False))),
         co(3, label('APK') + row(f'<span style="flex:1;font:13px Roboto;color:{GREY}">…/release/app-release.apk · 4.2 MB</span>', btn('Choose', grow=False))),
         co(4, check('Publish the APK', True) + check('Publish the source', True))), show_bottom=False),
-    [(1, "The name buyers see."), (2, "The Code On The Go project it comes from."), (3, 'The APK buyers download.'), (4, 'What buyers can download: the app, its source, or both.')],
+    [(1, "The name buyers see."), (2, "The AndroidIDE-Dev project it comes from."), (3, 'The APK buyers download.'), (4, 'What buyers can download: the app, its source, or both.')],
     'Open a product, and scroll to its top: its name, project, APK and the two checkboxes.')
 shot('P06', 'Project and APK', 'Choosing an APK, with an unsigned build',
     dark_dialog('Choose an APK',
@@ -86,9 +86,9 @@ shot('P11', 'Publishing', 'Confirming a publish',
     [(1, 'How many products the store will have.'), (2, "Any left out, and why.")],
     'Tap Publish, and capture the dialog before choosing.')
 shot('P12', 'Publishing', "Android asking to allow installing apps",
-    android_dialog('Allow Code On The Go to install unknown apps?', 'Your phone and personal data are more vulnerable to attack by unknown apps.', [('Cancel', None), ('Settings', 1)]),
-    [(1, 'Open the setting, and allow Code On The Go to install apps. Needed once, for Share Your Apps Server.')],
-    'On a phone where Code On The Go has never installed an app, publish for the first time, and capture Android\'s prompt.', real=True)
+    android_dialog('Allow AndroidIDE-Dev to install unknown apps?', 'Your phone and personal data are more vulnerable to attack by unknown apps.', [('Cancel', None), ('Settings', 1)]),
+    [(1, 'Open the setting, and allow AndroidIDE-Dev to install apps. Needed once, for Share Your Apps Server.')],
+    'On a phone where AndroidIDE-Dev has never installed an app, publish for the first time, and capture Android\'s prompt.', real=True)
 shot('P13', 'What the messages mean', 'A finished publish',
     plugin_screen(section('Advanced'), label('Extra JSON (optional)'), field('{\n  "announcement": "New this week"\n}', mono=True, lines=3),
         status='Sep 27, 4:21:05 PM · Published Store_48213576 — 31 files verified.\nLeft out: Great Scott 2 has no APK chosen, and Publish the source isn\'t ticked.\nNote: "F-Droid" APK isn\'t signed, so buyers can\'t install it: f-droid.apk.', status_co=1),
@@ -115,4 +115,4 @@ shot('P16', 'Getting help', 'Long-press help, in the Share Your Apps tab',
               + co(2, f'<p style="margin:0;font:14px Roboto;color:{BLUE};text-decoration:underline">See more</p>', inline=True) + '</div>'),
         show_bottom=False),
     [(1, 'A short explanation, after long-pressing a heading.'), (2, '<b>See more</b>, for detail and a help page.')],
-    "Long-press the PIN (optional) heading. Code On The Go draws this: capture its real look.", real=True)
+    "Long-press the PIN (optional) heading. AndroidIDE-Dev draws this: capture its real look.", real=True)

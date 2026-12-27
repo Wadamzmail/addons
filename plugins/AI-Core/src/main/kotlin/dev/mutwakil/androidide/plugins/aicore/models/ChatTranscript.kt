@@ -15,7 +15,7 @@ import java.util.UUID
  * it — and strict enough to read back: a file this did not write is refused rather than guessed at.
  *
  * ```
- * # Code on the Go AI Agent chat
+ * # AndroidIDE-Dev AI Agent chat
  * # format: 1
  * # name: Build failure
  *
@@ -41,7 +41,7 @@ object ChatTranscript {
     /** A file larger than this is not a transcript this plugin wrote, and is not read in whole. */
     const val MAX_IMPORT_BYTES = 4L * 1024 * 1024
 
-    private const val MAGIC = "# Code on the Go AI Agent chat"
+    private const val MAGIC = "# AndroidIDE-Dev AI Agent chat"
     /** How far [read] looks for [MAGIC] before refusing the file, blank lines before it included. */
     private const val MAX_MAGIC_SEARCH_BYTES = 4 * 1024
     private const val BOM = "\uFEFF"

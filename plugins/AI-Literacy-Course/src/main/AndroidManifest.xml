@@ -30,7 +30,7 @@
 
         <meta-data
             android:name="plugin.description"
-            android:value="An offline &quot;Introduction to AI&quot; course from Learn AI Anywhere: 26 lesson videos plus interactive activities, the NeuroPocket app, and teacher resources. Everything runs fully offline inside Code On The Go — no internet required." />
+            android:value="An offline &quot;Introduction to AI&quot; course from Learn AI Anywhere: 26 lesson videos plus interactive activities, the NeuroPocket app, and teacher resources. Everything runs fully offline inside AndroidIDE-Dev — no internet required." />
 
         <meta-data
             android:name="plugin.author"

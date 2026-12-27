@@ -201,7 +201,7 @@ object McpToolCatalog {
             } catch (e: LinkageError) {
                 // Costs only this server too: connect calls the host (its Keystore, its ServerUrl),
                 // and a plugin-api that does not match the host's fails there with a LinkageError,
-                // which would otherwise end the activation's coroutine and crash Code on the Go.
+                // which would otherwise end the activation's coroutine and crash AndroidIDE-Dev.
                 // Nothing broader: an OutOfMemoryError is the process failing, not this server, and
                 // has to reach the IDE's uncaught-exception handler.
                 Log.w(TAG, "Could not list tools for '${server.name}': $e")

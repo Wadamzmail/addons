@@ -27,7 +27,7 @@ import android.widget.EditText
 import java.io.File
 
 /**
- * Code On the Go plugin for generating Android keystores for release builds
+ * AndroidIDE-Dev plugin for generating Android keystores for release builds
  */
 class KeystoreGeneratorPlugin : IPlugin, UIExtension, EditorTabExtension, DocumentationExtension, BuildStatusListener {
 
@@ -196,7 +196,7 @@ class KeystoreGeneratorPlugin : IPlugin, UIExtension, EditorTabExtension, Docume
                 summary = "<b>Keystore Generator Plugin</b><br>Complete plugin integration showcase",
                 detail = """
                     <h3>Plugin Integration Showcase</h3>
-                    <p>This plugin demonstrates comprehensive integration with the Code on the Go plugin system.</p>
+                    <p>This plugin demonstrates comprehensive integration with the AndroidIDE-Dev plugin system.</p>
 
                     <h4>Integration Points:</h4>
                     <ul>

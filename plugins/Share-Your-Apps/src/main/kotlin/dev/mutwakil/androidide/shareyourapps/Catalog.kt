@@ -85,7 +85,7 @@ data class Catalog(
     val extra: JSONObject,
     val products: List<Product>,
     /**
-     * A Store directory handed to the server whose publish hasn't finished. If Code On The Go's
+     * A Store directory handed to the server whose publish hasn't finished. If AndroidIDE-Dev's
      * process dies between the server switching and [storeDir] being saved, this is the one the
      * server may really be serving, so it's never removed as a leftover.
      */

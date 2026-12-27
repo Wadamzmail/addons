@@ -8,7 +8,7 @@ import java.util.concurrent.CancellationException
 /** The server refused or failed the request itself: bad token, unknown session, malformed reply. */
 open class McpException(message: String, cause: Throwable? = null) : IOException(message, cause)
 
-/** The server rejected the token: the app restarted and has a new one, which Code on the Go learns when it reports. */
+/** The server rejected the token: the app restarted and has a new one, which AndroidIDE-Dev learns when it reports. */
 class TokenRejectedException : McpException("The app refused the stored token.")
 
 /** A tool ran and reported an error, such as a SQL error. [details] is the tool's structured detail, if any. */
@@ -179,7 +179,7 @@ class McpClient(
             throw ToolException(textOf(result).ifEmpty { "$name failed." }, result.optJSONObject("structuredContent"))
         }
         return result.optJSONObject("structuredContent")
-            ?: throw McpException("$name returned no structured result: the app needs a newer Code on the Go.")
+            ?: throw McpException("$name returned no structured result: the app needs a newer AndroidIDE-Dev.")
     }
 
     private fun textOf(result: JSONObject): String {

@@ -27,7 +27,7 @@
     <!-- Recognizer error messages (shown to the user) -->
     <string name="stt_error_audio">Couldn\'t capture audio from the microphone. Check that no other app is using it, then try again.</string>
     <string name="stt_error_client">Speech recognition ran into a problem on this device. Please try again.</string>
-    <string name="stt_error_permissions">Microphone permission is missing. Enable it for Code on the Go in Android Settings, then try again.</string>
+    <string name="stt_error_permissions">Microphone permission is missing. Enable it for AndroidIDE-Dev in Android Settings, then try again.</string>
     <string name="stt_error_network">Speech recognition needs a network connection, but none is available. Check your connection and try again.</string>
     <string name="stt_error_network_timeout">The speech recognition service took too long to respond. Check your connection and try again.</string>
     <string name="stt_error_no_match">Couldn\'t make out any words. Reduce background noise, speak clearly, and try again.</string>

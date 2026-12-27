@@ -1,4 +1,4 @@
-# Vector Search plugin for Code on the Go
+# Vector Search plugin for AndroidIDE-Dev
 
 Semantic (meaning-based) code search. Files are chunked and embedded into
 vectors; a query is embedded the same way and ranked by cosine similarity. The
@@ -16,7 +16,7 @@ via `ProjectSearchExtension`.
 whether it supports Vector Search (and how to fix it if not), and picks its
 embedding model through the backend's `EmbeddingModelSelectable`. It also names
 where indexing sends the code, reports the open project's index, and clears the
-index after confirmation. It needs CoGo **26.41+**.
+index after confirmation. It needs AndroidIDE-Dev **26.41+**.
 
 ## Architecture
 
@@ -83,7 +83,7 @@ The build resolves `plugin-api.jar` from the repo-root `../../libs/`.
    (`ai-agent-openai` or `ai-agent-gemini`), select it in AI settings and give
    it a key.
 2. Build this plugin, install `build/plugin/vector-search.aip` via
-   Code on the Go's Plugin Manager, and restart the IDE.
+   AndroidIDE-Dev's Plugin Manager, and restart the IDE.
 3. Run a query from the project search screen; look for the **Semantic
    Results** section. The first query on a project builds the index.
 
@@ -107,4 +107,4 @@ The build resolves `plugin-api.jar` from the repo-root `../../libs/`.
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / Code on the Go.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.

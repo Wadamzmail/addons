@@ -62,7 +62,7 @@ object ShellHooksHelp {
                     """
                     <p>Each switch is one hook; under it is what the script gets in <code>$1</code>. A hook that
                     is off runs none of its scripts, yours or a project's. The scripts stay where they are.</p>
-                    <p><code>ide-started</code> runs once in each launch of Code on the Go, the first time Shell
+                    <p><code>ide-started</code> runs once in each launch of AndroidIDE-Dev, the first time Shell
                     Hooks starts with hooks on. It has no project, so it runs only your scripts, in your home
                     folder.</p>
                     """.trimIndent(),

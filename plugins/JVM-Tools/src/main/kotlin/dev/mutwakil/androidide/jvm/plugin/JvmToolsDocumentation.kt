@@ -48,7 +48,7 @@ internal object JvmToolsDocumentation {
             order = 0,
         ),
         PluginTooltipButton(
-            description = "About Code on the Go plugins",
+            description = "About AndroidIDE-Dev plugins",
             uri = "i/plugins-adfa.html",
             order = 1,
             directPath = true,

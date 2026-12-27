@@ -67,8 +67,8 @@ class DefaultSystemPromptTest {
     fun givenAnyProtocol_whenBuilding_thenTheIdentityIsFollowedByTheRulesThenTheCapabilities() {
         val prompt = build(request(SYNTAX), "respond")
 
-        assertTrue(prompt.startsWith("You are a coding assistant inside CodeOnTheGo."))
-        assertTrue(prompt.indexOf("CodeOnTheGo.") < prompt.indexOf("Reply with exactly ONE"))
+        assertTrue(prompt.startsWith("You are a coding assistant inside AndroidIDE-Dev."))
+        assertTrue(prompt.indexOf("AndroidIDE-Dev.") < prompt.indexOf("Reply with exactly ONE"))
         assertTrue(prompt.indexOf("Reply with exactly ONE") < prompt.indexOf("Tools:\n- read_file"))
         assertTrue(prompt.indexOf("- respond: Answer the user.") < prompt.indexOf("TOOL CALL FORMAT"))
     }

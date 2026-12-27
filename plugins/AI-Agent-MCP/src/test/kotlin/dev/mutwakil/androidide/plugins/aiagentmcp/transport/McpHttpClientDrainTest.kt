@@ -16,7 +16,7 @@ import org.junit.Test
 /**
  * The body of a `202 Accepted`, which should be empty, is read to its end so its socket can be
  * reused, through a fixed buffer: a server answering a notification with a huge body must not cost
- * Code on the Go its memory, and an OutOfMemoryError while reading one is the process failing, not
+ * AndroidIDE-Dev its memory, and an OutOfMemoryError while reading one is the process failing, not
  * the read, so it reaches the IDE's uncaught-exception handler. A body that runs past the drain's
  * budget is abandoned and its socket disconnected, so one that never ends cannot hold the handshake.
  */

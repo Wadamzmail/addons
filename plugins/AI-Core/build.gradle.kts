@@ -67,7 +67,7 @@ dependencies {
     compileOnly(files("../../libs/plugin-api.jar"))
 
     // 'implementation' (not 'compileOnly') for the androidx/Material libraries: AAPT2 needs them
-    // at compile time to process this plugin's layouts, as in every CoGo plugin with XML.
+    // at compile time to process this plugin's layouts, as in every AndroidIDE-Dev plugin with XML.
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("androidx.fragment:fragment-ktx:1.8.8")
     implementation("com.google.android.material:material:1.10.0")

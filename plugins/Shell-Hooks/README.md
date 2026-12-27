@@ -1,9 +1,9 @@
 # Shell Hooks
 
-Runs the user's shell scripts at Code on the Go's integration points, git-hooks style, so IT
+Runs the user's shell scripts at AndroidIDE-Dev's integration points, git-hooks style, so IT
 staff can fit the IDE into existing workflows without Android development (ADFA-3570).
 
-Off until the user turns it on. Requires Code on the Go **26.48** (`plugin.min_ide_version`),
+Off until the user turns it on. Requires AndroidIDE-Dev **26.48** (`plugin.min_ide_version`),
 the first release with `IdeProjectService.addProjectLifecycleListener` and
 `IdeEditorService.addFileSaveListener`.
 
@@ -79,7 +79,7 @@ and a trusted project script runs from a private copy the plugin marks executabl
   `TMPDIR`, or without `timeout`, output goes straight to the host as before, and a bare `&` still
   holds the run open.
 - **Own session without `timeout`.** Without `timeout` the script would share the IDE's process
-  group, and `trap 'kill 0' EXIT` would signal Code on the Go. So a headless run (input not a
+  group, and `trap 'kill 0' EXIT` would signal AndroidIDE-Dev. So a headless run (input not a
   terminal) from a shell that does not lead its group runs the script under `setsid`, preferring
   `$PREFIX/bin/setsid` (util-linux 2.41.2 in the release bootstraps). Not leading its group,
   `setsid` does not fork, so the script keeps the PID the IDE stops it by. Actions run in the

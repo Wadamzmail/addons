@@ -2,7 +2,7 @@
 #
 # Builds template addons into .ait bundles. Plugins are built by
 # scripts/build-plugins.sh; each script builds only its own kind (ADFA-6252).
-# A template needs no CodeOnTheGo jars and no Gradle.
+# A template needs no AndroidIDE-Dev jars and no Gradle.
 #
 # Usage:
 #   ./scripts/build-templates.sh                         # every template, into dist/<slug>.ait

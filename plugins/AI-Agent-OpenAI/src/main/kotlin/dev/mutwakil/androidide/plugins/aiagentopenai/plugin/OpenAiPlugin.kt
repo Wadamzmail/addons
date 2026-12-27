@@ -219,7 +219,7 @@ class OpenAiPlugin : IPlugin, DocumentationExtension {
             summary = "The server to send your prompts to. The default is OpenAI.",
             detail = """
                 Enter the address up to <code>/v1</code>, for example
-                <code>https://api.openai.com/v1</code>. If you paste a longer address, CoGo
+                <code>https://api.openai.com/v1</code>. If you paste a longer address, AndroidIDE-Dev
                 removes the extra part. To keep your change, tap <b>Save Server</b>.<br><br>An
                 address that starts with <code>http://</code> is allowed only for a server
                 on this device or on your own network, such as Ollama on your computer. A
@@ -260,7 +260,7 @@ class OpenAiPlugin : IPlugin, DocumentationExtension {
             summary = "Your API key for this server. OpenAI and OpenRouter require one.",
             detail = """
                 If the server is on this device or your own network, this field is hidden,
-                because no key is needed.<br><br>When you tap <b>Save Key</b>, CoGo checks
+                because no key is needed.<br><br>When you tap <b>Save Key</b>, AndroidIDE-Dev checks
                 the key with the server, then stores it encrypted on this device. If the
                 server can't be reached, you can still save the key without checking it.
             """.trimIndent(),
@@ -303,7 +303,7 @@ class OpenAiPlugin : IPlugin, DocumentationExtension {
                 <code>num_ctx</code> or <code>OLLAMA_CONTEXT_LENGTH</code>.</li><li>LM
                 Studio uses the length you chose when you loaded the model.</li><li>llama-server
                 uses the value of its <code>-c</code> option.</li></ul>If you leave this
-                blank, CoGo uses the size the server reports, or OpenAI's published size.
+                blank, AndroidIDE-Dev uses the size the server reports, or OpenAI's published size.
                 Otherwise, it uses a default. The number you enter applies only to the
                 current server.<br><br>If the number is larger than the server's real size,
                 <i>This conversation is longer than the model can read</i> is displayed.
@@ -342,13 +342,13 @@ class OpenAiPlugin : IPlugin, DocumentationExtension {
             tag = TOOLTIP_TAG_SETTINGS_GET_KEY,
             summary = "Opens OpenAI's API keys page in your browser, where you can create a key. OpenAI keys aren't free. (Internet access is required.)",
             detail = """
-                The page opens outside CoGo, so you can check the web address and sign in
+                The page opens outside AndroidIDE-Dev, so you can check the web address and sign in
                 normally.<br><br>To get a key, sign in, create a key, and copy it. Then
                 return to this page, paste it into the API Key field, and tap <b>Save
                 Key</b>.<br><br>An OpenAI key needs a prepaid balance, separate from a
                 ChatGPT subscription. For a free option, run a model on your own computer
                 and choose it in the Server field, or use AI Agent Local or AI Agent
-                Gemini.<br><br>CoGo never sees your password and never reads your clipboard.
+                Gemini.<br><br>AndroidIDE-Dev never sees your password and never reads your clipboard.
             """.trimIndent(),
             buttons = listOf(
                 PluginTooltipButton(

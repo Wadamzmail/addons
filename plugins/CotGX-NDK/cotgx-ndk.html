@@ -90,7 +90,7 @@
 
 <header>
   <h1>CotGX NDK</h1>
-  <p class="subtitle">On-device C++ compiler and NDK toolchain for Code on the Go</p>
+  <p class="subtitle">On-device C++ compiler and NDK toolchain for AndroidIDE-Dev</p>
   <div class="meta">Version 6.0.0 &middot; Author: Aman Khan &middot; Package: <code>dev.mutwakil.androidide.cotgndk</code></div>
 </header>
 
@@ -125,7 +125,7 @@
     <a href="#preparing-the-ndk">Preparing the NDK</a>.
   </p>
   <p>
-    The plugin contributes a <strong>"COTG C++ Engine"</strong> item to the IDE sidebar and a
+    The plugin contributes a <strong>"AndroidIDE-Dev C++ Engine"</strong> item to the IDE sidebar and a
     <strong>"C++ Compiler"</strong> main editor tab. The tab hosts a build console with a
     <strong>Compile C++ to .so</strong> action, a <strong>Copy Output Logs</strong> button, a
     <strong>Download NDK Archive</strong> shortcut, and two build options:
@@ -297,7 +297,7 @@ libvulkan     libaaudio     libcamera2ndk libnativewindow</div>
   <pre><code>override fun getSideMenuItems(): List&lt;NavigationItem&gt; = listOf(
     NavigationItem(
         id = "com_cotg_cotgndk_sidebar",
-        title = "COTG C++ Engine",
+        title = "AndroidIDE-Dev C++ Engine",
         icon = R.drawable.ic_plugin,
         group = "plugins",
         order = 1,
@@ -328,13 +328,13 @@ private fun openPluginTab() {
     <tbody>
       <tr><td><code>initialize()</code></td><td>Stores the <code>PluginContext</code> in a global bridge and logs initialization</td></tr>
       <tr><td><code>activate()</code> / <code>deactivate()</code></td><td>Return <code>true</code>; the plugin is UI-driven with no background activation work</td></tr>
-      <tr><td><code>getSideMenuItems()</code> / <code>getMainEditorTabs()</code></td><td>Register the "COTG C++ Engine" item and "C++ Compiler" tab</td></tr>
+      <tr><td><code>getSideMenuItems()</code> / <code>getMainEditorTabs()</code></td><td>Register the "AndroidIDE-Dev C++ Engine" item and "C++ Compiler" tab</td></tr>
       <tr><td><code>dispose()</code></td><td>No-op; the fragment cleans up its own coroutine scope and view references</td></tr>
     </tbody>
   </table>
 
   <h3>Build pipeline (data flow)</h3>
-  <div class="diagram">Sidebar "COTG C++ Engine"  -->  selectPluginTab("...main")
+  <div class="diagram">Sidebar "AndroidIDE-Dev C++ Engine"  -->  selectPluginTab("...main")
                                       |
                                       v
                           "C++ Compiler" tab (cotgndkFragment)
@@ -451,7 +451,7 @@ private fun openPluginTab() {
   </table>
 
   <h3>Integration summary</h3>
-  <div class="diagram">                    Code on the Go IDE Host
+  <div class="diagram">                    AndroidIDE-Dev IDE Host
   +------------------------------------------------------+
   |  IdeEnvironmentService -- getAndroidHomeDirectory()  |
   |  IdeProjectService     -- getCurrentProject()        |
@@ -491,10 +491,10 @@ private fun openPluginTab() {
 
   <h3>Installation</h3>
   <ol>
-    <li>Open Code on the Go's plugin manager.</li>
+    <li>Open AndroidIDE-Dev's plugin manager.</li>
     <li>Import the <code>.aip</code> file.</li>
     <li>The IDE discovers <code>dev.mutwakil.androidide.cotgndk.cotgndk</code> from the manifest metadata and loads it.</li>
-    <li>Open <strong>COTG C++ Engine</strong> from the sidebar, or the <strong>C++ Compiler</strong> editor tab.</li>
+    <li>Open <strong>AndroidIDE-Dev C++ Engine</strong> from the sidebar, or the <strong>C++ Compiler</strong> editor tab.</li>
   </ol>
 
   <h3 id="preparing-the-ndk">Preparing the NDK</h3>

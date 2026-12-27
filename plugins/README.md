@@ -1,6 +1,6 @@
 # Plugins
 
-A plugin runs code inside Code on the Go. It is an Android *application* module that packages
+A plugin runs code inside AndroidIDE-Dev. It is an Android *application* module that packages
 into a `.aip` and installs through the Plugin Manager.
 
 This file holds everything specific to building one. Repository-wide rules — the branch
@@ -26,13 +26,13 @@ Build every plugin, or the ones you name:
 ```sh
 ./scripts/build-plugins.sh                              # every plugin, against the committed libs/
 ./scripts/build-plugins.sh Voice-Alerts                 # only these (directory name or slug)
-./scripts/build-plugins.sh --ref <branch-or-tag>        # refresh libs/ from CodeOnTheGo first
-./scripts/build-plugins.sh --local ../CodeOnTheGo       # refresh libs/ from an existing checkout
+./scripts/build-plugins.sh --ref <branch-or-tag>        # refresh libs/ from AndroidIDE-Dev first
+./scripts/build-plugins.sh --local ../AndroidIDE       # refresh libs/ from an existing checkout
 ```
 
 `build-plugins.sh` lists plugins with `addons discover --kind plugin`, which finds every
 `build.gradle.kts` that applies `dev.mutwakil.androidide.plugins.build`. With `--ref` or
-`--local` it first calls `scripts/update-libs.sh`, which clones CoGo into `.cache/CodeOnTheGo/`
+`--local` it first calls `scripts/update-libs.sh`, which clones AndroidIDE-Dev into `.cache/AndroidIDE/`
 on first run, rebuilds both jars and copies them into `libs/`. `update-libs.sh` builds no
 addon by itself. Templates have their own script, `scripts/build-templates.sh`, and never need
 the jars.
@@ -51,8 +51,8 @@ root is harmless leftover; each plugin needs its own.
   (provided by the IDE at runtime) AND as `buildscript classpath` so the Gradle plugin can
   resolve symbols at configuration time.
 - **`gradle-plugin.jar`** — the Gradle plugin with id `dev.mutwakil.androidide.plugins.build`,
-  applied by every plugin. It's the output of CoGo's `plugin-api/plugin-builder/` module
-  (separate from CoGo's `gradle-plugin/` module, which is unrelated despite the name). It
+  applied by every plugin. It's the output of AndroidIDE-Dev's `plugin-api/plugin-builder/` module
+  (separate from AndroidIDE-Dev's `gradle-plugin/` module, which is unrelated despite the name). It
   packages the compiled Android library into a `.aip`.
 
 There is also **one shared Gradle wrapper at the repo root** (`gradlew` + `gradle/wrapper/`).
@@ -69,16 +69,16 @@ another plugin) can drift out of sync with the rest of the repo; point `build.gr
 delete any local `libs/`. The root `plugin-api.jar` already carries the full API surface
 (including `IdeTemplateService`/`AitTemplateBuilder`), so newer sub-APIs do not justify a
 local copy. **A plugin folder is not standalone in isolation** — copy the root `libs/` along
-if you move one elsewhere. When CoGo's API changes, refresh via the script above or the
-**Update libs from CodeOnTheGo** GitHub Action (which commits the refreshed jars and cuts a
+if you move one elsewhere. When AndroidIDE-Dev's API changes, refresh via the script above or the
+**Update libs from AndroidIDE-Dev** GitHub Action (which commits the refreshed jars and cuts a
 release). Publishing addons is a separate workflow, **Publish addons**, which uploads to
 Cloudflare R2. It does **not** build against the committed `libs/`: it overwrites both jars
-with the assets of CoGo's
+with the assets of AndroidIDE-Dev's
 [`plugin-api-latest`](https://github.com/appdevforall/CodeOnTheGo/releases/tag/plugin-api-latest)
-release (cut by hand with CoGo's **Release plugin-api** workflow, from CoGo `main`) after
+release (cut by hand with AndroidIDE-Dev's **Release plugin-api** workflow, from AndroidIDE-Dev `main`) after
 checking them against its `checksums.txt`. So a plugin that adopts a new API publishes once
 that API is in a `plugin-api-latest` release, whether or not `libs/` has been refreshed. PR CI
-and local builds still use the committed `libs/`, which **Update libs** fills from CoGo
+and local builds still use the committed `libs/`, which **Update libs** fills from AndroidIDE-Dev
 `stage`, so an API that is on `stage` but not yet released passes PR CI and fails **Publish
 addons**.
 
@@ -175,10 +175,10 @@ your behalf:
 a placeholder the builder does not define fails the manifest merger outright (*"requires a
 placeholder substitution but no value ... is provided"*), and all plugins resolve the builder
 from the single committed jar. So a manifest may only adopt these **after** the builder change
-is merged in CoGo and the **Update libs from CodeOnTheGo** Action has refreshed `libs/`. Never
+is merged in AndroidIDE-Dev and the **Update libs from AndroidIDE-Dev** Action has refreshed `libs/`. Never
 the other way round. The same coupling hits on-device builders, whose builder jar ships in
-`plugin-maven-repo.zip` and refreshes only with a CoGo **app release** — a plugin referencing
-these cannot be built inside an older CoGo at all. The builder change (ADFA-5394) first ships
+`plugin-maven-repo.zip` and refreshes only with an AndroidIDE-Dev **app release** — a plugin referencing
+these cannot be built inside an older AndroidIDE-Dev at all. The builder change (ADFA-5394) first ships
 in **26.37**, so every adopting plugin's source is unbuildable on device in 26.36 and earlier,
 with only the merger's placeholder error to go on. `plugin.min_ide_version` does not express
 this: it gates installing the `.aip`, not building its source.
@@ -192,19 +192,19 @@ unzip -p <plugin>/build/plugin/<name>.aip assets/aip-build.properties
 `revision_source` says how the revision was found, in the order the builder tries: `explicit`
 (you set `pluginBuilder { pluginVcsRevision = "..." }`) → `env:<VAR>`
 (`PLUGIN_VCS_REVISION`, `GITHUB_SHA`, `CI_COMMIT_SHA`, `GIT_COMMIT`) → `git` → `git-dir`
-(reads `.git` directly; this is the on-device path, since CoGo ships JGit in-process and no
+(reads `.git` directly; this is the on-device path, since AndroidIDE-Dev ships JGit in-process and no
 `git` binary) → `none`, which means `revision=unknown`. `+dirty` is appended when the plugin's
 **own** directory has uncommitted changes; the check is scoped to that directory so a `libs/`
 refresh elsewhere in the tree does not flag the build.
 
 `timestamp` is the committer date of that revision in UTC, not the wall clock, and it lands in
 the version string as well (`1.0.0-release.<timestamp>`), so two builds of one commit produce
-a `.aip` whose every entry matches by CRC and mtime (see CoGo's ADR-0012). The archives are
+a `.aip` whose every entry matches by CRC and mtime (see AndroidIDE-Dev's ADR-0012). The archives are
 not byte-identical: the v2 APK Signing Block differs between runs, so compare entry CRCs
 rather than a file hash. That determinism holds only where the builder could reach a `git`
 binary; it falls back to the clock and says so with `timestamp_source=wall-clock`, and the
 stamp it puts in the version string then changes on every build, so the artifact is **not**
-reproducible even entry-by-entry. On device it is always the fallback — CoGo ships no `git` —
+reproducible even entry-by-entry. On device it is always the fallback — AndroidIDE-Dev ships no `git` —
 and under `--configuration-cache` the clock reading additionally freezes into the cached
 configuration.
 
@@ -216,12 +216,12 @@ dirties the plugin directory on every build, so every artifact it ever produces 
 fetch onto ignored paths (`plugins/NDK-Installer/.gitignore`,
 `plugins/AI-Literacy-Course/.gitignore`); keep it that way when adding a new one.
 
-`libs_revision` records which CoGo commit produced the jars the plugin was compiled against.
+`libs_revision` records which AndroidIDE-Dev commit produced the jars the plugin was compiled against.
 The builder cannot see that checkout, so each build path exports `PLUGIN_LIBS_REVISION` first:
-`scripts/build-plugins.sh` from the CodeOnTheGo checkout `update-libs.sh` just built, and **Publish addons**
+`scripts/build-plugins.sh` from the AndroidIDE-Dev checkout `update-libs.sh` just built, and **Publish addons**
 from the target commit of the `plugin-api-latest` release it downloaded. Compare two
 artifacts' `libs_revision` by prefix, not equality: `.aip`s published before that change took
-theirs from a commit subject, and some of those carry a 9-character sha. Note that under **Update libs from CodeOnTheGo** the plugin's own `revision`
+theirs from a commit subject, and some of those carry a 9-character sha. Note that under **Update libs from AndroidIDE-Dev** the plugin's own `revision`
 is the commit *before* the `chore: update libs` commit, because plugins are built before that
 commit is created; `libs_revision` is what pins the pairing.
 

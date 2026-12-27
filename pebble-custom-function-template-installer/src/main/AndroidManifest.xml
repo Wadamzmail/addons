@@ -19,7 +19,7 @@
 
         <meta-data
             android:name="plugin.description"
-            android:value="A Code on the Go plugin" />
+            android:value="An AndroidIDE-Dev plugin" />
 
         <meta-data
             android:name="plugin.author"
