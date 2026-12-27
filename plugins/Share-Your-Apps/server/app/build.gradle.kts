@@ -6,7 +6,7 @@ plugins {
     id("com.android.application")
 }
 
-// Release signing. CI sets the four SERVER_SIGNING_* variables from repository secrets (see the
+// Release signing. scripts/build-plugins.sh sets the four SERVER_SIGNING_* variables (see the
 // design document's "The release signing key"). Without them, the values come from release.properties
 // in AndroidIDE-Dev's private folder, for a build on the phone. Neither is ever in the project.
 val keystorePropsFile = File("/data/data/dev.mutwakil.androidide/files/home/keys/release.properties")

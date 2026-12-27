@@ -28,7 +28,7 @@ The full design is in the Share Your Apps design document (ADFA-6207).
 
 Open the project in AndroidIDE-Dev and build it. `minSdk` is 28, the same as AndroidIDE-Dev.
 
-Release builds are signed in CI with the server's own release key, from repository secrets; see
+Release builds are signed in CI with `signing/androidide.keystore`; see
 *The release signing key* in the design document. The copy the plugin bundles and the copy
 installed on a phone must always be signed with the same key.
 

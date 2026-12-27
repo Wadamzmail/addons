@@ -113,7 +113,7 @@ tasks.register<Exec>("downloadAssets") {
     doFirst {
         check(!ci || signed) {
             "SERVER_SIGNING_STORE_FILE isn't set. In CI the server is signed with its release key, from the " +
-                "SERVER_SIGNING_* repository secrets. See the design document's The release signing key."
+                "SERVER_SIGNING_* variables that scripts/build-plugins.sh sets. See the design document's The release signing key."
         }
     }
     doLast { built.copyTo(bundled, overwrite = true) }

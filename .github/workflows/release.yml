@@ -1,8 +1,8 @@
 name: GitHub release
 
 # Run by hand. Builds every plugin and template against AndroidIDE and attaches
-# them to a GitHub release. Needs no secrets: Share Your Apps Server is signed
-# with a key generated for the run, so a newer build cannot update an installed one.
+# them to a GitHub release. Needs no secrets: everything is signed
+# with signing/androidide.keystore, so a newer release updates an installed one.
 
 on:
   workflow_dispatch:
@@ -35,21 +35,6 @@ jobs:
 
       - uses: astral-sh/setup-uv@v5
 
-      - name: Generate a signing key for Share Your Apps Server
-        run: |
-          set -euo pipefail
-          pass="$(openssl rand -hex 16)"
-          echo "::add-mask::$pass"
-          store="$RUNNER_TEMP/server.p12"
-          keytool -genkeypair -storetype PKCS12 -keystore "$store" -storepass "$pass" \
-            -alias server -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AndroidIDE addons"
-          {
-            echo "SERVER_SIGNING_STORE_FILE=$store"
-            echo "SERVER_SIGNING_STORE_PASSWORD=$pass"
-            echo "SERVER_SIGNING_KEY_ALIAS=server"
-            echo "SERVER_SIGNING_KEY_PASSWORD=$pass"
-          } >> "$GITHUB_ENV"
-
       - name: Build plugins and templates
         env:
           ANDROIDIDE_REF: ${{ inputs.androidide_ref }}
@@ -66,5 +51,5 @@ jobs:
         run: |
           gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "AndroidIDE plugins ($TAG)" \
-            --notes "Plugins and templates for AndroidIDE builds that include the plugin system. Debug-signed. Checksums in SHA256SUMS." \
+            --notes "Plugins and templates for AndroidIDE builds that include the plugin system. Signed with the AndroidIDE key. Checksums in SHA256SUMS." \
             dist/*.aip dist/*.ait dist/SHA256SUMS
