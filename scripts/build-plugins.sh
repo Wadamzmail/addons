@@ -14,6 +14,8 @@
 # in libs/ are used and libs_revision comes from PLUGIN_LIBS_REVISION if the caller
 # exported it (Publish addons does).
 #
+# Fails if a release .aip is not signed with signing/androidide.keystore.
+#
 # A name that is a template is ignored, so one name can go to both build scripts.
 # An unknown name fails. With no name, every plugin is built, including ones
 # skip.txt holds out of the gallery: a libs refresh must prove they still compile.
@@ -40,7 +42,7 @@ while [ $# -gt 0 ]; do
             shift 2
             ;;
         -h|--help)
-            sed -n '2,21p' "$0"
+            sed -n '2,23p' "$0"
             exit 0
             ;;
         -*)
@@ -97,12 +99,13 @@ for plugin in $list; do
         "$gradlew" --console=plain assemblePlugin
     )
     "$REPO_ROOT/scripts/verify-provenance.sh" "$plugin"
+    src=""
+    for f in "$REPO_ROOT/$plugin"/build/plugin/*.aip; do
+        case "$f" in *-debug.aip) ;; *) [ -f "$f" ] && src="$f" && break ;; esac
+    done
+    [ -n "$src" ] || { echo "Error: no release .aip under $plugin/build/plugin/" >&2; exit 1; }
+    "$REPO_ROOT/scripts/verify-signature.sh" "$src"
     if [ -n "$OUT" ]; then
-        src=""
-        for f in "$REPO_ROOT/$plugin"/build/plugin/*.aip; do
-            case "$f" in *-debug.aip) ;; *) [ -f "$f" ] && src="$f" && break ;; esac
-        done
-        [ -n "$src" ] || { echo "Error: no release .aip under $plugin/build/plugin/" >&2; exit 1; }
         slug="$(basename "$plugin" | tr '[:upper:]' '[:lower:]')"
         cp "$src" "$OUT/$slug.aip"
     fi

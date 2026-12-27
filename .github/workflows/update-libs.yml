@@ -29,23 +29,6 @@ jobs:
 
       - uses: astral-sh/setup-uv@v5
 
-      # Share Your Apps Server must be signed to build. Nothing built here is
-      # published, so a key generated for the run is enough.
-      - name: Generate a signing key for Share Your Apps Server
-        run: |
-          set -euo pipefail
-          pass="$(openssl rand -hex 16)"
-          echo "::add-mask::$pass"
-          store="$RUNNER_TEMP/server.p12"
-          keytool -genkeypair -storetype PKCS12 -keystore "$store" -storepass "$pass" \
-            -alias server -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AndroidIDE addons"
-          {
-            echo "SERVER_SIGNING_STORE_FILE=$store"
-            echo "SERVER_SIGNING_STORE_PASSWORD=$pass"
-            echo "SERVER_SIGNING_KEY_ALIAS=server"
-            echo "SERVER_SIGNING_KEY_PASSWORD=$pass"
-          } >> "$GITHUB_ENV"
-
       - name: Refresh libs and build plugins
         env:
           ANDROIDIDE_REF: ${{ inputs.androidide_ref }}

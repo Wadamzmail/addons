@@ -1,0 +1,19 @@
+// Signs every build type, debug and release, with androidide.keystore, the key AndroidIDE
+// itself is signed with. AndroidIDE refuses to replace an installed plugin with one signed
+// by another key, so all builds must share it. Every plugin's build.gradle.kts applies this.
+android {
+    signingConfigs {
+        debug {
+            storeFile = new File(buildscript.sourceFile.parentFile, "androidide.keystore")
+            storePassword = "androidide"
+            keyAlias = "androidide"
+            keyPassword = "androidide"
+            // AGP leaves v2 out for minSdk 28 and up, but AndroidIDE runs on Android 8, which reads nothing newer.
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+    buildTypes.configureEach {
+        signingConfig = signingConfigs.debug
+    }
+}

@@ -1,30 +1,7 @@
 
-import java.util.Properties
-import java.io.FileInputStream
-
 plugins {
     id("com.android.application")
 }
-
-// Release signing. CI sets the four SERVER_SIGNING_* variables from repository secrets (see the
-// design document's "The release signing key"). Without them, the values come from release.properties
-// in AndroidIDE-Dev's private folder, for a build on the phone. Neither is ever in the project.
-val keystorePropsFile = File("/data/data/dev.mutwakil.androidide/files/home/keys/release.properties")
-val keystoreProps = Properties()
-
-if (System.getenv("SERVER_SIGNING_STORE_FILE") != null) {
-    keystoreProps["storeFile"] = System.getenv("SERVER_SIGNING_STORE_FILE")
-    System.getenv("SERVER_SIGNING_STORE_PASSWORD")?.let { keystoreProps["storePassword"] = it }
-    System.getenv("SERVER_SIGNING_KEY_ALIAS")?.let { keystoreProps["keyAlias"] = it }
-    System.getenv("SERVER_SIGNING_KEY_PASSWORD")?.let { keystoreProps["keyPassword"] = it }
-} else if (keystorePropsFile.exists()) {
-    FileInputStream(keystorePropsFile).use { keystoreProps.load(it) }
-}
-
-val hasValidSigningProps = listOf("storeFile", "storePassword", "keyAlias", "keyPassword").all { key ->
-    keystoreProps[key] != null
-}
-
 
 android {
     namespace = "dev.mutwakil.androidide.shareyourapps.server"
@@ -35,19 +12,6 @@ android {
         checkReleaseBuilds = false
     }
         
-    signingConfigs {
-        if (hasValidSigningProps) {
-            create("release") {
-                // All four come from release.properties, which is never committed. storeFile may be
-                // absolute, such as a key kept in AndroidIDE-Dev's private folder.
-                storeFile = rootProject.file(keystoreProps["storeFile"] as String)
-                storePassword = keystoreProps["storePassword"] as String
-                keyAlias = keystoreProps["keyAlias"] as String
-                keyPassword = keystoreProps["keyPassword"] as String
-            }
-        }
-    }
-
     defaultConfig {
         applicationId = "dev.mutwakil.androidide.shareyourapps.server"
         minSdk = 28 
@@ -68,9 +32,6 @@ android {
 
     buildTypes {
         release {
-            if (hasValidSigningProps) {
-                signingConfig = signingConfigs.getByName("release")
-            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -157,3 +118,5 @@ dependencies {
 
     implementation("com.google.zxing:core:3.5.3")
 }
+
+apply(from = "../../../../signing/signing.gradle")

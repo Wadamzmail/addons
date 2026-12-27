@@ -71,3 +71,5 @@ dependencies {
 tasks.matching {
     it.name.contains("checkDebugAarMetadata") || it.name.contains("checkReleaseAarMetadata")
 }.configureEach { enabled = false }
+
+apply(from = "../../signing/signing.gradle")

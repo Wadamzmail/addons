@@ -338,7 +338,7 @@ confirm the marker version changed (or wipe plugin data) before concluding a fix
    | File | Change |
    |---|---|
    | `settings.gradle.kts` | `rootProject.name` — Gradle's own name for the build. Nothing derives from it; keep it in step with the slug anyway. |
-   | `build.gradle.kts` | `pluginBuilder { pluginName }` → the slug; `android { namespace, applicationId }` |
+   | `build.gradle.kts` | `pluginBuilder { pluginName }` → the slug; `android { namespace, applicationId }`. Keep the last line, `apply(from = "../../signing/signing.gradle")`: it signs debug and release with the AndroidIDE key, and AndroidIDE refuses to update a plugin signed with any other. |
    | `src/main/AndroidManifest.xml` | `plugin.id`, `plugin.name` → the display name, `plugin.main_class` |
    | `random-xkcd.html` | rename to `<slug>.html`; set `<title>` to the display name exactly, and make the `<h1>` contain it |
    | `addon.json` | `summary`, `description`, `tags`, `origin`, `license`, `author`. The schema checks the shape, not the words, so a copied one passes every check and puts xkcd's description on your gallery card. |

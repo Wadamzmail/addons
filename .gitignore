@@ -5,6 +5,7 @@
 **/*.iml
 **/.DS_Store
 **/*.keystore
+!/signing/androidide.keystore
 **/*.aip
 # Template bundles and their provenance record are generated, never committed
 # (ADFA-6252). Each template addon also ignores its own, but keep the repo-wide

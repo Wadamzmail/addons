@@ -55,7 +55,4 @@ tasks.matching {
     enabled = false
 }
 
-
-
-
-
+apply(from = "../../signing/signing.gradle")

@@ -87,3 +87,5 @@ configurations.all {
         force("com.google.guava:guava:31.1-android")
     }
 }
+
+apply(from = "../../signing/signing.gradle")

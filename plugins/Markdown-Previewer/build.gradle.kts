@@ -68,3 +68,5 @@ tasks.wrapper {
     gradleVersion = "8.10.2"
     distributionType = Wrapper.DistributionType.BIN
 }
+
+apply(from = "../../signing/signing.gradle")

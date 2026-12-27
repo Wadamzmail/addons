@@ -34,7 +34,6 @@ android {
             // Disable minification to prevent JNI method stripping (IntVar.getValue)
             isMinifyEnabled = false
             isShrinkResources = false
-            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -179,3 +178,5 @@ tasks.matching {
     it.name.contains("checkDebugAarMetadata") ||
     it.name.contains("checkReleaseAarMetadata")
 }.configureEach { enabled = false }
+
+apply(from = "../../signing/signing.gradle")
