@@ -1,1 +1,1 @@
--keep class com.appdevforall.jvm.plugin.** { *; }
+-keep class dev.mutwakil.androidide.jvm.plugin.** { *; }

@@ -298,7 +298,7 @@ Verified against Cloudflare documentation on 2026-08-27. These bound any design 
 - Thirteen addons get a new artifact filename. Existing published download links for those break. **Accepted; no mitigation required.**
 - `Icons-Repository` stops hardcoding its version and adopts the build-injected one, like every other addon.
 - `NDK-Installer` drops the "(64-bit only)" qualifier from its display name; that detail belongs in its description.
-- `APK-Analyzer` carries an application id left over from a copy-paste (`com.example.sampleplugin`). Frozen under R29 and noted for future work.
+- `APK-Analyzer` carries an application id left over from a copy-paste (`dev.mutwakil.androidide.sampleplugin`). Frozen under R29 and noted for future work.
 
 ### 8.3 The two NDK addons
 

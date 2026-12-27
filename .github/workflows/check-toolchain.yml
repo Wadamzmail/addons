@@ -5,7 +5,7 @@ name: Check toolchain
 # deliberately not restated here, so there is only one copy of the numbers.
 #
 # This is the only workflow here that runs automatically on pull requests.
-# "Build addon artifacts" and "Update libs from CodeOnTheGo" are both
+# "Build addon artifacts" and "Update libs from AndroidIDE" are both
 # workflow_dispatch-only, which is why toolchain drift previously reached
 # main with no CI signal at all.
 #

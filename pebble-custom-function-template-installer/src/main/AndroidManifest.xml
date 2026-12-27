@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="com.example.pcfinstaller" />
+            android:value="dev.mutwakil.androidide.pcfinstaller" />
 
         <meta-data
             android:name="plugin.name"
@@ -48,7 +48,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="com.example.pcfinstaller.PCFInstaller" />
+            android:value="dev.mutwakil.androidide.pcfinstaller.PCFInstaller" />
 
         <meta-data
             android:name="plugin.icon_day"

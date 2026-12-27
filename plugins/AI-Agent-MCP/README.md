@@ -248,7 +248,7 @@ Three rare session races, accepted for now:
   manifest that names a permission they do not know (`PluginSecurityManager.validatePlugin`); 26.49
   was the first release with the permission and `DebuggerEndpointService`. This version needs
   **26.51 or later** (`plugin.min_ide_version`), the first release with the renamed plugin API
-  (`org.appdevforall.codeonthego`, ADFA-174); users on older releases cannot install it.
+  (`dev.mutwakil.androidide`, ADFA-174); users on older releases cannot install it.
 - A server's token and headers go only to the URL it is saved with. A save
   writes the URL, token and headers in one step that a request's credential
   read waits for, so no request pairs the new URL with the old token, or the

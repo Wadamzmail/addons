@@ -91,7 +91,7 @@
 <header>
   <h1>CotGX NDK</h1>
   <p class="subtitle">On-device C++ compiler and NDK toolchain for Code on the Go</p>
-  <div class="meta">Version 6.0.0 &middot; Author: Aman Khan &middot; Package: <code>com.cotg.cotgndk</code></div>
+  <div class="meta">Version 6.0.0 &middot; Author: Aman Khan &middot; Package: <code>dev.mutwakil.androidide.cotgndk</code></div>
 </header>
 
 <nav>
@@ -259,7 +259,7 @@ libvulkan     libaaudio     libcamera2ndk libnativewindow</div>
         <li>src/main/
           <ul>
             <li>AndroidManifest.xml : metadata, permissions, day/night icons</li>
-            <li>kotlin/com/cotg/cotgndk/
+            <li>kotlin/dev/mutwakil/androidide/cotgndk/
               <ul>
                 <li><strong>cotgndk.kt</strong> : plugin entry point; sidebar and editor-tab contributions</li>
                 <li>fragments/<strong>cotgndkFragment.kt</strong> : console UI and compiler engine</li>
@@ -363,7 +363,7 @@ private fun openPluginTab() {
   <h3>Build configuration</h3>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
-    <tr><td>Gradle plugin</td><td><code>com.itsaky.androidide.plugins.build</code></td></tr>
+    <tr><td>Gradle plugin</td><td><code>dev.mutwakil.androidide.plugins.build</code></td></tr>
     <tr><td>Plugin name</td><td><code>cotgx-ndk</code></td></tr>
     <tr><td>Compile / Target SDK</td><td>36</td></tr>
     <tr><td>Min SDK</td><td>26</td></tr>
@@ -388,7 +388,7 @@ private fun openPluginTab() {
   <h3>4.1 Plugin lifecycle (<code>IPlugin</code>)</h3>
   <p>The manifest declares the entry point:</p>
   <pre><code>&lt;meta-data android:name="plugin.main_class"
-           android:value="com.cotg.cotgndk.cotgndk" /&gt;</code></pre>
+           android:value="dev.mutwakil.androidide.cotgndk.cotgndk" /&gt;</code></pre>
   <p>
     <code>initialize()</code> stores the <code>PluginContext</code> in a global bridge so the
     fragment can reach host services. The plugin also implements <code>UIExtension</code> for
@@ -493,7 +493,7 @@ private fun openPluginTab() {
   <ol>
     <li>Open Code on the Go's plugin manager.</li>
     <li>Import the <code>.cgp</code> file.</li>
-    <li>The IDE discovers <code>com.cotg.cotgndk.cotgndk</code> from the manifest metadata and loads it.</li>
+    <li>The IDE discovers <code>dev.mutwakil.androidide.cotgndk.cotgndk</code> from the manifest metadata and loads it.</li>
     <li>Open <strong>COTG C++ Engine</strong> from the sidebar, or the <strong>C++ Compiler</strong> editor tab.</li>
   </ol>
 
@@ -549,7 +549,7 @@ private fun openPluginTab() {
 </section>
 
 <footer>
-  CotGX NDK &middot; Version 6.0.0 &middot; com.cotg.cotgndk
+  CotGX NDK &middot; Version 6.0.0 &middot; dev.mutwakil.androidide.cotgndk
 </footer>
 
 </body>

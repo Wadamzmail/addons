@@ -64,7 +64,7 @@ The manifest must declare every extension, every permission, the supported IDE v
 
 Extracted from `libs/plugin-api.jar`. Verify against the JAR shipped with the project under review if anything seems off.
 
-### Permission keys (`org.appdevforall.codeonthego.plugins.PluginPermission`)
+### Permission keys (`dev.mutwakil.androidide.plugins.PluginPermission`)
 - `filesystem.read`
 - `filesystem.write`
 - `ide.environment.write`
@@ -74,7 +74,7 @@ Extracted from `libs/plugin-api.jar`. Verify against the JAR shipped with the pr
 - `project.structure`
 - `system.commands`
 
-### Common extension interfaces (`org.appdevforall.codeonthego.plugins.extensions.*`)
+### Common extension interfaces (`dev.mutwakil.androidide.plugins.extensions.*`)
 - `UIExtension` — contributes UI (sidebar nav, editor tabs)
 - `EditorTabExtension` — `getMainEditorTabs()` returns `EditorTabItem`s
 - `BuildActionExtension` — contributes build actions
@@ -82,19 +82,19 @@ Extracted from `libs/plugin-api.jar`. Verify against the JAR shipped with the pr
 - `EditorExtension`
 - `ProjectExtension`
 
-### Tooltip / help API surface (`org.appdevforall.codeonthego.plugins.extensions.*`)
+### Tooltip / help API surface (`dev.mutwakil.androidide.plugins.extensions.*`)
 - `DocumentationExtension` — `getTooltipCategory()`, `getTooltipEntries(): List<PluginTooltipEntry>`, `getTier3DocsAssetPath(): String?`, `onDocumentationInstall()`, `onDocumentationUninstall()`
 - `PluginTooltipEntry(tag, summary /* Tier 1 */, detail /* Tier 2 */, buttons)`
 - `PluginTooltipButton(description, uri /* links to Tier 3 */, order, directPath)`
 - Per-element tooltip fields: `NavigationItem.tooltipTag`, `MenuItem.tooltipTag`, `TabItem.tooltipTag`, `EditorTabItem.tooltip`
-- `org.appdevforall.codeonthego.plugins.services.IdeTooltipService` — `showTooltip(anchorView, [category,] tag)` for tooltips on custom views
+- `dev.mutwakil.androidide.plugins.services.IdeTooltipService` — `showTooltip(anchorView, [category,] tag)` for tooltips on custom views
 
-### Lifecycle hooks (`org.appdevforall.codeonthego.plugins.IPlugin`)
+### Lifecycle hooks (`dev.mutwakil.androidide.plugins.IPlugin`)
 - `initialize(PluginContext)` — set up state
 - `activate()` / `deactivate()`
 - `dispose()` — **the place to release threads, observers, sockets, and clear static references**
 
-### Build variants (`org.appdevforall.codeonthego.plugins.build.PluginBuilder$BuildVariant`)
+### Build variants (`dev.mutwakil.androidide.plugins.build.PluginBuilder$BuildVariant`)
 - `DEBUG` → task `assemblePluginDebug`, suffix `-debug`
 - `RELEASE` → task `assemblePlugin`, no suffix
 

@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.projecttotemplate" />
+            android:value="dev.mutwakil.androidide.projecttotemplate" />
 
         <meta-data
             android:name="plugin.name"
@@ -35,7 +35,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.projecttotemplate.ProjectToTemplatePlugin" />
+            android:value="dev.mutwakil.androidide.projecttotemplate.ProjectToTemplatePlugin" />
 
         <meta-data
             android:name="plugin.icon_day"

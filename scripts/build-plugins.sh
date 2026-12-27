@@ -6,8 +6,8 @@
 # Usage:
 #   ./scripts/build-plugins.sh                           # every plugin, against the committed libs/
 #   ./scripts/build-plugins.sh Random-XKCD               # only these (directory name or path, any case)
-#   ./scripts/build-plugins.sh --ref stage               # refresh libs/ from CodeOnTheGo@stage first
-#   ./scripts/build-plugins.sh --local ../CodeOnTheGo    # refresh libs/ from a local checkout first
+#   ./scripts/build-plugins.sh --ref dev                 # refresh libs/ from AndroidIDE@dev first
+#   ./scripts/build-plugins.sh --local ../AndroidIDE     # refresh libs/ from a local checkout first
 #   ./scripts/build-plugins.sh --out dist                # also copy each release .cgp to dist/<slug>.cgp
 #
 # --ref and --local go to scripts/update-libs.sh. Without either, the jars already
@@ -55,7 +55,7 @@ while [ $# -gt 0 ]; do
 done
 
 # Resolve before refreshing libs/, so a run that names only templates does not
-# clone and build CodeOnTheGo for nothing. ${NAMES[@]+...} because bash 3.2
+# clone and build AndroidIDE for nothing. ${NAMES[@]+...} because bash 3.2
 # treats an empty array as unset under set -u.
 list="$(uv run --directory "$REPO_ROOT/tools/addons" addons --root "$REPO_ROOT" \
         discover --include-skipped --kind plugin ${NAMES[@]+"${NAMES[@]}"})"

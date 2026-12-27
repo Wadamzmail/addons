@@ -281,7 +281,7 @@ Run these on Phone A, in Code On The Go's terminal, using the address shown in S
 3. **The hotspot address.** While the server runs on a hotspot, `curl -s http://ADDRESS/ | head -c 200`
    **Expected:** the start of the store's page.
 
-4. **A catalog replaced by hand.** With the Share Your Apps tab open, go to the terminal and copy another catalog over the plugin's — for example, the demo's: `cp demo/catalog.json ~/.cg/plugins/org.appdevforall.shareyourapps/data/catalog.json` from the plugin project. Return to the tab.
+4. **A catalog replaced by hand.** With the Share Your Apps tab open, go to the terminal and copy another catalog over the plugin's — for example, the demo's: `cp demo/catalog.json ~/.cg/plugins/dev.mutwakil.androidide.shareyourapps/data/catalog.json` from the plugin project. Return to the tab.
    **Expected:** the tab now shows that catalog, without restarting. If you had unsaved changes in the tab, they're kept instead, with a message saying so. Put your own catalog back the same way afterwards.
 
 

@@ -1,1 +1,1 @@
--keep class org.appdevforall.favoritesnippets.** { *; }
+-keep class dev.mutwakil.androidide.favoritesnippets.** { *; }

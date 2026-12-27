@@ -91,7 +91,7 @@
 <header>
   <h1>NDK Installer Plugin</h1>
   <p class="subtitle">Bundled NDK and CMake installer with NDK Activity project template for Code on the Go</p>
-  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>org.appdevforall.ndkinstaller</code></div>
+  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>dev.mutwakil.androidide.ndkinstaller</code></div>
 </header>
 
 <nav>
@@ -243,7 +243,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
         <li>src/main/
           <ul>
             <li>AndroidManifest.xml</li>
-            <li>kotlin/org/appdevforall/ndkinstaller/
+            <li>kotlin/dev/mutwakil/androidide/ndkinstaller/
               <ul>
                 <li><strong>NdkInstallerPlugin.kt</strong> &mdash; plugin entry point, lifecycle, NDK install/removal</li>
               </ul>
@@ -409,7 +409,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
   <h3>Build configuration</h3>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
-    <tr><td>Gradle plugin</td><td><code>org.appdevforall.codeonthego.plugins.build</code></td></tr>
+    <tr><td>Gradle plugin</td><td><code>dev.mutwakil.androidide.plugins.build</code></td></tr>
     <tr><td>Plugin name</td><td><code>ndk-installer</code></td></tr>
     <tr><td>Compile / Target SDK</td><td>34</td></tr>
     <tr><td>Min SDK</td><td>26</td></tr>
@@ -451,7 +451,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
     manifest declares the entry point:
   </p>
   <pre><code>&lt;meta-data android:name="plugin.main_class"
-           android:value="org.appdevforall.ndkinstaller.NdkInstallerPlugin" /&gt;</code></pre>
+           android:value="dev.mutwakil.androidide.ndkinstaller.NdkInstallerPlugin" /&gt;</code></pre>
   <p>
     <code>initialize()</code> stores the <code>PluginContext</code> and obtains
     <code>IdeTemplateService</code>. <code>activate()</code> launches the
@@ -667,7 +667,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
 </section>
 
 <footer>
-  NDK Installer Plugin Documentation &middot; Version 1.0.0 &middot; org.appdevforall.ndkinstaller
+  NDK Installer Plugin Documentation &middot; Version 1.0.0 &middot; dev.mutwakil.androidide.ndkinstaller
 </footer>
 
 </body>

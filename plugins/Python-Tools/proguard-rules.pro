@@ -1,5 +1,5 @@
 # Plugin classes are instantiated and called by the IDE via reflection.
--keep class com.appdevforall.python.plugin.** { *; }
+-keep class dev.mutwakil.androidide.python.plugin.** { *; }
 
 # Keep the plugin API surface the IDE binds against.
--keep class org.appdevforall.codeonthego.plugins.** { *; }
+-keep class dev.mutwakil.androidide.plugins.** { *; }

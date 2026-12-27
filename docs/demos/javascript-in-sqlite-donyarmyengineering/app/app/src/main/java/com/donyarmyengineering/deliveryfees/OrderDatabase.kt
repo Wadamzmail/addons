@@ -24,7 +24,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import org.appdevforall.sqlitejs.SqliteJs
+import dev.mutwakil.androidide.sqlitejs.SqliteJs
 
 /** An order from the grocery client's shop. */
 @Entity(tableName = "orders")

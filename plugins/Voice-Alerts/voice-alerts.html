@@ -91,7 +91,7 @@
 <header>
   <h1>Voice Alerts</h1>
   <p class="subtitle">Audible build-status earcons for Code on the Go</p>
-  <div class="meta">Version 1.0.0 &middot; Author: App Dev for All &middot; Package: <code>org.appdevforall.voicealerts</code></div>
+  <div class="meta">Version 1.0.0 &middot; Author: App Dev for All &middot; Package: <code>dev.mutwakil.androidide.voicealerts</code></div>
 </header>
 
 <nav>
@@ -175,7 +175,7 @@
         <li>src/main/
           <ul>
             <li>AndroidManifest.xml</li>
-            <li>kotlin/org/appdevforall/voicealerts/<strong>VoiceAlertsPlugin.kt</strong></li>
+            <li>kotlin/dev/mutwakil/androidide/voicealerts/<strong>VoiceAlertsPlugin.kt</strong></li>
             <li>res/raw/ &mdash; started.wav, finished.wav, failed.wav</li>
             <li>res/values/strings.xml</li>
           </ul>
@@ -273,7 +273,7 @@
   <h3>Build configuration highlights</h3>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
-    <tr><td>Gradle plugin</td><td><code>org.appdevforall.codeonthego.plugins.build</code></td></tr>
+    <tr><td>Gradle plugin</td><td><code>dev.mutwakil.androidide.plugins.build</code></td></tr>
     <tr><td>Compile / Target SDK</td><td>33</td></tr>
     <tr><td>Min SDK</td><td>28</td></tr>
     <tr><td>Java / Kotlin target</td><td>17</td></tr>
@@ -295,11 +295,11 @@
   <h3>4.1 Plugin framework (<code>IPlugin</code>)</h3>
   <p>
     The <code>VoiceAlertsPlugin</code> class implements
-    <code>org.appdevforall.codeonthego.plugins.IPlugin</code>, which the IDE
+    <code>dev.mutwakil.androidide.plugins.IPlugin</code>, which the IDE
     discovers and manages. The manifest declares the entry point:
   </p>
   <pre><code>&lt;meta-data android:name="plugin.main_class"
-           android:value="org.appdevforall.voicealerts.VoiceAlertsPlugin" /&gt;</code></pre>
+           android:value="dev.mutwakil.androidide.voicealerts.VoiceAlertsPlugin" /&gt;</code></pre>
   <p>
     The IDE calls <code>initialize()</code> &rarr; <code>activate()</code>
     on load, and <code>deactivate()</code> &rarr; <code>dispose()</code> on
@@ -432,7 +432,7 @@
 </section>
 
 <footer>
-  Voice Alerts Plugin Documentation &middot; Version 1.0.0 &middot; org.appdevforall.voicealerts
+  Voice Alerts Plugin Documentation &middot; Version 1.0.0 &middot; dev.mutwakil.androidide.voicealerts
 </footer>
 
 </body>

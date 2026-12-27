@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.favoritesnippets" />
+            android:value="dev.mutwakil.androidide.favoritesnippets" />
 
         <meta-data
             android:name="plugin.name"
@@ -35,7 +35,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.favoritesnippets.SnippetsPlugin" />
+            android:value="dev.mutwakil.androidide.favoritesnippets.SnippetsPlugin" />
 
         <meta-data
             android:name="plugin.sidebar_items"

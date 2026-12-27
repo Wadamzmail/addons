@@ -35,8 +35,8 @@ long-press on its own toolbar buttons, so no host change is needed:
 - **Tier 3** - `src/main/assets/docs/index.html`, served offline in the IDE's help viewer.
 
 Tooltip tags are `<plugin.id>.<action id>` (for example
-`com.appdevforall.python.plugin.python.run.app`) under the category
-`plugin_com.appdevforall.python.plugin`, which is what the IDE derives when it resolves a tooltip
+`dev.mutwakil.androidide.python.plugin.python.run.app`) under the category
+`plugin_dev.mutwakil.androidide.python.plugin`, which is what the IDE derives when it resolves a tooltip
 for a plugin-contributed action.
 
 ## Disclaimer

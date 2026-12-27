@@ -28,7 +28,7 @@ from pathlib import Path
 MANIFEST = """<manifest><application>
     <meta-data
         android:name="plugin.id"
-        android:value="com.appdevforall.keygen.plugin" />
+        android:value="dev.mutwakil.androidide.keygen.plugin" />
     <meta-data
         android:name="plugin.version"
         android:value="{version}" />
@@ -46,7 +46,7 @@ def make(tmp_path: Path, version: str, build: str = "") -> Path:
 
 def test_reads_the_plugin_id(tmp_path):
     addon = make(tmp_path, "${pluginVersion}")
-    assert model.plugin_id(addon) == "com.appdevforall.keygen.plugin"
+    assert model.plugin_id(addon) == "dev.mutwakil.androidide.keygen.plugin"
 
 
 def test_a_placeholder_falls_back_to_the_default(tmp_path):

@@ -91,7 +91,7 @@
 <header>
   <h1>Code Together</h1>
   <p class="subtitle">Real-time pair programming across two devices on the same WiFi &mdash; shared editing, live cursors, no server</p>
-  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>com.appdevforall.pair.plugin</code></div>
+  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>dev.mutwakil.androidide.pair.plugin</code></div>
 </header>
 
 <nav>
@@ -198,7 +198,7 @@
           <ul>
             <li>AndroidManifest.xml (plugin id, main class, icons, permissions)</li>
             <li>assets/ (<code>icon_day.png</code>, <code>icon_night.png</code> &mdash; the 190&times;190 interlocking-rings mark)</li>
-            <li>kotlin/com/appdevforall/pair/plugin/
+            <li>kotlin/dev/mutwakil/androidide/pair/plugin/
               <ul>
                 <li><strong>PairPlugin.kt</strong>: entry point; tab + sidebar registration</li>
                 <li>data/: wire protocol + codec, <code>PairWebSocketServer</code> / <code>PairWebSocketClient</code>, session models + history store</li>
@@ -298,7 +298,7 @@
   <h3>Build configuration</h3>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
-    <tr><td>Gradle plugin</td><td><code>org.appdevforall.codeonthego.plugins.build</code></td></tr>
+    <tr><td>Gradle plugin</td><td><code>dev.mutwakil.androidide.plugins.build</code></td></tr>
     <tr><td>Compile / Target SDK</td><td>34</td></tr>
     <tr><td>Min SDK</td><td>26</td></tr>
     <tr><td>Java / Kotlin target</td><td>17</td></tr>
@@ -450,7 +450,7 @@
 </section>
 
 <footer>
-  Code Together &middot; Version 1.0.0 &middot; com.appdevforall.pair.plugin
+  Code Together &middot; Version 1.0.0 &middot; dev.mutwakil.androidide.pair.plugin
 </footer>
 
 </body>

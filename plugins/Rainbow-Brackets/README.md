@@ -33,6 +33,6 @@ cd ..
 ## In-IDE help
 
 A walkthrough is served by the host IDE at
-`http://localhost:6174/plugin/org.appdevforall.rainbowbrackets/index.html` once installed
+`http://localhost:6174/plugin/dev.mutwakil.androidide.rainbowbrackets/index.html` once installed
 (source: `src/main/assets/docs/index.html`). Long-press is wired through
 `DocumentationExtension` for the three-tier tooltip help.

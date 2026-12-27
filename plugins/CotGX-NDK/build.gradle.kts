@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -10,11 +10,11 @@ pluginBuilder {
 }
 
 android {
-    namespace = "com.cotg.cotgndk"
+    namespace = "dev.mutwakil.androidide.cotgndk"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.cotg.cotgndk"
+        applicationId = "dev.mutwakil.androidide.cotgndk"
         minSdk = 26
         targetSdk = 36
         versionCode = 6

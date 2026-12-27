@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <org.appdevforall.codeonthego.layouteditor.views.CustomDrawerLayout
+    <dev.mutwakil.androidide.layouteditor.views.CustomDrawerLayout
         android:id="@+id/drawer"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -60,7 +60,7 @@
 
         </com.google.android.material.appbar.AppBarLayout>
 
-        <org.appdevforall.codeonthego.layouteditor.editor.DesignEditor
+        <dev.mutwakil.androidide.layouteditor.editor.DesignEditor
             android:id="@+id/editor_layout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -156,7 +156,7 @@
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="true">
 
-                <org.appdevforall.codeonthego.layouteditor.views.StructureView
+                <dev.mutwakil.androidide.layouteditor.views.StructureView
                     android:id="@+id/structure_view"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -165,6 +165,6 @@
             </HorizontalScrollView>
         </ScrollView>
     </com.google.android.material.navigation.NavigationView>
-</org.appdevforall.codeonthego.layouteditor.views.CustomDrawerLayout>
+</dev.mutwakil.androidide.layouteditor.views.CustomDrawerLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

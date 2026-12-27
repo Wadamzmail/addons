@@ -129,7 +129,7 @@ cd tools/addons && uv sync
 from pathlib import Path
 from addons import discover
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 
 def make_addon(root: Path, path: str, is_addon: bool = True) -> None:
@@ -166,7 +166,7 @@ Expected: FAIL with `ModuleNotFoundError: No module named 'addons.discover'`
 # tools/addons/src/addons/discover.py
 from pathlib import Path
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 
 def read_skip(root: Path) -> set[str]:
@@ -332,10 +332,10 @@ Expected: PASS, 4 tests
 from pathlib import Path
 from addons import check
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 MANIFEST = """<manifest><application>
-<meta-data android:name="plugin.id" android:value="com.appdevforall.keygen.plugin" />
+<meta-data android:name="plugin.id" android:value="dev.mutwakil.androidide.keygen.plugin" />
 <meta-data android:name="plugin.name" android:value="{name}" />
 </application></manifest>"""
 
@@ -519,7 +519,7 @@ import json
 from pathlib import Path
 from addons import check
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 GOOD = {
     "summary": "Creates and manages app signing keystores on the device.",
@@ -666,7 +666,7 @@ from pathlib import Path
 MANIFEST = """<manifest><application>
     <meta-data
         android:name="plugin.id"
-        android:value="com.appdevforall.keygen.plugin" />
+        android:value="dev.mutwakil.androidide.keygen.plugin" />
     <meta-data
         android:name="plugin.version"
         android:value="{version}" />
@@ -684,7 +684,7 @@ def make(tmp_path: Path, version: str, build: str = "") -> Path:
 
 def test_reads_the_plugin_id(tmp_path):
     addon = make(tmp_path, "${pluginVersion}")
-    assert model.plugin_id(addon) == "com.appdevforall.keygen.plugin"
+    assert model.plugin_id(addon) == "dev.mutwakil.androidide.keygen.plugin"
 
 
 def test_a_placeholder_falls_back_to_the_default(tmp_path):
@@ -802,7 +802,7 @@ import pytest
 
 from addons import tarball
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 
 def make_repo(tmp_path: Path) -> Path:
@@ -1099,7 +1099,7 @@ import pytest
 
 from addons import catalog
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 METADATA = {
     "summary": "Creates and manages app signing keystores on the device.",
@@ -1115,7 +1115,7 @@ METADATA = {
 MANIFEST = """<manifest><application>
     <meta-data
         android:name="plugin.id"
-        android:value="com.appdevforall.keygen.plugin" />
+        android:value="dev.mutwakil.androidide.keygen.plugin" />
     <meta-data
         android:name="plugin.version"
         android:value="${pluginVersion}" />
@@ -1143,7 +1143,7 @@ def test_builds_a_valid_entry(tmp_path):
     assert entry["type"] == "plugin"
     assert entry["slug"] == "keystore-generator"
     assert entry["name"] == "Keystore Generator"
-    assert entry["pluginId"] == "com.appdevforall.keygen.plugin"
+    assert entry["pluginId"] == "dev.mutwakil.androidide.keygen.plugin"
     assert entry["version"] == "1.0.0"
     assert entry["download"]["url"].startswith("https://")
     assert entry["download"]["size"] == 3
@@ -2164,7 +2164,7 @@ In `README.md`, update the table of addons to the new names. In `CLAUDE.md`, cor
 Build one renamed addon. Install the `.cgp` through the Plugin Manager. Long-press an element that has a tooltip and confirm the tooltip text appears. A tooltip that shows `n/a` means the rename broke the identity, which Step 1 must not do.
 
 ```bash
-adb shell am start -n com.itsaky.androidide/.activities.SplashActivity
+adb shell am start -n dev.mutwakil.androidide/.activities.SplashActivity
 ```
 
 - [x] **Step 7: Commit**

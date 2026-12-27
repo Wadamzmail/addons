@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="com.appdevforall.pair.plugin" />
+            android:value="dev.mutwakil.androidide.pair.plugin" />
 
         <meta-data
             android:name="plugin.name"
@@ -39,7 +39,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="com.appdevforall.pair.plugin.PairPlugin" />
+            android:value="dev.mutwakil.androidide.pair.plugin.PairPlugin" />
 
         <meta-data
             android:name="plugin.sidebar_items"

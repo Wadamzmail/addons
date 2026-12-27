@@ -1,6 +1,6 @@
 from pathlib import Path
 
-PREDICATE = "org.appdevforall.codeonthego.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 # The four addon areas, plus the repository root for addons not yet migrated.
 # catalog.TYPES maps the same four; keep them in step.

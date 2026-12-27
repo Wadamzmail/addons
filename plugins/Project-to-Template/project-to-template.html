@@ -90,7 +90,7 @@
 <header>
   <h1>Project to Template Plugin</h1>
   <p class="subtitle">Convert the open Android project into a reusable Code on the Go template</p>
-  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>org.appdevforall.projecttotemplate</code></div>
+  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>dev.mutwakil.androidide.projecttotemplate</code></div>
 </header>
 
 <nav>
@@ -233,7 +233,7 @@
                 <li>icon_day.png / icon_night.png &mdash; Plugin Manager icons</li>
               </ul>
             </li>
-            <li>kotlin/org/appdevforall/projecttotemplate/
+            <li>kotlin/dev/mutwakil/androidide/projecttotemplate/
               <ul>
                 <li><strong>ProjectToTemplatePlugin.kt</strong> &mdash; lifecycle, sidebar + tab registration, tooltip wiring</li>
                 <li><strong>Templatizer.kt</strong> &mdash; the substitution pipeline and <code>.cgt</code> writer/zipper (no plugin-API dependency)</li>
@@ -295,7 +295,7 @@
   <h3>Build configuration</h3>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
-    <tr><td>Gradle plugin</td><td><code>org.appdevforall.codeonthego.plugins.build</code></td></tr>
+    <tr><td>Gradle plugin</td><td><code>dev.mutwakil.androidide.plugins.build</code></td></tr>
     <tr><td>Compile / Target SDK</td><td>34</td></tr>
     <tr><td>Min SDK</td><td>26</td></tr>
     <tr><td>Java / Kotlin target</td><td>17</td></tr>
@@ -349,7 +349,7 @@
   <h3>4.4 Three-tier docs (<code>DocumentationExtension</code>)</h3>
   <p>
     <code>getTooltipCategory()</code> returns
-    <code>"plugin_org.appdevforall.projecttotemplate"</code> &mdash; the literal
+    <code>"plugin_dev.mutwakil.androidide.projecttotemplate"</code> &mdash; the literal
     <code>"plugin_"</code> prefix plus the full plugin id, which the host both
     registers under and looks up by. <code>getTooltipEntries()</code> returns a
     single entry (Tier 1 summary + Tier 2 HTML detail) with a button that opens
@@ -452,7 +452,7 @@
 </section>
 
 <footer>
-  Project to Template Plugin Documentation &middot; Version 1.0.0 &middot; org.appdevforall.projecttotemplate
+  Project to Template Plugin Documentation &middot; Version 1.0.0 &middot; dev.mutwakil.androidide.projecttotemplate
 </footer>
 
 </body>

@@ -1,6 +1,6 @@
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -8,15 +8,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "org.appdevforall.getaimodels"
+    namespace = "dev.mutwakil.androidide.getaimodels"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.appdevforall.getaimodels"
+        applicationId = "dev.mutwakil.androidide.getaimodels"
         minSdk = 26 // below 24, D8 rewrites plugin-api default methods to $-CC classes the IDE lacks
         targetSdk = 36
-        versionCode = 4
-        versionName = "2.0.1"
+        versionCode = 5
+        versionName = "3.0.0"
     }
 
     buildTypes {

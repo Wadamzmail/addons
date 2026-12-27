@@ -1,6 +1,6 @@
 package htmltest
-import org.appdevforall.shareyourapps.HtmlCheck
-import org.appdevforall.shareyourapps.Product
+import dev.mutwakil.androidide.shareyourapps.HtmlCheck
+import dev.mutwakil.androidide.shareyourapps.Product
 
 var failures = 0
 val failedNames = mutableListOf<String>()
@@ -46,9 +46,9 @@ fun runChecks(): List<String> {
     check("left out: both unticked", prod("a.apk", false, false).leftOutReason == "has Publish the APK and Publish the source both unticked")
 
     // Where CodeOnTheGo 26.45+ builds a project: the key seen on a phone for Fix6.
-    val key = org.appdevforall.shareyourapps.Pickers.storageKey(java.io.File("/storage/emulated/0/CodeOnTheGoProjects/Fix6"))
+    val key = dev.mutwakil.androidide.shareyourapps.Pickers.storageKey(java.io.File("/storage/emulated/0/CodeOnTheGoProjects/Fix6"))
     check("build tree key matches CodeOnTheGo's", key == "Fix6-a0709ad2867d18df")
-    check("build tree key replaces unsafe characters", org.appdevforall.shareyourapps.Pickers.storageKey(java.io.File("/x/My App!")).startsWith("My_App_-"))
+    check("build tree key replaces unsafe characters", dev.mutwakil.androidide.shareyourapps.Pickers.storageKey(java.io.File("/x/My App!")).startsWith("My_App_-"))
     println(if (failures == 0) "\nALL PASSED" else "\n$failures FAILED"); return failedNames.toList()
 }
 

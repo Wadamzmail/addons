@@ -23,7 +23,7 @@ The full design is in the Share Your Apps design document (ADFA-6207).
 ## Building
 
 Open the project in Code On The Go and build the plugin. `plugin.id` is
-`org.appdevforall.shareyourapps`.
+`dev.mutwakil.androidide.shareyourapps`.
 
 The catalog page is rendered with Pebble, declared `compileOnly`: at runtime the plugin uses
 Code On The Go's own copy (4.1.1), so building needs internet access once to fetch it for
@@ -54,19 +54,19 @@ list of named checks and, if any fail, names them. They run on a computer's Java
   `processDebugResources` with `Syntax error: word unexpected (expecting ")")`. CodeOnTheGo
   supplies its own `aapt2` to builds it starts, but not to a terminal, so pass it to Gradle:
 
-      sh ./gradlew testDebugUnitTest -Pandroid.aapt2FromMavenOverride=/data/data/org.appdevforall.codeonthego/files/home/android-sdk/build-tools/36.0.0/aapt2
+      sh ./gradlew testDebugUnitTest -Pandroid.aapt2FromMavenOverride=/data/data/dev.mutwakil.androidide/files/home/android-sdk/build-tools/36.0.0/aapt2
 
   That's where CodeOnTheGo keeps it, with build tools 36.0.0. If a different version of
   CodeOnTheGo keeps it elsewhere, find it with
 
-      find /data/data/org.appdevforall.codeonthego/files -name aapt2 -type f 2>/dev/null | grep -v transforms
+      find /data/data/dev.mutwakil.androidide/files -name aapt2 -type f 2>/dev/null | grep -v transforms
 
   and check a copy with `<path> version`, which should print `Android Asset Packaging Tool (aapt) 2.…`.
 
   Give it on the command line like this, not in `gradle.properties`: that file goes with the
   project, and the setting would break the build on every computer.
 
-The end-to-end test needs the server's core, so `src/test/kotlin/org/appdevforall/shareyourapps/server/`
+The end-to-end test needs the server's core, so `src/test/kotlin/dev/mutwakil/androidide/shareyourapps/server/`
 holds a **copy** of five of Share Your Apps Server's files. They're used only by the tests and never
 ship in the plugin. When the server's copies of those files change, copy them here again.
 

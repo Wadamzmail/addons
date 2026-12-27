@@ -9,7 +9,7 @@ plugins {
 // Release signing. CI sets the four SERVER_SIGNING_* variables from repository secrets (see the
 // design document's "The release signing key"). Without them, the values come from release.properties
 // in Code On The Go's private folder, for a build on the phone. Neither is ever in the project.
-val keystorePropsFile = File("/data/data/org.appdevforall.codeonthego/files/home/keys/release.properties")
+val keystorePropsFile = File("/data/data/dev.mutwakil.androidide/files/home/keys/release.properties")
 val keystoreProps = Properties()
 
 if (System.getenv("SERVER_SIGNING_STORE_FILE") != null) {
@@ -27,7 +27,7 @@ val hasValidSigningProps = listOf("storeFile", "storePassword", "keyAlias", "key
 
 
 android {
-    namespace = "org.appdevforall.shareyourapps.server"
+    namespace = "dev.mutwakil.androidide.shareyourapps.server"
     compileSdk = 36 
     
     // disable linter
@@ -49,7 +49,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.appdevforall.shareyourapps.server"
+        applicationId = "dev.mutwakil.androidide.shareyourapps.server"
         minSdk = 28 
         targetSdk = 36  
         versionCode = 50

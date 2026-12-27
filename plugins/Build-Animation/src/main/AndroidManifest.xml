@@ -8,7 +8,7 @@
         <!-- Plugin metadata -->
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.buildanimation" />
+            android:value="dev.mutwakil.androidide.buildanimation" />
 
         <meta-data
             android:name="plugin.name"
@@ -41,7 +41,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.buildanimation.BuildAnimationPlugin" />
+            android:value="dev.mutwakil.androidide.buildanimation.BuildAnimationPlugin" />
 
         <!-- Plugin Manager icons (day/night). Required for debug installs. -->
         <meta-data

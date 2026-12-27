@@ -15,7 +15,7 @@
     "url": ""
   },
   "template": {
-    "id": "org.appdevforall.codeonthego.phyphox",
+    "id": "dev.mutwakil.androidide.phyphox",
     "version": "1.0.0",
     "minAppVersion": "26.51"
   }

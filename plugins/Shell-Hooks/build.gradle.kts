@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -10,15 +10,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "org.appdevforall.shellhooks"
+    namespace = "dev.mutwakil.androidide.shellhooks"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.appdevforall.shellhooks"
+        applicationId = "dev.mutwakil.androidide.shellhooks"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.0.0"
+        versionCode = 4
+        versionName = "3.0.0"
     }
 
     buildTypes {

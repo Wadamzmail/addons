@@ -1,0 +1,214 @@
+package dev.mutwakil.androidide.sampleplugin
+
+import androidx.fragment.app.Fragment
+import dev.mutwakil.androidide.plugins.IPlugin
+import dev.mutwakil.androidide.plugins.PluginContext
+import dev.mutwakil.androidide.plugins.extensions.UIExtension
+import dev.mutwakil.androidide.plugins.extensions.EditorTabExtension
+import dev.mutwakil.androidide.plugins.extensions.MenuItem
+import dev.mutwakil.androidide.plugins.extensions.EditorTabItem
+import dev.mutwakil.androidide.plugins.extensions.NavigationItem
+import dev.mutwakil.androidide.plugins.extensions.FileOpenExtension
+import dev.mutwakil.androidide.plugins.extensions.FileTabMenuItem
+import dev.mutwakil.androidide.plugins.extensions.DocumentationExtension
+import dev.mutwakil.androidide.plugins.extensions.PluginTooltipEntry
+import dev.mutwakil.androidide.plugins.extensions.PluginTooltipButton
+import dev.mutwakil.androidide.plugins.services.IdeEditorTabService
+import dev.mutwakil.androidide.sampleplugin.R
+import dev.mutwakil.androidide.sampleplugin.fragments.ApkAnalyzerFragment
+import java.io.File
+
+/**
+ * APK Analyzer plugin entry point. Provides APK structural analysis via the
+ * main editor tab, the sidebar, and the toolbar menu.
+ */
+class ApkAnalyzer : IPlugin, UIExtension, EditorTabExtension, FileOpenExtension, DocumentationExtension {
+
+    private lateinit var context: PluginContext
+    private var pendingAnalysisFile: File? = null
+
+    companion object {
+        private const val TAB_ID = "apk_analyzer_main_tab"
+        private const val HELP_TOOLTIP_TAG = "apk_analyzer.help"
+    }
+
+    override fun initialize(context: PluginContext): Boolean {
+        return try {
+            this.context = context
+            context.logger.info("ApkAnalyzer: Plugin initialized successfully")
+            true
+        } catch (e: Exception) {
+            context.logger.error("ApkAnalyzer: Plugin initialization failed", e)
+            false
+        }
+    }
+
+    override fun activate(): Boolean {
+        context.logger.info("ApkAnalyzer: Activating plugin")
+        return true
+    }
+
+    override fun deactivate(): Boolean {
+        context.logger.info("ApkAnalyzer: Deactivating plugin")
+        return true
+    }
+
+    override fun dispose() {
+        context.logger.info("ApkAnalyzer: Disposing plugin")
+    }
+
+    // UIExtension - Main menu toolbar item
+    override fun getMainMenuItems(): List<MenuItem> {
+        return listOf(
+            MenuItem(
+                id = "apk_analyzer_menu",
+                title = "APK Analyzer",
+                isEnabled = true,
+                isVisible = true,
+                action = {
+                    context.logger.info("APK Analyzer menu item clicked")
+                    openApkAnalyzerTab()
+                },
+                tooltipTag = HELP_TOOLTIP_TAG,
+                icon = R.drawable.ic_apk_analyzer,
+            )
+        )
+    }
+
+    // UIExtension - Sidebar navigation item
+    override fun getSideMenuItems(): List<NavigationItem> {
+        return listOf(
+            NavigationItem(
+                id = "apk_analyzer_sidebar",
+                title = "APK Analyzer",
+                icon = R.drawable.ic_apk_analyzer,
+                isEnabled = true,
+                isVisible = true,
+                group = "tools",
+                order = 0,
+                tooltipTag = HELP_TOOLTIP_TAG,
+                action = { openApkAnalyzerTab() }
+            )
+        )
+    }
+
+    override fun getTooltipCategory(): String = "plugin_${context.pluginId}"
+
+    override fun getTooltipEntries(): List<PluginTooltipEntry> {
+        return listOf(
+            PluginTooltipEntry(
+                tag = HELP_TOOLTIP_TAG,
+                summary = "This plugin provides detailed structural analysis of an APK within Code on the Go without requiring additional external tools.",
+                buttons = listOf(
+                    PluginTooltipButton(
+                        description = "Learn More",
+                        uri = "i/plugins-adfa.html",
+                        directPath = true,
+                    )
+                )
+            )
+        )
+    }
+
+    // EditorTabExtension - Main editor tab to display the analyzer
+    override fun getMainEditorTabs(): List<EditorTabItem> {
+        return listOf(
+
+            EditorTabItem(
+                id = TAB_ID,
+                title = "APK Analyzer",
+                icon = R.drawable.ic_apk_analyzer,
+                fragmentFactory = {
+                    context.logger.debug("Creating ApkAnalyzerFragment")
+                    ApkAnalyzerFragment()
+                },
+                isCloseable = true,
+                isPersistent = false,
+                order = 100,
+                isEnabled = true,
+                isVisible = true,
+                tooltip = "Analyze APK structure and contents"
+            )
+        )
+    }
+
+    override fun onEditorTabSelected(tabId: String, fragment: Fragment) {
+        context.logger.info("Editor tab selected: $tabId")
+        val file = pendingAnalysisFile ?: return
+        pendingAnalysisFile = null
+        if (tabId == TAB_ID && fragment is ApkAnalyzerFragment) {
+            fragment.analyzeFile(file)
+        }
+    }
+
+    override fun onEditorTabClosed(tabId: String) {
+        context.logger.info("Editor tab closed: $tabId")
+    }
+
+    override fun canCloseEditorTab(tabId: String): Boolean {
+        return true
+    }
+
+    override fun canHandleFileOpen(file: File): Boolean {
+        return file.extension.equals("apk", ignoreCase = true)
+    }
+
+    override fun handleFileOpen(file: File): Boolean {
+        pendingAnalysisFile = file
+        openApkAnalyzerTab()
+        return true
+    }
+
+    override fun onFileOpened(file: File) {
+        if (file.extension.equals("apk", ignoreCase = true)) {
+            context.logger.info("APK file opened: ${file.name}")
+        }
+    }
+
+    override fun getFileTabMenuItems(file: File): List<FileTabMenuItem> {
+        if (!file.extension.equals("apk", ignoreCase = true)) return emptyList()
+
+        return listOf(
+            FileTabMenuItem(
+                id = "apk_analyzer.analyze",
+                title = "Analyze APK",
+                order = 0,
+                action = {
+                    pendingAnalysisFile = file
+                    openApkAnalyzerTab()
+                }
+            )
+        )
+    }
+
+    override fun onFileClosed(file: File) {
+        if (file.extension.equals("apk", ignoreCase = true)) {
+            context.logger.info("APK file closed: ${file.name}")
+        }
+    }
+
+    private fun openApkAnalyzerTab() {
+        context.logger.info("Opening APK Analyzer tab")
+
+        val editorTabService = context.services.get(IdeEditorTabService::class.java)
+        if (editorTabService == null) {
+            context.logger.error("Editor tab service not available")
+            return
+        }
+
+        if (!editorTabService.isTabSystemAvailable()) {
+            context.logger.error("Editor tab system not available")
+            return
+        }
+
+        try {
+            if (editorTabService.selectPluginTab(TAB_ID)) {
+                context.logger.info("Successfully opened APK Analyzer tab")
+            } else {
+                context.logger.warn("Failed to open APK Analyzer tab")
+            }
+        } catch (e: Exception) {
+            context.logger.error("Error opening APK Analyzer tab", e)
+        }
+    }
+}

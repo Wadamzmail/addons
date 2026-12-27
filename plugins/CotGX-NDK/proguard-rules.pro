@@ -3,14 +3,14 @@
 # proguardFiles setting in build.gradle.kts.
 
 # Keep plugin main class
--keep class com.cotg.cotgndk.cotgndk { *; }
+-keep class dev.mutwakil.androidide.cotgndk.cotgndk { *; }
 
 # Keep all plugin fragments
--keep class com.cotg.cotgndk.fragments.** { *; }
+-keep class dev.mutwakil.androidide.cotgndk.fragments.** { *; }
 
 # Keep plugin interfaces
--keep interface org.appdevforall.codeonthego.plugins.** { *; }
--keep class org.appdevforall.codeonthego.plugins.** { *; }
+-keep interface dev.mutwakil.androidide.plugins.** { *; }
+-keep class dev.mutwakil.androidide.plugins.** { *; }
 
 # Keep Android components
 -keepclassmembers class * extends androidx.fragment.app.Fragment {

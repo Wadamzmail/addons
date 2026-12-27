@@ -273,7 +273,7 @@ memory is never read, so the user is informed rather than gated.</p>
 
 <h3>Shape</h3>
 <p>A standard Code on the Go plugin: an Android application module that installs as a library,
-applying <code>org.appdevforall.codeonthego.plugins.build</code> and packaged by
+applying <code>dev.mutwakil.androidide.plugins.build</code> and packaged by
 <code>assemblePlugin</code> into <code>build/plugin/get-ai-models.cgp</code>. The IDE API arrives as
 <code>compileOnly(files("../../libs/plugin-api.jar"))</code> from the shared repo-root
 <code>libs/</code>, and the build uses the shared repo-root Gradle wrapper.</p>
@@ -287,7 +287,7 @@ applying <code>org.appdevforall.codeonthego.plugins.build</code> and packaged by
     <li><code>UIExtension.getEditorTabs()</code> - contributes the single bottom-drawer
     <code>TabItem</code>, whose factory produces a fresh <code>ModelCatalogFragment</code>.</li>
     <li><code>DocumentationExtension</code> - registers three tooltip entries (tab, row, download
-    button) under the category <code>plugin_org.appdevforall.getaimodels</code>, each with a Tier 1
+    button) under the category <code>plugin_dev.mutwakil.androidide.getaimodels</code>, each with a Tier 1
     summary and Tier 2 detail, and points Tier 3 at <code>assets/docs/index.html</code>.</li>
 </ul>
 

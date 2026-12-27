@@ -1,2 +1,2 @@
--keep class org.appdevforall.bookshelfplugin.** { *; }
--keep class org.appdevforall.codeonthego.plugins.** { *; }
+-keep class dev.mutwakil.androidide.bookshelfplugin.** { *; }
+-keep class dev.mutwakil.androidide.plugins.** { *; }

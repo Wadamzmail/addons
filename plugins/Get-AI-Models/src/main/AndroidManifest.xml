@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.getaimodels" />
+            android:value="dev.mutwakil.androidide.getaimodels" />
 
         <meta-data
             android:name="plugin.name"
@@ -69,7 +69,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.getaimodels.GetAiModelsPlugin" />
+            android:value="dev.mutwakil.androidide.getaimodels.GetAiModelsPlugin" />
 
         <!-- One editor bottom-sheet tab, contributed from UIExtension.getEditorTabs(). -->
         <meta-data

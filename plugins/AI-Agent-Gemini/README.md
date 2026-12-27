@@ -92,13 +92,13 @@ needs `GeminiPromptConfig` and its parser; a new name needs `GeminiPromptVariabl
 
 The engine and the YAML plumbing (`PromptTemplateEngine`, `PromptConfigLoader`,
 `PromptConfigStore`, `PromptConfigObject`, ...) are the IDE's, in `plugin-api.jar`'s
-`org.appdevforall.codeonthego.plugins.ai.prompt`, shared with ai-core and the other backends.
+`dev.mutwakil.androidide.plugins.ai.prompt`, shared with ai-core and the other backends.
 Only `GeminiPromptConfig`, its mapping in `GeminiPromptConfigParser`, and `sharedPromptConfig` are this plugin's own.
 
 ## Key classes
 
 Every source file sits in a package named for its layer; nothing is loose at the
-root of `org/appdevforall/codeonthego/plugins/aiagentgemini/`.
+root of `dev/mutwakil/androidide/plugins/aiagentgemini/`.
 
 - `plugin/GeminiPlugin.kt` — plugin entry point; registers the backend with ai-core
 - `backend/GeminiBackend.kt` — the REST transport, streaming (SSE), embeddings and model catalog

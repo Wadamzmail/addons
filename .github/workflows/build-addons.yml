@@ -5,17 +5,17 @@ name: Build addon artifacts
 # run "Publish addons" with staging: true.
 #
 # Two kinds of addon, two build scripts (ADFA-6252). A plugin is a Gradle project
-# that compiles to a .cgp against the CodeOnTheGo jars; a template is a plain-text
+# that compiles to a .cgp against the AndroidIDE jars; a template is a plain-text
 # tree that zips to a .cgt and needs neither. Each script builds only its own kind
 # and ignores a name of the other, so both steps get the same input.
 
 on:
   workflow_dispatch:
     inputs:
-      codeonthego_ref:
-        description: CodeOnTheGo branch or tag to build the libs against
+      androidide_ref:
+        description: AndroidIDE branch or tag to build the libs against
         required: false
-        default: stage
+        default: dev
       addon:
         description: One addon directory name, e.g. Random-XKCD (blank builds all)
         required: false
@@ -80,9 +80,9 @@ jobs:
 
       - name: Refresh libs and build plugins
         env:
-          CODEONTHEGO_REF: ${{ inputs.codeonthego_ref }}
+          ANDROIDIDE_REF: ${{ inputs.androidide_ref }}
           ONLY_ADDON: ${{ inputs.addon }}
-        run: ./scripts/build-plugins.sh --ref "$CODEONTHEGO_REF" ${ONLY_ADDON:+"$ONLY_ADDON"}
+        run: ./scripts/build-plugins.sh --ref "$ANDROIDIDE_REF" ${ONLY_ADDON:+"$ONLY_ADDON"}
 
       - name: Build templates
         env:

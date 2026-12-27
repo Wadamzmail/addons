@@ -64,7 +64,7 @@ sample-plugin/
 ├── proguard-rules.pro           # ProGuard rules
 ├── src/main/
 │   ├── AndroidManifest.xml      # Plugin metadata
-│   ├── kotlin/com/example/sampleplugin/
+│   ├── kotlin/dev/mutwakil/androidide/sampleplugin/
 │   │   ├── SamplePlugin.kt      # Main plugin class
 │   │   └── fragments/
 │   │       └── SampleFragment.kt # Reusable fragment

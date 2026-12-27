@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.ndkinstaller" />
+            android:value="dev.mutwakil.androidide.ndkinstaller" />
 
         <meta-data
             android:name="plugin.name"
@@ -45,7 +45,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.ndkinstaller.NdkInstallerPlugin" />
+            android:value="dev.mutwakil.androidide.ndkinstaller.NdkInstallerPlugin" />
 
         <!-- Plugin Manager icons (day/night). Required for debug installs. -->
         <meta-data

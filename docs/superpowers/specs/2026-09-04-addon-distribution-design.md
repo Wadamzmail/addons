@@ -198,7 +198,7 @@ uv run --directory tools/addons addons <subcommand> [options]
 
 ### 8.1 `addons discover`
 
-The single implementation of the build-file predicate and the skip list. Scans both `*/build.gradle.kts` and `plugins/*/build.gradle.kts` for `com.itsaky.androidide.plugins.build`, so addons can move in batches (R31). Emits JSON on stdout.
+The single implementation of the build-file predicate and the skip list. Scans both `*/build.gradle.kts` and `plugins/*/build.gradle.kts` for `dev.mutwakil.androidide.plugins.build`, so addons can move in batches (R31). Emits JSON on stdout.
 
 `scripts/update-libs.sh` and `.githooks/pre-push` call it instead of carrying their own copies. The skip list moves into `tools/addons/skip.txt`, one name per line with a required reason comment — today's single entry has no recorded reason, which is how it came to look published while never being built.
 
@@ -342,7 +342,7 @@ Two mechanisms, deliberately both:
     {
       "type": "plugin",
       "slug": "keystore-generator",
-      "pluginId": "com.appdevforall.keygen.plugin",
+      "pluginId": "dev.mutwakil.androidide.keygen.plugin",
       "name": "Keystore Generator",
       "version": "1.3.0",
       "summary": "Creates and manages app signing keystores on the device.",

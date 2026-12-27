@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="com.appdevforall.python.plugin" />
+            android:value="dev.mutwakil.androidide.python.plugin" />
 
         <meta-data
             android:name="plugin.name"
@@ -35,7 +35,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="com.appdevforall.python.plugin.PythonToolsPlugin" />
+            android:value="dev.mutwakil.androidide.python.plugin.PythonToolsPlugin" />
 
         <meta-data
             android:name="plugin.icon_day"

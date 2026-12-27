@@ -1,7 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -9,15 +9,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "org.appdevforall.composepreview"
+    namespace = "dev.mutwakil.androidide.composepreview"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.appdevforall.composepreview"
+        applicationId = "dev.mutwakil.androidide.composepreview"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "3.0.0"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")

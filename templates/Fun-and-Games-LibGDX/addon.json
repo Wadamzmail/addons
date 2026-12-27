@@ -15,7 +15,7 @@
     "url": ""
   },
   "template": {
-    "id": "org.appdevforall.funandgameslibgdx",
+    "id": "dev.mutwakil.androidide.funandgameslibgdx",
     "version": "1.0.0",
     "minAppVersion": "26.40"
   }

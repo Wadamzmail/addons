@@ -1,6 +1,6 @@
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -8,15 +8,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "org.appdevforall.codeonthego.plugins.aiagentopenai"
+    namespace = "dev.mutwakil.androidide.plugins.aiagentopenai"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.appdevforall.codeonthego.plugins.aiagentopenai"
+        applicationId = "dev.mutwakil.androidide.plugins.aiagentopenai"
         minSdk = 33
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.0.0"
+        versionCode = 4
+        versionName = "3.0.0"
     }
 
     buildTypes {

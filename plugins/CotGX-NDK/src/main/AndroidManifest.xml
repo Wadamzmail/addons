@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="com.cotg.cotgndk" />
+            android:value="dev.mutwakil.androidide.cotgndk" />
         <meta-data
             android:name="plugin.name"
             android:value="CotGX NDK" />
@@ -36,7 +36,7 @@
             android:value="assets/icon_night.png" />
         <meta-data
             android:name="plugin.main_class"
-            android:value="com.cotg.cotgndk.cotgndk" />
+            android:value="dev.mutwakil.androidide.cotgndk.cotgndk" />
         <meta-data
             android:name="plugin.sidebar_items"
             android:value="1" />

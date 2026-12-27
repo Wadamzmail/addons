@@ -391,7 +391,7 @@ revision=a1b2c3d4e5f6
 revision_source=env:GITHUB_SHA
 timestamp=2026-09-25T14:02:11Z
 timestamp_source=git
-addon_id=org.appdevforall.flutterstarterkit
+addon_id=dev.mutwakil.androidide.flutterstarterkit
 version=1.0.0
 ```
 

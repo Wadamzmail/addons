@@ -154,7 +154,7 @@ per-entry evidence, the rejected candidates and why, and the procedure for addin
 Long-press the tab, any row, or the Download / Cancel / Verify / Delete controls for Tier 1/Tier 2
 tooltips (six entries); the tab's tooltip links to the full offline guide bundled at
 `src/main/assets/docs/index.html`. Registered through `DocumentationExtension` under the category
-`plugin_org.appdevforall.getaimodels`.
+`plugin_dev.mutwakil.androidide.getaimodels`.
 
 ## Permissions
 

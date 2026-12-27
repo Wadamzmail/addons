@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="com.appdevforall.sketchtoui.plugin" />
+            android:value="dev.mutwakil.androidide.sketchtoui.plugin" />
 
         <meta-data
             android:name="plugin.name"
@@ -45,7 +45,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="com.appdevforall.sketchtoui.plugin.SketchToUiPlugin" />
+            android:value="dev.mutwakil.androidide.sketchtoui.plugin.SketchToUiPlugin" />
 
         <meta-data
             android:name="plugin.sidebar_items"

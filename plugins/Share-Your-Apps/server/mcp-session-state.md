@@ -4,7 +4,7 @@ Current state only. No history: the older versions were deleted on purpose.
 
 ## 1. How to resume (instructions for the agent)
 - **Work folder:** /storage/emulated/0/CodeOnTheGoProjects/Share Your Apps Server Combined (project A, the MCP server, merged
-  with project B, the sound handshake, in step C). Source: app/src/main/java/org/appdevforall/shareyourapps/server.
+  with project B, the sound handshake, in step C). Source: app/src/main/java/dev/mutwakil/androidide/shareyourapps/server.
   Unit tests: app/src/test/java. Help: help/build_help_db.py, built by help/build_help_db.sh.
 - **Other folders in CodeOnTheGoProjects:** "Share Your Apps Server" = the original, the only fallback (Git isn't used).
   "Share Your Apps Server MCP" (A) and "Share Your Apps Server Sound" (B) = the pre-merge projects, to be deleted by the user.

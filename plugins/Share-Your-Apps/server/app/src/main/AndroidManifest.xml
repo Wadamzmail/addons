@@ -98,7 +98,7 @@
         <!-- Hands log files to the share sheet, read-only, one grant per share. -->
         <provider
             android:name=".LogProvider"
-            android:authorities="org.appdevforall.shareyourapps.server.logs"
+            android:authorities="dev.mutwakil.androidide.shareyourapps.server.logs"
             android:exported="false"
             android:grantUriPermissions="true" />
 

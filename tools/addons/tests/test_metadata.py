@@ -3,7 +3,7 @@ from pathlib import Path
 
 from addons import check
 
-PREDICATE = "org.appdevforall.codeonthego.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 GOOD = {
     "summary": "Creates and manages app signing keystores on the device.",

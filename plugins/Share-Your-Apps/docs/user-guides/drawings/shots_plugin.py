@@ -5,7 +5,7 @@ def shot(id, section, title, html, key, how, real=False):
 
 PIN_NOTE = "Up to 6 digits. Buyers enter it before reaching the store. It isn't real security."
 shot('P01', 'Installing the plugin', "Code On The Go's Addons Manager, installing the plugin",
-    android_dialog('Install plugin?', 'Share Your Apps 1.0.0<br>org.appdevforall.shareyourapps<br><br>Shares the apps you build with people nearby, over Wi-Fi or a hotspot.',
+    android_dialog('Install plugin?', 'Share Your Apps 1.0.0<br>dev.mutwakil.androidide.shareyourapps<br><br>Shares the apps you build with people nearby, over Wi-Fi or a hotspot.',
                    [('Cancel', None), ('Install', 1)], note="Code On The Go draws this: replace with a real screenshot."),
     [(1, 'Install the plugin.')],
     'In Code On The Go, open the Addons Manager, and choose the Share Your Apps .cgp file. Capture the screen that asks to install it.', real=True)

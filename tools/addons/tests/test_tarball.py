@@ -6,7 +6,7 @@ import pytest
 
 from addons import tarball
 
-PREDICATE = "org.appdevforall.codeonthego.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 
 def make_repo(tmp_path: Path) -> Path:

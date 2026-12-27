@@ -14,7 +14,7 @@ called out where it shows up in the code.
 
 The full walkthrough lives in `src/main/assets/docs/index.html` —
 the **Tier 3 docs page** served by the host IDE at
-`http://localhost:6174/plugin/org.appdevforall.randomxkcd/index.html`
+`http://localhost:6174/plugin/dev.mutwakil.androidide.randomxkcd/index.html`
 once the plugin is installed.
 
 To read it:
@@ -55,7 +55,7 @@ random-xkcd/
     │   ├── docs/                  ← Tier 3 walkthrough (the tutorial)
     │   ├── icon_day.png           ← Plugin Manager icon, light theme
     │   └── icon_night.png         ← Plugin Manager icon, dark theme
-    ├── kotlin/org/appdevforall/randomxkcd/
+    ├── kotlin/dev/mutwakil/androidide/randomxkcd/
     │   ├── XkcdRandomPlugin.kt    ← lifecycle + tab + tooltip registration
     │   ├── fragments/XkcdPanelFragment.kt  ← button wiring + GestureDetector
     │   ├── net/XkcdApiClient.kt   ← HTTP, two endpoints, no auth

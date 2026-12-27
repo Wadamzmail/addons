@@ -91,7 +91,7 @@
 <header>
   <h1>Sketch to UI Plugin</h1>
   <p class="subtitle">Convert hand-drawn sketches and UI screenshots into Android XML layouts</p>
-  <div class="meta">Version 1.0.0 &middot; Author: App Dev for All &middot; Package: <code>com.appdevforall.sketchtoui.plugin</code></div>
+  <div class="meta">Version 1.0.0 &middot; Author: App Dev for All &middot; Package: <code>dev.mutwakil.androidide.sketchtoui.plugin</code></div>
 </header>
 
 <nav>
@@ -344,7 +344,7 @@
                 <li>icon_day.png, icon_night.png &mdash; plugin tray icons</li>
               </ul>
             </li>
-            <li>kotlin/com/appdevforall/sketchtoui/plugin/
+            <li>kotlin/dev/mutwakil/androidide/sketchtoui/plugin/
               <ul>
                 <li><strong>SketchToUiPlugin.kt</strong> &mdash; plugin entry point, menu, lifecycle</li>
                 <li>SketchToUiState.kt &mdash; static carrier for the target layout file</li>
@@ -352,7 +352,7 @@
                 <li>fragments/SketchToUiFragment.kt &mdash; the workspace UI</li>
               </ul>
             </li>
-            <li>java/org/appdevforall/codeonthego/computervision/
+            <li>java/dev/mutwakil/androidide/computervision/
               <ul>
                 <li>ui/ &mdash; <code>ZoomableImageView</code>, <code>GuidelinesView</code>, view model, UI state and events</li>
                 <li>domain/ &mdash; merger, scaler, OCR processor, annotation parser, XML converter, plus <code>usecase/</code>, <code>grammar/</code>, <code>parser/</code>, <code>model/</code>, <code>xml/</code></li>
@@ -445,7 +445,7 @@
   <h3>Build configuration</h3>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
-    <tr><td>Gradle plugin</td><td><code>org.appdevforall.codeonthego.plugins.build</code></td></tr>
+    <tr><td>Gradle plugin</td><td><code>dev.mutwakil.androidide.plugins.build</code></td></tr>
     <tr><td>Compile / Target SDK</td><td>35</td></tr>
     <tr><td>Min SDK</td><td>28</td></tr>
     <tr><td>Java / Kotlin target</td><td>17</td></tr>
@@ -473,7 +473,7 @@
     The manifest declares the entry point:
   </p>
   <pre><code>&lt;meta-data android:name="plugin.main_class"
-           android:value="com.appdevforall.sketchtoui.plugin.SketchToUiPlugin" /&gt;</code></pre>
+           android:value="dev.mutwakil.androidide.sketchtoui.plugin.SketchToUiPlugin" /&gt;</code></pre>
   <p>
     <code>initialize()</code> stores the <code>PluginContext</code> and caches
     a static Android <code>Context</code> reference (used later by the
@@ -506,7 +506,7 @@
   <h3>5.3 Documentation tooltip (<code>DocumentationExtension</code>)</h3>
   <p>
     The plugin contributes one tooltip entry under category
-    <code>plugin_com.appdevforall.sketchtoui.plugin</code> with a summary
+    <code>plugin_dev.mutwakil.androidide.sketchtoui.plugin</code> with a summary
     shown on hover and an HTML detail body shown in the help drawer.
   </p>
 
@@ -693,7 +693,7 @@
 </section>
 
 <footer>
-  Sketch to UI Plugin Documentation &middot; Version 1.0.0 &middot; com.appdevforall.sketchtoui.plugin
+  Sketch to UI Plugin Documentation &middot; Version 1.0.0 &middot; dev.mutwakil.androidide.sketchtoui.plugin
 </footer>
 
 </body>

@@ -21,7 +21,7 @@ In Code On The Go's terminal, from this `demo` folder:
    ```
 3. Install the catalog. The plugin reads its catalog when the Share Your Apps tab first opens, and writes it back when you leave the tab after a change, so do this **after a fresh start of Code On The Go, before opening the tab**:
    ```
-   D=~/.cg/plugins/org.appdevforall.shareyourapps/data
+   D=~/.cg/plugins/dev.mutwakil.androidide.shareyourapps/data
    cp "$D/catalog.json" /storage/emulated/0/Download/catalog-backup.json
    cp catalog.json "$D/catalog.json"
    ```

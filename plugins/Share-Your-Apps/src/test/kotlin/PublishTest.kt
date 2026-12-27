@@ -1,10 +1,10 @@
 package pubtest
 
-import org.appdevforall.shareyourapps.*
-import org.appdevforall.shareyourapps.server.Auth
-import org.appdevforall.shareyourapps.server.Compressor
-import org.appdevforall.shareyourapps.server.HttpServer
-import org.appdevforall.shareyourapps.server.StoreLog
+import dev.mutwakil.androidide.shareyourapps.*
+import dev.mutwakil.androidide.shareyourapps.server.Auth
+import dev.mutwakil.androidide.shareyourapps.server.Compressor
+import dev.mutwakil.androidide.shareyourapps.server.HttpServer
+import dev.mutwakil.androidide.shareyourapps.server.StoreLog
 import java.io.File
 import java.net.InetAddress
 import java.nio.file.Files

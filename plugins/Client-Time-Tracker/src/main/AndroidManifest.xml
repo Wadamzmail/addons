@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="com.appdevforall.contractor.plugin" />
+            android:value="dev.mutwakil.androidide.contractor.plugin" />
 
         <meta-data
             android:name="plugin.name"
@@ -35,7 +35,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="com.appdevforall.contractor.plugin.ContractorPlugin" />
+            android:value="dev.mutwakil.androidide.contractor.plugin.ContractorPlugin" />
 
         <meta-data
             android:name="plugin.sidebar_items"

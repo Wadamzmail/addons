@@ -71,10 +71,10 @@ fi
 "$PY" - "$STEP" "$BK" "$SUMS" <<'PYEOF'
 import hashlib, os, shutil, sys
 step, bk, sums_path = sys.argv[1], sys.argv[2], sys.argv[3]
-SRC = "app/src/main/java/org/appdevforall/shareyourapps/server/"
+SRC = "app/src/main/java/dev/mutwakil/androidide/shareyourapps/server/"
 TARGET = SRC + "SoundImport.kt"
 
-KT = r'''package org.appdevforall.shareyourapps.server
+KT = r'''package dev.mutwakil.androidide.shareyourapps.server
 
 import android.content.Context
 import android.os.Handler
@@ -301,7 +301,7 @@ for f, needle in NEEDS:
         found = os.path.isfile(SRC + f) and needle in read(SRC + f)
     if not found: stop("%s doesn't have \"%s\", which SoundImport.kt calls: the script is wrong, or the file changed." % (f, needle))
 print("Every function SoundImport.kt calls is in the project (%d checked)." % len(NEEDS))
-if not KT.startswith("package org.appdevforall.shareyourapps.server\n"): stop("SoundImport.kt's text doesn't start with its package line.")
+if not KT.startswith("package dev.mutwakil.androidide.shareyourapps.server\n"): stop("SoundImport.kt's text doesn't start with its package line.")
 if not KT.endswith("}\n// END OF SoundImport.kt\n"): stop("SoundImport.kt's text is cut off: it doesn't end with its END line.")
 if bal(KT) != (0, 0): stop("SoundImport.kt's { } or ( ) don't balance %s: the script is wrong." % (bal(KT),))
 data = KT.encode("utf-8")

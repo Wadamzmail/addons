@@ -13,7 +13,7 @@ from addons import check
 
 CATALOG_SCHEMA = Path(__file__).parents[3] / "site" / "catalog.schema.json"
 
-BLOCK = {"id": "org.appdevforall.flutterstarterkit",
+BLOCK = {"id": "dev.mutwakil.androidide.flutterstarterkit",
          "version": "1.0.0", "minAppVersion": "26.38"}
 
 BASE_META = {"summary": "s", "description": "d", "tags": ["flutter"],

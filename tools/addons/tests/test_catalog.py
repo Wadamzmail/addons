@@ -5,7 +5,7 @@ import pytest
 
 from addons import catalog
 
-PREDICATE = "org.appdevforall.codeonthego.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 
 REPO = Path(__file__).parents[3]
@@ -30,7 +30,7 @@ METADATA = {
 MANIFEST = """<manifest><application>
     <meta-data
         android:name="plugin.id"
-        android:value="com.appdevforall.keygen.plugin" />
+        android:value="dev.mutwakil.androidide.keygen.plugin" />
     <meta-data
         android:name="plugin.version"
         android:value="${pluginVersion}" />
@@ -60,7 +60,7 @@ def test_builds_a_valid_entry(tmp_path):
     assert entry["type"] == "plugin"
     assert entry["slug"] == "keystore-generator"
     assert entry["name"] == "Keystore Generator"
-    assert entry["addonId"] == "com.appdevforall.keygen.plugin"
+    assert entry["addonId"] == "dev.mutwakil.androidide.keygen.plugin"
     assert entry["version"] == "1.0.0"
     assert entry["download"]["url"].endswith("/dl/keystore-generator.cgp")
     assert entry["download"]["size"] == 3
@@ -71,7 +71,7 @@ def test_builds_a_valid_entry(tmp_path):
 
 TEMPLATE_METADATA = METADATA | {
     "template": {
-        "id": "org.appdevforall.flutterstarterkit",
+        "id": "dev.mutwakil.androidide.flutterstarterkit",
         "version": "1.0.0",
         "minAppVersion": "26.38",
     },
@@ -105,7 +105,7 @@ def test_a_template_entry_downloads_a_cgt(tmp_path):
     assert entry["slug"] == "flutter-starter-kit"
     assert entry["name"] == "Flutter Starter Kit"
     # from addon.json's template block, not from a manifest it does not have
-    assert entry["addonId"] == "org.appdevforall.flutterstarterkit"
+    assert entry["addonId"] == "dev.mutwakil.androidide.flutterstarterkit"
     assert entry["version"] == "1.0.0"
     assert entry["minAppVersion"] == "26.38"
     assert entry["download"]["url"].endswith("/dl/flutter-starter-kit.cgt")
@@ -192,7 +192,7 @@ def test_v1_still_says_pluginId(tmp_path):
     doc = catalog.build(tmp_path, dist, schema_version=1)
     assert doc["schemaVersion"] == 1
     entry = doc["addons"][0]
-    assert entry["pluginId"] == "com.appdevforall.keygen.plugin"
+    assert entry["pluginId"] == "dev.mutwakil.androidide.keygen.plugin"
     assert "addonId" not in entry
 
 

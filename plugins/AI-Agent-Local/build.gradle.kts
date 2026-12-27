@@ -5,7 +5,7 @@ import java.util.zip.ZipFile
 
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -13,15 +13,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "org.appdevforall.codeonthego.plugins.aiagentlocal"
+    namespace = "dev.mutwakil.androidide.plugins.aiagentlocal"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.appdevforall.codeonthego.plugins.aiagentlocal"
+        applicationId = "dev.mutwakil.androidide.plugins.aiagentlocal"
         minSdk = 33
         targetSdk = 36
-        versionCode = 4
-        versionName = "2.0.0"
+        versionCode = 5
+        versionName = "3.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {

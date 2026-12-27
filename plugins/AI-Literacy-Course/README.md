@@ -18,12 +18,12 @@ build time, verifies a pinned MD5, and packs it into the `.cgp`. At runtime the
 plugin:
 
 1. Extracts the bundle once into `getPluginDirectory()/course` and unpacks the
-   nested activity zips ([`CourseInstaller`](src/main/kotlin/org/appdevforall/ailiteracycourse/CourseInstaller.kt)).
+   nested activity zips ([`CourseInstaller`](src/main/kotlin/dev/mutwakil/androidide/ailiteracycourse/CourseInstaller.kt)).
 2. Generates a video-forward navigation `index.html` over the extracted tree
-   ([`CourseShell`](src/main/kotlin/org/appdevforall/ailiteracycourse/CourseShell.kt)) — the bundle ships no web shell of its own.
+   ([`CourseShell`](src/main/kotlin/dev/mutwakil/androidide/ailiteracycourse/CourseShell.kt)) — the bundle ships no web shell of its own.
 3. Serves it over a virtual `https://appassets.androidplatform.net/` origin via
    `WebViewAssetLoader` and loads it in a full-screen WebView
-   ([`CourseFragment`](src/main/kotlin/org/appdevforall/ailiteracycourse/fragments/CourseFragment.kt)). The https origin is what makes video byte-range
+   ([`CourseFragment`](src/main/kotlin/dev/mutwakil/androidide/ailiteracycourse/fragments/CourseFragment.kt)). The https origin is what makes video byte-range
    seeking and NeuroPocket's service worker work.
 
 `CourseFragment` handles the host requirements explicitly: **Back** exits a
@@ -55,7 +55,7 @@ plugins/AI-Literacy-Course/
     │   ├── ai-literacy-course.zip     ← fetched at build time (gitignored)
     │   ├── docs/                      ← Tier 3 in-IDE help
     │   ├── icon_day.png / icon_night.png
-    ├── kotlin/org/appdevforall/ailiteracycourse/
+    ├── kotlin/dev/mutwakil/androidide/ailiteracycourse/
     │   ├── AiLiteracyCoursePlugin.kt  ← lifecycle + side-menu launcher + tooltip
     │   ├── CourseInstaller.kt         ← one-time extraction
     │   ├── CourseShell.kt             ← generates the navigation page

@@ -4,7 +4,7 @@ import pytest
 
 from addons import discover
 
-PREDICATE = "org.appdevforall.codeonthego.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 
 def make_addon(root: Path, path: str, is_addon: bool = True) -> None:

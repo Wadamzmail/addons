@@ -43,7 +43,7 @@ Get this right and the rest is opt-in.</p>
     private lateinit var context: PluginContext
 
     companion object {
-        const val PLUGIN_ID = "org.appdevforall.randomxkcd"
+        const val PLUGIN_ID = "dev.mutwakil.androidide.randomxkcd"
     }
 
     override fun initialize(context: PluginContext): Boolean {
@@ -86,11 +86,11 @@ to find your plugin and what host resources you're allowed to touch.</p>
         android:theme="@style/PluginTheme"&gt;
 
         &lt;meta-data android:name="plugin.id"
-                   android:value="org.appdevforall.randomxkcd" /&gt;
+                   android:value="dev.mutwakil.androidide.randomxkcd" /&gt;
         &lt;meta-data android:name="plugin.name"
                    android:value="Random XKCD" /&gt;
         &lt;meta-data android:name="plugin.main_class"
-                   android:value="org.appdevforall.randomxkcd.XkcdRandomPlugin" /&gt;
+                   android:value="dev.mutwakil.androidide.randomxkcd.XkcdRandomPlugin" /&gt;
         &lt;meta-data android:name="plugin.permissions"
                    android:value="network.access" /&gt;
     &lt;/application&gt;

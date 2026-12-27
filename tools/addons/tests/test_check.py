@@ -3,13 +3,13 @@ from pathlib import Path
 
 from addons import check
 
-PREDICATE = "org.appdevforall.codeonthego.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 # check_names reads the slug rule from the published catalog contract, so a
 # fixture root needs the real one. Same approach as test_catalog.
 CATALOG_SCHEMA = Path(__file__).parents[3] / "site" / "catalog.schema.json"
 
 MANIFEST = """<manifest><application>
-<meta-data android:name="plugin.id" android:value="com.appdevforall.keygen.plugin" />
+<meta-data android:name="plugin.id" android:value="dev.mutwakil.androidide.keygen.plugin" />
 <meta-data android:name="plugin.name" android:value="{name}" />
 </application></manifest>"""
 

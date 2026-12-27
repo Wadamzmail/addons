@@ -39,7 +39,7 @@ Only these fields of each record are used:
 
 | Field | Use |
 | --- | --- |
-| `addonId` | Unique identity of an add-on (e.g. `org.appdevforall.rainbowbrackets`) |
+| `addonId` | Unique identity of an add-on (e.g. `dev.mutwakil.androidide.rainbowbrackets`) |
 | `name` | Display name in the Slack message |
 | `type` | `plugin` or `template`, shown in the Slack message |
 

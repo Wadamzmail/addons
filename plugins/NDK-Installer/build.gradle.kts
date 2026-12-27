@@ -8,7 +8,7 @@ import com.android.build.gradle.tasks.MergeSourceSetFolders
 
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -16,15 +16,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "org.appdevforall.ndkinstaller"
+    namespace = "dev.mutwakil.androidide.ndkinstaller"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.appdevforall.ndkinstaller"
+        applicationId = "dev.mutwakil.androidide.ndkinstaller"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "2.0.0"
+        versionCode = 6
+        versionName = "3.0.0"
     }
 
     buildTypes {

@@ -36,7 +36,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="com.example.sampleplugin.ApkAnalyzer" />
+            android:value="dev.mutwakil.androidide.sampleplugin.ApkAnalyzer" />
 
         <meta-data
             android:name="plugin.sidebar_items"

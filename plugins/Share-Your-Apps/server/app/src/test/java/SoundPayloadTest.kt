@@ -2,8 +2,8 @@ package soundpayloadtest
 
 import java.net.Inet4Address
 import java.net.InetAddress
-import org.appdevforall.shareyourapps.server.ShareCodes
-import org.appdevforall.shareyourapps.server.SoundPayload
+import dev.mutwakil.androidide.shareyourapps.server.ShareCodes
+import dev.mutwakil.androidide.shareyourapps.server.SoundPayload
 
 var failures = 0
 val failedNames = mutableListOf<String>()

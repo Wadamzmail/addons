@@ -1,6 +1,6 @@
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -8,15 +8,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "org.appdevforall.codeonthego.layouteditor"
+    namespace = "dev.mutwakil.androidide.layouteditor"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.appdevforall.codeonthego.layouteditor"
+        applicationId = "dev.mutwakil.androidide.layouteditor"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "2.0.1"
+        versionCode = 5
+        versionName = "3.0.0"
     }
 
     buildTypes {
@@ -64,7 +64,6 @@ dependencies {
     compileOnly(files("../../libs/plugin-api.jar"))
     compileOnly(files("../../libs/eventbus-events.jar"))
     compileOnly(files("../../libs/common.jar"))
-    compileOnly(files("../../libs/idetooltips.jar"))
     compileOnly("org.greenrobot:eventbus:3.3.1")
     compileOnly("org.slf4j:slf4j-api:2.0.9")
 

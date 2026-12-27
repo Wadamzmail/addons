@@ -91,7 +91,7 @@
 <header>
   <h1>Random XKCD Plugin</h1>
   <p class="subtitle">Browse xkcd comics from the Code on the Go editor bottom sheet</p>
-  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>org.appdevforall.randomxkcd</code></div>
+  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>dev.mutwakil.androidide.randomxkcd</code></div>
 </header>
 
 <nav>
@@ -256,7 +256,7 @@
   </table>
   <p>
     The Tier&nbsp;3 page is served by the host IDE at
-    <code>http://localhost:6174/plugin/org.appdevforall.randomxkcd/index.html</code>
+    <code>http://localhost:6174/plugin/dev.mutwakil.androidide.randomxkcd/index.html</code>
     and indexed at install time by the host's <code>Tier3AssetWalker</code>.
   </p>
 </section>
@@ -281,7 +281,7 @@
                 <li>icon_night.png &mdash; Plugin Manager icon, dark theme</li>
               </ul>
             </li>
-            <li>kotlin/org/appdevforall/randomxkcd/
+            <li>kotlin/dev/mutwakil/androidide/randomxkcd/
               <ul>
                 <li><strong>XkcdRandomPlugin.kt</strong> &mdash; lifecycle, tab registration, tooltip wiring</li>
                 <li>fragments/<strong>XkcdPanelFragment.kt</strong> &mdash; panel UI, button wiring, gestures, clipboard</li>
@@ -386,7 +386,7 @@
   <h3>Build configuration</h3>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
-    <tr><td>Gradle plugin</td><td><code>org.appdevforall.codeonthego.plugins.build</code></td></tr>
+    <tr><td>Gradle plugin</td><td><code>dev.mutwakil.androidide.plugins.build</code></td></tr>
     <tr><td>Compile / Target SDK</td><td>34</td></tr>
     <tr><td>Min SDK</td><td>26</td></tr>
     <tr><td>Java / Kotlin target</td><td>17</td></tr>
@@ -414,7 +414,7 @@
     manifest declares the entry point:
   </p>
   <pre><code>&lt;meta-data android:name="plugin.main_class"
-           android:value="org.appdevforall.randomxkcd.XkcdRandomPlugin" /&gt;</code></pre>
+           android:value="dev.mutwakil.androidide.randomxkcd.XkcdRandomPlugin" /&gt;</code></pre>
   <p>
     <code>initialize()</code> stores the <code>PluginContext</code> and is
     wrapped in <code>try/catch</code> so a stray exception in setup can't
@@ -451,7 +451,7 @@
     <code>getTier3DocsAssetPath()</code> returns <code>"docs"</code>, telling
     the host that everything under <code>src/main/assets/docs/</code> should
     be indexed and served from
-    <code>http://localhost:6174/plugin/org.appdevforall.randomxkcd/&hellip;</code>.
+    <code>http://localhost:6174/plugin/dev.mutwakil.androidide.randomxkcd/&hellip;</code>.
   </p>
 
   <h3>4.4 Clipboard image &mdash; the FileProvider hop</h3>
@@ -651,7 +651,7 @@
 </section>
 
 <footer>
-  Random XKCD Plugin Documentation &middot; Version 1.0.0 &middot; org.appdevforall.randomxkcd
+  Random XKCD Plugin Documentation &middot; Version 1.0.0 &middot; dev.mutwakil.androidide.randomxkcd
 </footer>
 
 </body>

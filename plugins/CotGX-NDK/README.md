@@ -46,7 +46,7 @@ CotGX-NDK/
 ├── cotgx-ndk.html                  # Full plugin documentation
 ├── src/main/
 │   ├── AndroidManifest.xml         # Plugin metadata, permissions, icons
-│   ├── kotlin/com/cotg/cotgndk/
+│   ├── kotlin/dev/mutwakil/androidide/cotgndk/
 │   │   ├── cotgndk.kt              # Main plugin class (sidebar and tab contributions)
 │   │   └── fragments/
 │   │       └── cotgndkFragment.kt  # Compiler console and build engine
@@ -61,11 +61,11 @@ CotGX-NDK/
 ```
 
 ### Plugin metadata (AndroidManifest.xml)
-- **plugin.id**: `com.cotg.cotgndk`
+- **plugin.id**: `dev.mutwakil.androidide.cotgndk`
 - **plugin.name**: `CotGX NDK`
 - **plugin.description**: Advanced C++ Compiler and NDK Installer
 - **plugin.author**: Aman Khan
-- **plugin.main_class**: `com.cotg.cotgndk.cotgndk`
+- **plugin.main_class**: `dev.mutwakil.androidide.cotgndk.cotgndk`
 - **plugin.permissions**: `filesystem.read`, `filesystem.write`, `project.structure`,
   `system.commands`, `ide.environment.write`
 - **plugin.icon_day / plugin.icon_night**: `assets/icon_day.png` / `assets/icon_night.png`
@@ -99,7 +99,7 @@ From the root of the source archive (`gradlew` and `libs/` sit beside this file 
 
 ### Installation
 1. Import the `.cgp` file through Code on the Go's plugin manager.
-2. The IDE discovers `com.cotg.cotgndk.cotgndk` from the manifest metadata and loads it.
+2. The IDE discovers `dev.mutwakil.androidide.cotgndk.cotgndk` from the manifest metadata and loads it.
 3. Open **COTG C++ Engine** from the sidebar, or the **C++ Compiler** tab.
 
 ## Usage

@@ -4,7 +4,7 @@
 # Keep every class of the plugin's own, with all its members, unchanged: Code On The Go loads the plugin by its
 # class names, and Pebble reads the objects passed to templates by their property names. The plugin's own code is
 # small, so this costs little; R8 still removes the unused parts of AndroidX and ZXing.
--keep class org.appdevforall.shareyourapps.** { *; }
+-keep class dev.mutwakil.androidide.shareyourapps.** { *; }
 
 # No renaming, so error reports from testers keep readable names.
 -dontobfuscate
@@ -27,7 +27,7 @@
 
 # These come from Code On The Go at run time, not from the plugin, so R8 won't find them in it.
 -dontwarn io.pebbletemplates.**
--dontwarn org.appdevforall.codeonthego.**
+-dontwarn dev.mutwakil.androidide.**
 -dontwarn org.slf4j.**
 -dontwarn kotlin.**
 -dontwarn kotlinx.**

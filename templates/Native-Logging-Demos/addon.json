@@ -15,7 +15,7 @@
     "url": ""
   },
   "template": {
-    "id": "org.appdevforall.nativeloggingdemos",
+    "id": "dev.mutwakil.androidide.nativeloggingdemos",
     "version": "1.0.0",
     "minAppVersion": "26.40"
   }
