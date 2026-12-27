@@ -1,6 +1,6 @@
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -8,15 +8,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "org.appdevforall.codeonthego.plugins.aiagentopenai"
+    namespace = "dev.mutwakil.androidide.plugins.aiagentopenai"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.appdevforall.codeonthego.plugins.aiagentopenai"
+        applicationId = "dev.mutwakil.androidide.plugins.aiagentopenai"
         minSdk = 33
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.0.0"
+        versionCode = 4
+        versionName = "3.0.0"
     }
 
     buildTypes {
@@ -57,7 +57,7 @@ dependencies {
     compileOnly(files("../../libs/plugin-api.jar"))
 
     // 'implementation' (not 'compileOnly') for the androidx/Material libraries: AAPT2 needs them
-    // at compile time to process the settings pane's layout, as in every CoGo plugin with XML.
+    // at compile time to process the settings pane's layout, as in every AndroidIDE-Dev plugin with XML.
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("androidx.fragment:fragment-ktx:1.8.8")
     implementation("com.google.android.material:material:1.10.0")

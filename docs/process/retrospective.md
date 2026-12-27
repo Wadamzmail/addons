@@ -1,13 +1,13 @@
 # Retrospectives
 
-## 2026-07-09 — Flutter Template plugin: review + rebuild on the CoGo template system (ADFA-3857, PR #44)
+## 2026-07-09 — Flutter Template plugin: review + rebuild on the AndroidIDE-Dev template system (ADFA-3857, PR #44)
 
 ### Time Breakdown
 | Started | Phase | 👤 Hands-On Time | 🤖 Agent Time | Problems |
 |---------|-------|-----------------|---------------|----------|
 | Jul 9 10:16pm | PR #43 review — `/plugin-review` on `pair`, post inline PR comments | █ 5m | ██ 12m | |
 | Jul 10 1:35am | Scope + plan — Jira triage, dev-assets/Pebble study (3 Explore agents), AskUserQuestion, approved plan | ████ 20m | ████ 22m | |
-| Jul 10 1:49am | Build — rebuild submission as headless `IdeTemplateService` installer, author 5 Pebble `.cgt` templates | ██ 12m | █████ 50m | ⚠ `pubspec name:` newline-trim bug (caught on device) |
+| Jul 10 1:49am | Build — rebuild submission as headless `IdeTemplateService` installer, author 5 Pebble `.ait` templates | ██ 12m | █████ 50m | ⚠ `pubspec name:` newline-trim bug (caught on device) |
 | Jul 10 2:30am | Icons — Flutter day/night plugin icons + 5 template thumbnails (ImageMagick) | █ 6m | ███ 25m | ⚠ Glide plugin-icon disk cache showed stale PCF icon |
 | Jul 10 2:44am | Verify + ship — device install/generate/substitute, commit, push, PR #44 | ██ 10m | ████ 22m | ⚠ LeakCanary hijacked `monkey` launch; emulator UI flakiness |
 | Jul 10 4:15am | Retro + root consolidation — shared repo-root `libs/`+wrapper, docs | █ 5m | ██ 15m | |
@@ -22,7 +22,7 @@
 | Retro analysis time | ~10 min |
 
 ### Key Observations
-- **Rebuild-not-patch was the right call, and verifying the API first avoided PR #43's failure mode.** Ali's submission wrote hardcoded Dart to `/sdcard` (broken under scoped storage) because his bundled `plugin-api.jar` lacked `IdeTemplateService`. PR #43 had just failed by calling an *unreleased* API; here I confirmed `IdeTemplateService`/`CgtTemplateBuilder` exist in the **repo-root** `libs/` before building. Trusting the root jar (not a per-plugin copy) is what made the installer approach safe.
+- **Rebuild-not-patch was the right call, and verifying the API first avoided PR #43's failure mode.** Ali's submission wrote hardcoded Dart to `/sdcard` (broken under scoped storage) because his bundled `plugin-api.jar` lacked `IdeTemplateService`. PR #43 had just failed by calling an *unreleased* API; here I confirmed `IdeTemplateService`/`AitTemplateBuilder` exist in the **repo-root** `libs/` before building. Trusting the root jar (not a per-plugin copy) is what made the installer approach safe.
 - **Device verification earned its keep — again.** `assemblePlugin` + `unzip -l` looked clean, but installing on the emulator and actually generating a project surfaced the `pubspec.yaml` `name:` corruption (Pebble trimmed the newline after a bare `${{APP_NAME | lower}}`, merging it into `description:`). This is the second consecutive session where build-success masked a real defect.
 - **Two IDE-side quirks cost real time:** LeakCanary intercepting the `monkey` LAUNCHER intent (opened its Leaks screen instead of the IDE), and Glide's path-keyed plugin-icon disk cache showing the stale PCF icon after reinstall. Both are now documented so they're one-line fixes next time.
 - **Explore agents front-loaded the design well.** Three parallel Explore agents (dev-assets pattern, Pebble mechanics, PCFInstaller shape) delivered the whole recipe before any code was written — the build phase had almost no false starts.
@@ -34,9 +34,9 @@
 ### Actions Taken
 | Issue | Action Type | Change |
 |-------|-------------|--------|
-| LeakCanary hijacked `monkey` app-launch | CLAUDE.md + learnings.md | Documented launching via `am start -n com.itsaky.androidide/.activities.SplashActivity` (Verification §; learnings "Android / adb") |
+| LeakCanary hijacked `monkey` app-launch | CLAUDE.md + learnings.md | Documented launching via `am start -n dev.mutwakil.androidide/.activities.SplashActivity` (Verification §; learnings "Android / adb") |
 | Pebble bare-tag newline-trim silently corrupts generated files | CLAUDE.md + learnings.md | Documented quoting values that must survive on their own line: `name: "${{APP_NAME \| lower}}"` (template-installer subsection; new learnings section) |
-| Glide plugin-icon disk cache shows stale icon after reinstall | learnings.md (bug already tracked) | Documented cache-clear (`adb root` + rm `image_manager_disk_cache`). Underlying CoGo bug is already filed as **ADFA-4446** (Glide load in `PluginListAdapter.kt` lacks a content signature) — no new ticket needed |
+| Glide plugin-icon disk cache shows stale icon after reinstall | learnings.md (bug already tracked) | Documented cache-clear (`adb root` + rm `image_manager_disk_cache`). Underlying AndroidIDE-Dev bug is already filed as **ADFA-4446** (Glide load in `PluginListAdapter.kt` lacks a content signature) — no new ticket needed |
 | Per-plugin `libs/` and gradle-wrapper copies drift from repo | CLAUDE.md + code | Mandated repo-root shared `libs/` **and** a single repo-root Gradle wrapper; promoted the wrapper to root and pointed `flutter-template` at `../gradlew` / `../libs/*.jar`; deleted its local copies |
 
 **Glide icon-cache bug — already tracked as [ADFA-4446](https://appdevforall.atlassian.net/browse/ADFA-4446)** (filed 2026-06-25). Root cause: `PluginListAdapter.kt` (~line 71) loads the extracted icon `File` with Glide and no cache signature, so `ObjectKey(File)` hashes the stable path and serves the old bitmap when content changes in place. Fix on file: `.signature(ObjectKey(iconFile.lastModified()))`. No new ticket was created; my session draft turned out to duplicate it.
@@ -64,7 +64,7 @@
 
 ### Key Observations
 - **Code review ran against a stale local `main`** (150 files vs PR #31's 100); 3 compose-preview findings fell outside the PR diff and needed a fallback top-level comment. No `git fetch` happened first.
-- **Two avoidable device round-trips** on the ordering fix: (1) the `.installed-vN` marker gate meant the fix had no effect until `INSTALL_VERSION` was bumped — I warned about it but didn't preempt it; (2) `pdfjs.zip` was never downloaded on this machine and `assemblePlugin` silently shipped a viewer-less `.cgp`.
+- **Two avoidable device round-trips** on the ordering fix: (1) the `.installed-vN` marker gate meant the fix had no effect until `INSTALL_VERSION` was bumped — I warned about it but didn't preempt it; (2) `pdfjs.zip` was never downloaded on this machine and `assemblePlugin` silently shipped a viewer-less `.aip`.
 - **Plan mode was overhead** for a ~15-line fix; user rejected the plan with "make a branch; do the work there."
 - **Worked well:** the review fan-out (6 parallel finder agents, self-verified) ran with near-zero interaction; the ordering bug was root-caused on the first try and validated via a Python port of the sort (no `kotlinc` locally).
 
@@ -77,7 +77,7 @@
 |---|---|---|
 | Worked on `main`; stale-`main` diff produced phantom findings | CLAUDE.md | Added "Git workflow" section: always branch; `git fetch` + compare `origin/main` before any diff-against-main |
 | `INSTALL_VERSION` not bumped with generation-logic change → dead fix on device | CLAUDE.md | Added "One-time on-device install markers" subsection: bump `INSTALL_VERSION` on any extraction/generation change |
-| `assemblePlugin` silently shipped a `.cgp` missing `pdfjs.zip` | CLAUDE.md | Expanded "Asset downloads": warn assemblePlugin skips `downloadAssets` and ships broken `.cgp`; verify assets first |
+| `assemblePlugin` silently shipped a `.aip` missing `pdfjs.zip` | CLAUDE.md | Expanded "Asset downloads": warn assemblePlugin skips `downloadAssets` and ships broken `.aip`; verify assets first |
 | Same two build traps, cross-session | Learnings | Added "Plugin build & install gotchas" section to `docs/process/learnings.md` |
 
 ## 2026-06-08 — Importing the bookshelf plugin from contrib
@@ -89,7 +89,7 @@
 | 08:29 | Build & verify (copy, edits, gradle build) | ██ 15m | ██ 15m | |
 | 08:54 | Device install test + memory save | █ 2m | █ 2m | |
 | 08:55 | Plugin-review skill + fix blockers (HTML, version, leak, dead code) | ██ 15m | ████ 21m | |
-| 09:17 | Debug `ERR_NAME_NOT_RESOLVED` (plugin → PDF content → CoGo server) | ██ 15m | █████ 44m | ⚠ Searched CoGo source after user said it wasn't there; two interrupt-rejections |
+| 09:17 | Debug `ERR_NAME_NOT_RESOLVED` (plugin → PDF content → AndroidIDE-Dev server) | ██ 15m | █████ 44m | ⚠ Searched AndroidIDE-Dev source after user said it wasn't there; two interrupt-rejections |
 | 10:01 | Pull `documentation.db`, find `//p/` typo | █ 5m | █ 6m | |
 | 10:12 | Edit source-of-truth DB + identify corrupt OOPS asset | ████ 20m | ████ 23m | ⚠ Initial "missing book" framing was wrong — file is corrupt, not missing |
 | 10:55 | Final cleanup, commit, push | █ 5m | █ 5m | |
@@ -104,7 +104,7 @@
 | Retro analysis time | ~12 min |
 
 ### Key Observations
-- **Wrong-tree hunt on the `p` bug.** Pushed into CoGo source after user explicitly redirected, costing ~10 min and two interrupt-rejections. The plugin-side investigation had already proven the plugin doesn't construct URLs; I should have trusted that and asked the user one focused question instead of searching wider.
+- **Wrong-tree hunt on the `p` bug.** Pushed into AndroidIDE-Dev source after user explicitly redirected, costing ~10 min and two interrupt-rejections. The plugin-side investigation had already proven the plugin doesn't construct URLs; I should have trusted that and asked the user one focused question instead of searching wider.
 - **Premature "verified" claim.** Marked the build "verified" after `assemblePlugin` + `unzip -l`. The real test was device install + observation of the placeholder→real-PDF mutation. Captured mid-session as `feedback_plugin_verify_on_device.md`.
 - **Wrong defect framing.** Plugin review initially called out `JavaJavaJavaObjectOrientedProblemSolving.pdf` as "missing book"; later analysis showed the asset was corrupt (4.8 MiB of high-entropy junk, not a PDF at all) and `JavaJavaJava.pdf` already *is* that book per its own metadata.
 - **Plugin-review skill paid for itself**, catching the InputStream leak, missing HTML doc, and missing `plugin.max_ide_version` before commit.
@@ -127,7 +127,7 @@
 |---------|-------|-------------|----------|----------|
 | 3:28pm | Initial review (research subagent, build via symlink, security audit, rubric scorecard) | ██ 8m | ██ 11m | |
 | 3:39pm | Fix blockers + first device install (`../libs`, manifest, Tier 3, HTML docs; build; emulator install; sidebar + list verified) | ██ 10m | ████ 39m | ⚠ tooltip showed `n/a` |
-| 4:18pm | Root-cause tooltip + icons + card + permissions (`documentation.db` → 3-arg `showTooltip`; icons v1→v2 CGT; card title; reinstall; Tier 1/2/3 verified) | ██ 8m | ██ 22m | ⚠ 1 wrong hypothesis; icons redone once |
+| 4:18pm | Root-cause tooltip + icons + card + permissions (`documentation.db` → 3-arg `showTooltip`; icons v1→v2 AIT; card title; reinstall; Tier 1/2/3 verified) | ██ 8m | ██ 22m | ⚠ 1 wrong hypothesis; icons redone once |
 | 4:40pm | Naming normalization + "Template Manager" rename (reinstall + verify) | █ 3m | █ 12m | |
 | 4:52pm | Commit + push + PR #51 | █ 1m | █ 5m | |
 
@@ -145,7 +145,7 @@ _Note: the transcript script reported 108 min "hands-on" but over-counted — it
 ### Key Observations
 - **Device verification, not the build, found the defect.** Build green + manifest correct, yet the tooltip rendered `n/a` — a bug the original code also had. Only a device long-press exposed it. Strongest evidence yet for "build success ≠ verification."
 - **First tooltip fix hypothesis was wrong.** Changing `getTooltipCategory` alone didn't work; the fix came from inspecting `documentation.db` (entry was registered; the 2-arg `showTooltip` lookup was at fault). Lesson: go to ground truth sooner instead of reasoning from sibling-plugin comparison.
-- **Icons rendered twice** (stacked-cards → "meh" → CGT-file). Partly driven by the later CGT requirement; a quick direction sketch before a full render could have saved a pass.
+- **Icons rendered twice** (stacked-cards → "meh" → AIT-file). Partly driven by the later AIT requirement; a quick direction sketch before a full render could have saved a pass.
 - **~20 turns of autonomous device driving** (install/uninstall/reinstall/DB queries/tooltip tests) with no input needed. High productive-to-rework ratio.
 - **Platform reinstall cost is inherent** (release signature mismatch forces uninstall→restart→clear-cache→reinstall→restart); batching changes to minimize cycles was correct.
 

@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="com.appdevforall.python.plugin" />
+            android:value="dev.mutwakil.androidide.python.plugin" />
 
         <meta-data
             android:name="plugin.name"
@@ -19,7 +19,7 @@
 
         <meta-data
             android:name="plugin.description"
-            android:value="Adds two Python project templates to Code On the Go (a Flask web app and a starter project), with on-device Python install and built-in run, install, and test actions." />
+            android:value="Adds two Python project templates to AndroidIDE-Dev (a Flask web app and a starter project), with on-device Python install and built-in run, install, and test actions." />
 
         <meta-data
             android:name="plugin.author"
@@ -35,7 +35,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="com.appdevforall.python.plugin.PythonToolsPlugin" />
+            android:value="dev.mutwakil.androidide.python.plugin.PythonToolsPlugin" />
 
         <meta-data
             android:name="plugin.icon_day"

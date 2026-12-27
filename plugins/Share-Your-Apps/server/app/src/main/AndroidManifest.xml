@@ -61,7 +61,7 @@
         </activity>
 
         <!-- The plugin's entry point: started with startActivityForResult, returns the port.
-             Exported so CodeOnTheGo can reach it; it checks the caller itself. -->
+             Exported so AndroidIDE-Dev can reach it; it checks the caller itself. -->
         <activity
             android:name=".LaunchActivity"
             android:exported="true"
@@ -98,7 +98,7 @@
         <!-- Hands log files to the share sheet, read-only, one grant per share. -->
         <provider
             android:name=".LogProvider"
-            android:authorities="org.appdevforall.shareyourapps.server.logs"
+            android:authorities="dev.mutwakil.androidide.shareyourapps.server.logs"
             android:exported="false"
             android:grantUriPermissions="true" />
 

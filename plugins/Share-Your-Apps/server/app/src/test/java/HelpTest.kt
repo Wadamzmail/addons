@@ -1,6 +1,6 @@
 package helptest
 
-import org.appdevforall.shareyourapps.server.*
+import dev.mutwakil.androidide.shareyourapps.server.*
 import java.io.File
 import java.sql.DriverManager
 

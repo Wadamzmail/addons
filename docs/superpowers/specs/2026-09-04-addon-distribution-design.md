@@ -50,14 +50,14 @@ Each was taken during design and is recorded with its rationale so a later reade
 | Existing | Disposition |
 |---|---|
 | `build-plugins.yml` `publish` job (matrix over ~29 plugins) | **Deleted.** This is P02 — ~15 GB of transfer per run producing nothing new. |
-| `build-plugins.yml` `all-plugins-cgp` bundle upload | **Deleted.** This is the other half of P01. |
+| `build-plugins.yml` `all-plugins-aip` bundle upload | **Deleted.** This is the other half of P01. |
 | `update-libs.yml` scp block + `GREENGEEKS_SSH_*` secret and vars | **Deleted.** This is P04. |
-| `update-libs.yml` GitHub Release step | **Untouched**, by instruction. Releases keep shipping module-named `.cgp` files as they do now. |
+| `update-libs.yml` GitHub Release step | **Untouched**, by instruction. Releases keep shipping module-named `.aip` files as they do now. |
 | `update-libs.yml` website-filename staging loop with two legacy `case` arms | **Deleted.** Superseded by the identity rules in §6. |
 | `scripts/update-libs.sh` | **Kept**, with one fix (§13.1) and its discovery block replaced by a call to the tool. |
 | `scripts/check-toolchain.sh` | **Untouched.** Its broader module walk is deliberate and must not be merged with addon discovery. |
 | The 31 top-level `*.html` description pages | **Kept and renamed** to `<slug>.html`. Content unchanged. |
-| The 18 `src/main/assets/docs/index.html` in-IDE pages | **Untouched.** Different purpose, shipped inside the `.cgp`. |
+| The 18 `src/main/assets/docs/index.html` in-IDE pages | **Untouched.** Different purpose, shipped inside the `.aip`. |
 | `libs/` | **Kept** as the shared source of truth. Not vendored per addon. |
 | Four copies of the discovery predicate, three copies of the skip list | **Replaced** by one implementation (§8.1). |
 
@@ -126,7 +126,7 @@ The directory name is the only input. Everything else is computed. There is no o
 |---|---|---|
 | Display name | Directory, hyphens replaced by spaces | `Keystore-Generator` → `Keystore Generator` |
 | Slug | Directory, lowercased | `Keystore-Generator` → `keystore-generator` |
-| Artifact key | `dl/<slug>.cgp` | `dl/keystore-generator.cgp` |
+| Artifact key | `dl/<slug>.aip` | `dl/keystore-generator.aip` |
 | Page key | `p/<slug>.html` | `p/keystore-generator.html` |
 | Tarball key | `src/<slug>-src.tar.gz` | `src/keystore-generator-src.tar.gz` |
 | Icon key | `p/<slug>.png` | `p/keystore-generator.png` |
@@ -198,7 +198,7 @@ uv run --directory tools/addons addons <subcommand> [options]
 
 ### 8.1 `addons discover`
 
-The single implementation of the build-file predicate and the skip list. Scans both `*/build.gradle.kts` and `plugins/*/build.gradle.kts` for `com.itsaky.androidide.plugins.build`, so addons can move in batches (R31). Emits JSON on stdout.
+The single implementation of the build-file predicate and the skip list. Scans both `*/build.gradle.kts` and `plugins/*/build.gradle.kts` for `dev.mutwakil.androidide.plugins.build`, so addons can move in batches (R31). Emits JSON on stdout.
 
 `scripts/update-libs.sh` and `.githooks/pre-push` call it instead of carrying their own copies. The skip list moves into `tools/addons/skip.txt`, one name per line with a required reason comment — today's single entry has no recorded reason, which is how it came to look published while never being built.
 
@@ -330,7 +330,7 @@ Two mechanisms, deliberately both:
 - **A versioned path.** The catalog is published at `v1/catalog.json`. A breaking change publishes `v2/catalog.json` while `v1` keeps being written, so a fielded app build keeps working forever. Storage is free; an abandoned `v1` costs nothing.
 - **A `schemaVersion` integer inside the document.** A consumer that has cached or logged the payload alone still knows what it is holding.
 
-**The `v1/` prefix versions the contract only.** Download URLs stay at `dl/<slug>.cgp` — R03 requires those be stable and slug-derived, and revising the contract must never move an addon's download.
+**The `v1/` prefix versions the contract only.** Download URLs stay at `dl/<slug>.aip` — R03 requires those be stable and slug-derived, and revising the contract must never move an addon's download.
 
 ### 10.3 The document
 
@@ -342,7 +342,7 @@ Two mechanisms, deliberately both:
     {
       "type": "plugin",
       "slug": "keystore-generator",
-      "pluginId": "com.appdevforall.keygen.plugin",
+      "pluginId": "dev.mutwakil.androidide.keygen.plugin",
       "name": "Keystore Generator",
       "version": "1.3.0",
       "summary": "Creates and manages app signing keystores on the device.",
@@ -355,7 +355,7 @@ Two mechanisms, deliberately both:
       "iconUrl":   "https://addons.appdevforall.org/p/keystore-generator.png",
       "pageUrl":   "https://addons.appdevforall.org/p/keystore-generator.html",
       "sourceUrl": "https://github.com/appdevforall/plugin-examples/tree/main/plugins/Keystore-Generator",
-      "download":      { "url": "https://addons.appdevforall.org/dl/keystore-generator.cgp",     "sha256": "…", "size": 1234567 },
+      "download":      { "url": "https://addons.appdevforall.org/dl/keystore-generator.aip",     "sha256": "…", "size": 1234567 },
       "sourceTarball": { "url": "https://addons.appdevforall.org/src/keystore-generator-src.tar.gz", "sha256": "…", "size": 234567 }
     }
   ]
@@ -389,7 +389,7 @@ Two properties of this table matter more than any individual row.
 
 **`version` is read from plain text, in three steps.** The tool reads `pluginVersion` from `pluginBuilder { }` in `build.gradle.kts`. If that is absent it reads `plugin.version` from the manifest and uses it when it is a literal rather than a `${...}` placeholder. If both are absent it uses `1.0.0`, the Gradle plugin's own default.
 
-This yields exactly what ships, because the Gradle plugin injects that same default. An earlier draft read the version out of the built `.cgp`. That needed `aapt2` to decompile a binary manifest and returned identical values — cost with no benefit — so it is gone.
+This yields exactly what ships, because the Gradle plugin injects that same default. An earlier draft read the version out of the built `.aip`. That needed `aapt2` to decompile a binary manifest and returned identical values — cost with no benefit — so it is gone.
 
 **Today every addon reports the same version.** No addon sets `pluginVersion`, so 30 of them ship `1.0.0`. Only `icons-repository` differs, at `1.0.1`, because it hardcodes the value. The catalog reports this truthfully. It does not become useful until someone sets real versions (O8).
 
@@ -436,7 +436,7 @@ The app has **no HTTP stack**: Retrofit sits on its compile classpath entirely u
 - R2 returns an `ETag`, so a conditional `GET` with `If-None-Match` makes a poll cost a 304 and almost no bytes. Worth doing on mobile.
 - At 31 entries the catalog is roughly 25 KB. Fetching the whole document is correct at this size. Paging or a split index only becomes worth considering in the hundreds.
 
-**One install path already works end to end, today, with no app change.** The app registers a VIEW intent for `.cgp` files, so a browser download from the gallery reaches the installer. This means the gallery is independently useful the moment it ships, before any in-app browser exists. It should still be verified on a device rather than assumed — content-scheme URIs from a browser's download provider do not always carry a path the intent filter matches.
+**One install path already works end to end, today, with no app change.** The app registers a VIEW intent for `.aip` files, so a browser download from the gallery reaches the installer. This means the gallery is independently useful the moment it ships, before any in-app browser exists. It should still be verified on a device rather than assumed — content-scheme URIs from a browser's download provider do not always carry a path the intent filter matches.
 
 The app's "Discover plugins" button currently opens the contribute page in a browser. Repointing it at the gallery is a one-string change and the cheapest possible integration (O7).
 
@@ -502,7 +502,7 @@ The in-IDE documentation at `src/main/assets/docs/index.html` is a different art
 | `assets/styles.<hash>.css` | `text/css` | `public, max-age=31536000, immutable` | | Yes |
 | `p/<slug>.html` | `text/html` | `public, max-age=60` | | No (V04) |
 | `p/<slug>.png` | `image/png` | `public, max-age=60` | | Yes |
-| `dl/<slug>.cgp` | `application/octet-stream` | `public, max-age=60` | `Content-Disposition: attachment; filename="<slug>.cgp"` | No |
+| `dl/<slug>.aip` | `application/octet-stream` | `public, max-age=60` | `Content-Disposition: attachment; filename="<slug>.aip"` | No |
 | `src/<slug>-src.tar.gz` | `application/gzip` | `public, max-age=60` | `Content-Disposition: attachment; filename="<slug>-src.tar.gz"` | Yes |
 | `staging/<run-id>/…` | as above | `public, max-age=60` | as above | as above |
 
@@ -525,9 +525,9 @@ The site's own files use relative paths, so the gallery and the description page
 
 ### 12.4 Freshness
 
-Because Cloudflare does not edge-cache HTML or JSON by default (V04), the catalog, every description page, and every `.cgp` are current the instant a publish completes. Only icons, tarballs, and the hashed assets are cached, and the first two are bounded at 60 seconds by their `Cache-Control`. The hashed assets are never stale because their key changes with their content.
+Because Cloudflare does not edge-cache HTML or JSON by default (V04), the catalog, every description page, and every `.aip` are current the instant a publish completes. Only icons, tarballs, and the hashed assets are cached, and the first two are bounded at 60 seconds by their `Cache-Control`. The hashed assets are never stale because their key changes with their content.
 
-**The zone overrides our header for exactly the cached types.** Measured against the live bucket: `.html`, `.json`, and `.cgp` are served with our `max-age=60`, but `.js`, `.css`, and `.png` come back as `max-age=14400` — the zone's Browser Cache TTL, which replaces the origin header for the file types Cloudflare caches by default. A browser can hold a stale script, stylesheet, or icon for four hours.
+**The zone overrides our header for exactly the cached types.** Measured against the live bucket: `.html`, `.json`, and `.aip` are served with our `max-age=60`, but `.js`, `.css`, and `.png` come back as `max-age=14400` — the zone's Browser Cache TTL, which replaces the origin header for the file types Cloudflare caches by default. A browser can hold a stale script, stylesheet, or icon for four hours.
 
 This is why the content hash in the asset filenames is load-bearing rather than a nicety: new bytes mean a new URL, so the long TTL becomes correct instead of dangerous. Icons and tarballs stay inside that four-hour window, which is acceptable — an icon change is cosmetic, and a tarball's checksum is published in the catalog.
 

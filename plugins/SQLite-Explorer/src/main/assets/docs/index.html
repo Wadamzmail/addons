@@ -35,22 +35,22 @@ and without copying database files around. It only reads: nothing it does change
 
 <h2>Technical architecture</h2>
 <ul>
-  <li>Code on the Go's build adds a <b>database debugger</b> to the debug build of a project whose
+  <li>AndroidIDE-Dev's build adds a <b>database debugger</b> to the debug build of a project whose
       <code>gradle.properties</code> has <code>cogo.sqliteDebugger=true</code>. It is a small server inside the app, listening only
       on <code>127.0.0.1</code>, with a random port and token on each start.</li>
-  <li>When the app starts, it tells Code on the Go its port and token, and Code on the Go keeps them with the project. SQLite
-      Explorer reads them through Code on the Go's plugin interface, which needs the <code>debugger.endpoints</code> permission.</li>
+  <li>When the app starts, it tells AndroidIDE-Dev its port and token, and AndroidIDE-Dev keeps them with the project. SQLite
+      Explorer reads them through AndroidIDE-Dev's plugin interface, which needs the <code>debugger.endpoints</code> permission.</li>
   <li>The plugin talks to the debugger with the Model Context Protocol (MCP) over HTTP, using the debugger's read-only tools.
       The debugger opens its own read-only connections, so no statement the plugin runs can write. On a database that is not in WAL
       mode, a long read can hold up the app's own writes for a moment (see Limits).</li>
 </ul>
 
 <h2>Usage</h2>
-<p><b>Code on the Go version:</b> SQLite Explorer needs a Code on the Go that tells plugins where the app's database debugger
-is and sends results in the debugger's current format. It installs on Code on the Go 26.51 and later; on a release without the
+<p><b>AndroidIDE-Dev version:</b> SQLite Explorer needs an AndroidIDE-Dev that tells plugins where the app's database debugger
+is and sends results in the debugger's current format. It installs on AndroidIDE-Dev 26.51 and later; on a release without the
 current format it shows a message and no results.</p>
 <ol>
-  <li>Open the app's project in Code on the Go's editor. Check that its <code>gradle.properties</code> has
+  <li>Open the app's project in AndroidIDE-Dev's editor. Check that its <code>gradle.properties</code> has
       <code>cogo.sqliteDebugger=true</code>, and add that line if it does not.</li>
   <li>Build and run the app's debug build, and use the app until it has opened its database.</li>
   <li>Tap <b>SQLite Explorer</b> on the editor's toolbar, then tap <b>Connect</b>. A project with several apps asks which one, and
@@ -58,7 +58,7 @@ current format it shows a message and no results.</p>
   <li>Tap a database, then a table to see its rows, or <b>Query</b> to run your own statement. <b>Previous</b> and <b>Next</b> move
       between pages, and <b>Back</b> returns to the previous screen.</li>
   <li>If the app was stopped or restarted, choose <b>Reconnect</b>: it has a new port and token.</li>
-  <li>If Explorer waits a long time for the app, Android may have frozen it in the background. Bring it to the front (use <b>Launch app</b> in Code on the Go) and Explorer will continue.</li>
+  <li>If Explorer waits a long time for the app, Android may have frozen it in the background. Bring it to the front (use <b>Launch app</b> in AndroidIDE-Dev) and Explorer will continue.</li>
   <li>Long-press a button, heading or label for help about it. In the SQL field and in a value shown in full, a long-press selects text instead.</li>
 </ol>
 

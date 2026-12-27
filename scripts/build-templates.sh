@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #
-# Builds template addons into .cgt bundles. Plugins are built by
+# Builds template addons into .ait bundles. Plugins are built by
 # scripts/build-plugins.sh; each script builds only its own kind (ADFA-6252).
-# A template needs no CodeOnTheGo jars and no Gradle.
+# A template needs no AndroidIDE-Dev jars and no Gradle.
 #
 # Usage:
-#   ./scripts/build-templates.sh                         # every template, into dist/<slug>.cgt
+#   ./scripts/build-templates.sh                         # every template, into dist/<slug>.ait
 #   ./scripts/build-templates.sh Flutter-Starter-Kit       # only these (directory name or path, any case)
 #
 # A name that is a plugin is ignored, so one name can go to both build scripts.
@@ -48,7 +48,7 @@ fi
 for dir in $list; do
     echo ""
     echo "→ $dir"
-    "$REPO_ROOT/scripts/build-cgt.sh" "$REPO_ROOT/$dir" "$OUT"
+    "$REPO_ROOT/scripts/build-ait.sh" "$REPO_ROOT/$dir" "$OUT"
     "$REPO_ROOT/scripts/verify-provenance.sh" "$dir"
 done
 echo ""

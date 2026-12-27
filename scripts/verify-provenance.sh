@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# Asserts the build-provenance record inside the release .cgp of each plugin
+# Asserts the build-provenance record inside the release .aip of each plugin
 # directory given (repo-relative, e.g. plugins/AI-Core).
 #
-# The plugin builder writes assets/cgp-build.properties into every .cgp (see the
+# The plugin builder writes assets/aip-build.properties into every .aip (see the
 # Build provenance section of CLAUDE.md). Nothing in the Gradle build fails when
 # that record is missing, truncated or unreadable — the archive still assembles
 # either way — so a builder or asset-packaging regression would ship
 # provenance-less artifacts and only be noticed once a crash report could no
-# longer be traced to a commit. Every workflow that builds a .cgp calls this,
+# longer be traced to a commit. Every workflow that builds a .aip calls this,
 # including the one that publishes to R2: the artifacts users install are the
 # ones the record matters most for.
 #
@@ -20,46 +20,46 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 if ! command -v unzip >/dev/null 2>&1; then
-    echo "Error: unzip is required to verify the provenance record inside each built .cgp." >&2
+    echo "Error: unzip is required to verify the provenance record inside each built .aip." >&2
     exit 1
 fi
 
 REQUIRED_PROVENANCE_KEYS=(name version variant revision revision_source timestamp timestamp_source)
 
-# A template addon ships a .cgt, not a .cgp (ADFA-6252). Its record sits at the archive
-# root rather than under assets/ (a .cgt has no assets/ directory), and the key set differs:
+# A template addon ships a .ait, not a .aip (ADFA-6252). Its record sits at the archive
+# root rather than under assets/ (a .ait has no assets/ directory), and the key set differs:
 # there is no Android build `variant`, and no `libs_revision` because a template compiles
 # against nothing. Everything else -- the required-key sweep, and the unknown/+dirty/wall-clock
 # warnings -- means the same for either artifact.
-REQUIRED_CGT_PROVENANCE_KEYS=(revision revision_source timestamp timestamp_source addon_id version)
-CGT_PROVENANCE_ENTRY="cgt-build.properties"
+REQUIRED_AIT_PROVENANCE_KEYS=(revision revision_source timestamp timestamp_source addon_id version)
+AIT_PROVENANCE_ENTRY="ait-build.properties"
 
-verify_cgt_provenance() {
-    local addon="$1" cgt props key value revision revision_source timestamp_source
+verify_ait_provenance() {
+    local addon="$1" ait props key value revision revision_source timestamp_source
 
-    cgt="$REPO_ROOT/$addon/build/plugin/$(basename "$addon" | tr '[:upper:]' '[:lower:]').cgt"
-    if [ ! -f "$cgt" ]; then
+    ait="$REPO_ROOT/$addon/build/plugin/$(basename "$addon" | tr '[:upper:]' '[:lower:]').ait"
+    if [ ! -f "$ait" ]; then
         # The publish workflow builds into dist/, not into the addon directory, so accept
-        # either. Naming both paths matters: "no .cgt" otherwise reads as a build failure
+        # either. Naming both paths matters: "no .ait" otherwise reads as a build failure
         # when it is only a different output directory.
-        cgt="$REPO_ROOT/dist/$(basename "$addon" | tr '[:upper:]' '[:lower:]').cgt"
+        ait="$REPO_ROOT/dist/$(basename "$addon" | tr '[:upper:]' '[:lower:]').ait"
     fi
-    if [ ! -f "$cgt" ]; then
-        echo "Error: $addon produced no .cgt under build/plugin/ or dist/." >&2
+    if [ ! -f "$ait" ]; then
+        echo "Error: $addon produced no .ait under build/plugin/ or dist/." >&2
         return 1
     fi
 
-    if ! props="$(unzip -p "$cgt" "$CGT_PROVENANCE_ENTRY" 2>/dev/null)" || [ -z "$props" ]; then
-        echo "Error: $(basename "$cgt") does not contain $CGT_PROVENANCE_ENTRY." >&2
-        echo "       scripts/build-cgt.sh either no longer writes the provenance record or no" >&2
+    if ! props="$(unzip -p "$ait" "$AIT_PROVENANCE_ENTRY" 2>/dev/null)" || [ -z "$props" ]; then
+        echo "Error: $(basename "$ait") does not contain $AIT_PROVENANCE_ENTRY." >&2
+        echo "       scripts/build-ait.sh either no longer writes the provenance record or no" >&2
         echo "       longer includes it in the archive." >&2
         return 1
     fi
 
-    for key in "${REQUIRED_CGT_PROVENANCE_KEYS[@]}"; do
+    for key in "${REQUIRED_AIT_PROVENANCE_KEYS[@]}"; do
         value="$(printf '%s\n' "$props" | sed -n "s/^${key}=//p" | head -n1)"
         if [ -z "$value" ]; then
-            echo "Error: $(basename "$cgt") provenance record has no '$key' value." >&2
+            echo "Error: $(basename "$ait") provenance record has no '$key' value." >&2
             printf '%s\n' "$props" | sed 's/^/       /' >&2
             return 1
         fi
@@ -70,7 +70,7 @@ verify_cgt_provenance() {
     timestamp_source="$(printf '%s\n' "$props" | sed -n 's/^timestamp_source=//p' | head -n1)"
 
     if [ "$revision" = "unknown" ] || [ "$revision_source" = "none" ]; then
-        echo "Warning: $addon recorded revision=unknown — the .cgt cannot be traced to a commit." >&2
+        echo "Warning: $addon recorded revision=unknown — the .ait cannot be traced to a commit." >&2
     fi
     case "$revision" in
         *+dirty)
@@ -78,7 +78,7 @@ verify_cgt_provenance() {
             ;;
     esac
     if [ "$timestamp_source" = "wall-clock" ]; then
-        echo "Warning: $addon stamped a wall-clock timestamp — this .cgt is not reproducible." >&2
+        echo "Warning: $addon stamped a wall-clock timestamp — this .ait is not reproducible." >&2
     fi
 
     echo "  provenance: revision=$revision ($revision_source) timestamp_source=$timestamp_source"
@@ -86,28 +86,28 @@ verify_cgt_provenance() {
 
 verify_provenance() {
     local plugin="$1"
-    local cgp props key value revision revision_source timestamp_source recorded_libs
-    local -a cgps=()
+    local aip props key value revision revision_source timestamp_source recorded_libs
+    local -a aips=()
     while IFS= read -r line; do
-        cgps+=("$line")
+        aips+=("$line")
     # A pluginName rename leaves the old artifact behind — the builder copies to
-    # <pluginName>.cgp and never removes siblings — so picking one of several
+    # <pluginName>.aip and never removes siblings — so picking one of several
     # would verify whichever sorts first, possibly a stale build.
-    done < <(ls "$REPO_ROOT/$plugin"/build/plugin/*.cgp 2>/dev/null | grep -v -- '-debug\.cgp$' || true)
+    done < <(ls "$REPO_ROOT/$plugin"/build/plugin/*.aip 2>/dev/null | grep -v -- '-debug\.aip$' || true)
 
-    if [ "${#cgps[@]}" -eq 0 ]; then
-        echo "Error: $plugin assembled no release .cgp under build/plugin/." >&2
+    if [ "${#aips[@]}" -eq 0 ]; then
+        echo "Error: $plugin assembled no release .aip under build/plugin/." >&2
         return 1
     fi
-    if [ "${#cgps[@]}" -gt 1 ]; then
-        echo "Error: $plugin has ${#cgps[@]} release .cgp files under build/plugin/; delete the stale ones and rebuild." >&2
-        printf '       %s\n' "${cgps[@]}" >&2
+    if [ "${#aips[@]}" -gt 1 ]; then
+        echo "Error: $plugin has ${#aips[@]} release .aip files under build/plugin/; delete the stale ones and rebuild." >&2
+        printf '       %s\n' "${aips[@]}" >&2
         return 1
     fi
-    cgp="${cgps[0]}"
+    aip="${aips[0]}"
 
-    if ! props="$(unzip -p "$cgp" assets/cgp-build.properties 2>/dev/null)" || [ -z "$props" ]; then
-        echo "Error: $(basename "$cgp") does not contain assets/cgp-build.properties." >&2
+    if ! props="$(unzip -p "$aip" assets/aip-build.properties 2>/dev/null)" || [ -z "$props" ]; then
+        echo "Error: $(basename "$aip") does not contain assets/aip-build.properties." >&2
         echo "       The builder in libs/gradle-plugin.jar either no longer generates the" >&2
         echo "       provenance record or no longer packages it as an asset." >&2
         return 1
@@ -116,7 +116,7 @@ verify_provenance() {
     for key in "${REQUIRED_PROVENANCE_KEYS[@]}"; do
         value="$(printf '%s\n' "$props" | sed -n "s/^${key}=//p" | head -n1)"
         if [ -z "$value" ]; then
-            echo "Error: $(basename "$cgp") provenance record has no '$key' value." >&2
+            echo "Error: $(basename "$aip") provenance record has no '$key' value." >&2
             printf '%s\n' "$props" | sed 's/^/       /' >&2
             return 1
         fi
@@ -131,7 +131,7 @@ verify_provenance() {
     # so a mismatch means the export stopped reaching the build and every artifact
     # this run publishes has lost the pairing to the jars it compiled against.
     if [ -n "${PLUGIN_LIBS_REVISION:-}" ] && [ "$recorded_libs" != "$PLUGIN_LIBS_REVISION" ]; then
-        echo "Error: $(basename "$cgp") recorded libs_revision='$recorded_libs', expected '$PLUGIN_LIBS_REVISION'." >&2
+        echo "Error: $(basename "$aip") recorded libs_revision='$recorded_libs', expected '$PLUGIN_LIBS_REVISION'." >&2
         return 1
     fi
 
@@ -139,7 +139,7 @@ verify_provenance() {
     # .git, a machine with no git binary), but in a workflow run they mean the
     # artifact cannot be traced back or reproduced.
     if [ "$revision" = "unknown" ] || [ "$revision_source" = "none" ]; then
-        echo "Warning: $plugin recorded revision=unknown — the .cgp cannot be traced to a commit." >&2
+        echo "Warning: $plugin recorded revision=unknown — the .aip cannot be traced to a commit." >&2
     fi
     case "$revision" in
         *+dirty)
@@ -148,7 +148,7 @@ verify_provenance() {
             ;;
     esac
     if [ "$timestamp_source" = "wall-clock" ]; then
-        echo "Warning: $plugin stamped a wall-clock timestamp — this .cgp is not reproducible." >&2
+        echo "Warning: $plugin stamped a wall-clock timestamp — this .aip is not reproducible." >&2
     fi
 
     echo "  provenance: revision=$revision ($revision_source) libs_revision=${recorded_libs:-<unset>} timestamp_source=$timestamp_source"
@@ -163,7 +163,7 @@ for plugin in "$@"; do
     # templates.json is the same marker discover.py keys on, so the two agree on
     # what a template is without either restating the rule.
     if [ -f "$REPO_ROOT/$plugin/templates.json" ]; then
-        verify_cgt_provenance "$plugin"
+        verify_ait_provenance "$plugin"
     else
         verify_provenance "$plugin"
     fi

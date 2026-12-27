@@ -1,6 +1,6 @@
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -8,15 +8,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "org.appdevforall.codeonthego.plugins.aicore"
+    namespace = "dev.mutwakil.androidide.plugins.aicore"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.appdevforall.codeonthego.plugins.aicore"
+        applicationId = "dev.mutwakil.androidide.plugins.aicore"
         minSdk = 33
         targetSdk = 36
-        versionCode = 13
-        versionName = "4.0.0"
+        versionCode = 14
+        versionName = "5.0.0"
     }
 
     buildFeatures {
@@ -67,7 +67,7 @@ dependencies {
     compileOnly(files("../../libs/plugin-api.jar"))
 
     // 'implementation' (not 'compileOnly') for the androidx/Material libraries: AAPT2 needs them
-    // at compile time to process this plugin's layouts, as in every CoGo plugin with XML.
+    // at compile time to process this plugin's layouts, as in every AndroidIDE-Dev plugin with XML.
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("androidx.fragment:fragment-ktx:1.8.8")
     implementation("com.google.android.material:material:1.10.0")

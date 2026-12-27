@@ -83,7 +83,7 @@ shot('S11', 'server', 'Importing someone else\'s store', 'The Import a store pan
 shot('S12', 'server', 'Logs', 'The Logs panel',
     sp('Share Your Apps Server', S.panel('Logs', co(1, T('Log size limit (MB)', 15, color=S.MUTED) + S.edit('10')),
        S.row(co(2, S.btn('View logs'), grow=True), co(3, S.btn('Export logs'), grow=True)),
-       T('Log folder: /data/user/0/org.appdevforall.shareyourapps.server/files/logs', 12, color=S.MUTED))),
+       T('Log folder: /data/user/0/dev.mutwakil.androidide.shareyourapps.server/files/logs', 12, color=S.MUTED))),
     [(1, 'How large each log file grows; 0 turns logging off.'), (2, 'Read the logs, newest first.'), (3, 'Send the log files off the phone.')],
     'In Manage server, capture the Logs panel.')
 def tip(expanded):

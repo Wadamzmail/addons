@@ -4,7 +4,7 @@ Share Your Apps: share the apps you build, with people nearby.
 
 2
 00:00:05,240 --> 00:00:07,553
-Publish your apps, right from Code On The Go.
+Publish your apps, right from AndroidIDE-Dev.
 
 3
 00:00:08,850 --> 00:00:13,264

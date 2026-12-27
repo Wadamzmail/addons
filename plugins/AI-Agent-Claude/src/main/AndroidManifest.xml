@@ -11,7 +11,7 @@
         <!-- Plugin metadata -->
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.codeonthego.plugins.aiagentclaude" />
+            android:value="dev.mutwakil.androidide.plugins.aiagentclaude" />
 
         <meta-data
             android:name="plugin.name"
@@ -21,7 +21,7 @@
             android:name="plugin.version"
             android:value="${pluginVersion}" />
 
-        <!-- Build provenance (ADFA-5256): the commit and commit-date this .cgp was
+        <!-- Build provenance (ADFA-5256): the commit and commit-date this .aip was
              built from. Both placeholders are always supplied by the plugin builder. -->
         <meta-data
             android:name="plugin.vcs_revision"
@@ -58,7 +58,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.codeonthego.plugins.aiagentclaude.plugin.ClaudePlugin" />
+            android:value="dev.mutwakil.androidide.plugins.aiagentclaude.plugin.ClaudePlugin" />
 
         <meta-data
             android:name="plugin.icon_day"

@@ -1,17 +1,17 @@
-# CotGX NDK: On-Device C++ Compiler for Code on the Go
+# CotGX NDK: On-Device C++ Compiler for AndroidIDE-Dev
 
 `CotGX NDK` is a native C++ build environment that runs on the device. It installs an Android
 NDK, discovers the Clang toolchain and sysroot, provisions missing Android platform libraries,
 configures the active project's `app/src/main/cpp` with CMake, compiles for `arm64-v8a`, and
 writes the resulting `.so` into `app/src/main/jniLibs/arm64-v8a`.
 
-The plugin surfaces as a **"COTG C++ Engine"** sidebar item and a **"C++ Compiler"** editor tab
+The plugin surfaces as a **"AndroidIDE-Dev C++ Engine"** sidebar item and a **"C++ Compiler"** editor tab
 that hosts a build console.
 
 ## Features
 
 ### Core plugin capabilities
-- **Sidebar navigation**: `NavigationItem` ("COTG C++ Engine") in the `plugins` group
+- **Sidebar navigation**: `NavigationItem` ("AndroidIDE-Dev C++ Engine") in the `plugins` group
 - **Main editor tab**: `EditorTabItem` ("C++ Compiler") hosting the compiler console
 - **Themed UI**: fragment inflated through `PluginFragmentHelper.getPluginInflater`
 - **Service integration**: environment and project services, plus native `sh` commands
@@ -46,7 +46,7 @@ CotGX-NDK/
 ├── cotgx-ndk.html                  # Full plugin documentation
 ├── src/main/
 │   ├── AndroidManifest.xml         # Plugin metadata, permissions, icons
-│   ├── kotlin/com/cotg/cotgndk/
+│   ├── kotlin/dev/mutwakil/androidide/cotgndk/
 │   │   ├── cotgndk.kt              # Main plugin class (sidebar and tab contributions)
 │   │   └── fragments/
 │   │       └── cotgndkFragment.kt  # Compiler console and build engine
@@ -61,11 +61,11 @@ CotGX-NDK/
 ```
 
 ### Plugin metadata (AndroidManifest.xml)
-- **plugin.id**: `com.cotg.cotgndk`
+- **plugin.id**: `dev.mutwakil.androidide.cotgndk`
 - **plugin.name**: `CotGX NDK`
 - **plugin.description**: Advanced C++ Compiler and NDK Installer
 - **plugin.author**: Aman Khan
-- **plugin.main_class**: `com.cotg.cotgndk.cotgndk`
+- **plugin.main_class**: `dev.mutwakil.androidide.cotgndk.cotgndk`
 - **plugin.permissions**: `filesystem.read`, `filesystem.write`, `project.structure`,
   `system.commands`, `ide.environment.write`
 - **plugin.icon_day / plugin.icon_night**: `assets/icon_day.png` / `assets/icon_night.png`
@@ -94,13 +94,13 @@ From the root of the source archive (`gradlew` and `libs/` sit beside this file 
 ```
 
 ### Build output
-- Release: `build/plugin/cotgx-ndk.cgp`
-- Debug: `build/plugin/cotgx-ndk-debug.cgp`
+- Release: `build/plugin/cotgx-ndk.aip`
+- Debug: `build/plugin/cotgx-ndk-debug.aip`
 
 ### Installation
-1. Import the `.cgp` file through Code on the Go's plugin manager.
-2. The IDE discovers `com.cotg.cotgndk.cotgndk` from the manifest metadata and loads it.
-3. Open **COTG C++ Engine** from the sidebar, or the **C++ Compiler** tab.
+1. Import the `.aip` file through AndroidIDE-Dev's plugin manager.
+2. The IDE discovers `dev.mutwakil.androidide.cotgndk.cotgndk` from the manifest metadata and loads it.
+3. Open **AndroidIDE-Dev C++ Engine** from the sidebar, or the **C++ Compiler** tab.
 
 ## Usage
 
@@ -112,7 +112,7 @@ From the root of the source archive (`gradlew` and `libs/` sit beside this file 
 5. Tap **Compile**. The built `.so` is written to `app/src/main/jniLibs/arm64-v8a/`.
 
 ## Dependencies
-- `plugin-api`: Code on the Go Plugin API (`compileOnly`, shared `../../libs/plugin-api.jar`)
+- `plugin-api`: AndroidIDE-Dev Plugin API (`compileOnly`, shared `../../libs/plugin-api.jar`)
 - `androidx.fragment`, `androidx.appcompat`, `material`: UI
 - `kotlinx-coroutines-core` / `-android`: background build pipeline
 
@@ -125,4 +125,4 @@ From the root of the source archive (`gradlew` and `libs/` sit beside this file 
 ## License
 
 Provided as-is for educational and development purposes. Use it as a foundation for your own
-Code on the Go plugins.
+AndroidIDE-Dev plugins.

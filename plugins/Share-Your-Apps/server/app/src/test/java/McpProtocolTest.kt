@@ -1,10 +1,10 @@
 package mcptest
 
-import org.appdevforall.shareyourapps.server.McpHttp
-import org.appdevforall.shareyourapps.server.McpProtocol
-import org.appdevforall.shareyourapps.server.McpTool
-import org.appdevforall.shareyourapps.server.McpToolError
-import org.appdevforall.shareyourapps.server.McpTools
+import dev.mutwakil.androidide.shareyourapps.server.McpHttp
+import dev.mutwakil.androidide.shareyourapps.server.McpProtocol
+import dev.mutwakil.androidide.shareyourapps.server.McpTool
+import dev.mutwakil.androidide.shareyourapps.server.McpToolError
+import dev.mutwakil.androidide.shareyourapps.server.McpTools
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.After
@@ -211,7 +211,7 @@ class McpProtocolTest {
 
     // ---------------------------------------------------------------- step 3: share and server tools
 
-    private val share = org.appdevforall.shareyourapps.server.ShareControl
+    private val share = dev.mutwakil.androidide.shareyourapps.server.ShareControl
 
     @Test fun shareStateBecomesOneWord() {
         assertEquals("waiting_for_phone", share.stateWord("OPEN", 0, false))
@@ -231,7 +231,7 @@ class McpProtocolTest {
 
     /** The rule MCP control rests on: ShareControl may open, poll and close a share, and never allow or deny one. */
     @Test fun shareControlCanNeverAllowOrDeny() {
-        val ipc = org.appdevforall.shareyourapps.server.Ipc
+        val ipc = dev.mutwakil.androidide.shareyourapps.server.Ipc
         val field = share.javaClass.getDeclaredField("ALLOWED_MESSAGES").apply { isAccessible = true }
         val allowed = field.get(null) as Set<*>
         assertEquals(setOf(ipc.MSG_SHARE_OPEN, ipc.MSG_SHARE_POLL, ipc.MSG_SHARE_CLOSE), allowed)

@@ -10,7 +10,7 @@
         <!-- Plugin metadata -->
         <meta-data
             android:name="plugin.id"
-            android:value="dev.omar.plugin.iconsrepo" />
+            android:value="dev.mutwakil.androidide.iconsrepo" />
 
         <meta-data
             android:name="plugin.name"
@@ -29,7 +29,7 @@
 
         <meta-data
             android:name="plugin.description"
-            android:value="A plugin to help add drawable icons to your Android project on the `CodeOnTheGo` IDE." />
+            android:value="A plugin to help add drawable icons to your Android project on the `AndroidIDE-Dev` IDE." />
 
         <meta-data
             android:name="plugin.author"
@@ -50,7 +50,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="dev.omar.plugin.iconsrepo.Main" />
+            android:value="dev.mutwakil.androidide.iconsrepo.Main" />
 
         <meta-data
             android:name="plugin.sidebar_items"

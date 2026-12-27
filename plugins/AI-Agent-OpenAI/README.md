@@ -1,6 +1,6 @@
-# AI Agent OpenAI plugin for CodeOnTheGo
+# AI Agent OpenAI plugin for AndroidIDE-Dev
 
-OpenAI-compatible inference for CodeOnTheGo's AI plugins. Registers itself as the
+OpenAI-compatible inference for AndroidIDE-Dev's AI plugins. Registers itself as the
 `openai` backend with [`ai-core`](../AI-Core/)'s `LlmInferenceService`, which is
 what `ai-core`'s Agent chat, `Code-Suggestions`, `Speech-to-Text`
 and `Vector-Search` actually talk to.
@@ -32,7 +32,7 @@ Prerequisites: Android SDK (API 33+), JDK 21. Create `local.properties` with
 
 ```bash
 cd plugins/AI-Agent-OpenAI
-../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-openai.cgp
+../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-openai.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ../../gradlew testDebugUnitTest       # the JVM unit tests
 ```
@@ -116,8 +116,8 @@ one.
 
 Install **`ai-core` as well** — without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
-ai-core activate. Copy `build/plugin/ai-agent-openai.cgp` to the device, install
-via CodeOnTheGo's Plugin Manager, then restart the IDE.
+ai-core activate. Copy `build/plugin/ai-agent-openai.aip` to the device, install
+via AndroidIDE-Dev's Plugin Manager, then restart the IDE.
 
 ## Native function calling
 
@@ -182,13 +182,13 @@ the prompt for requests that open and close every section and logs any failure, 
 
 The engine and the YAML plumbing (`PromptTemplateEngine`, `PromptConfigLoader`,
 `PromptConfigStore`, `PromptConfigObject`, ...) are the IDE's, in `plugin-api.jar`'s
-`org.appdevforall.codeonthego.plugins.ai.prompt`, shared with ai-core and the other backends.
+`dev.mutwakil.androidide.plugins.ai.prompt`, shared with ai-core and the other backends.
 Only `OpenAiPromptConfig`, its mapping in `OpenAiPromptConfigParser`, and `sharedPromptConfig` are this plugin's own.
 
 ## Key classes
 
 Every source file sits in a package named for its layer; nothing is loose at the
-root of `org/appdevforall/codeonthego/plugins/aiagentopenai/`.
+root of `dev/mutwakil/androidide/plugins/aiagentopenai/`.
 
 - `plugin/OpenAiPlugin.kt` — plugin entry point; registers the backend with ai-core
 - `backend/OpenAiBackend.kt` — SSE streaming, native tool calling and the model catalog
@@ -216,4 +216,4 @@ are covered by 245 JVM tests.
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / CodeOnTheGo.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.

@@ -2,7 +2,7 @@
 
 ## Summary
 
-A daily job that checks the published Code on the Go add-ons catalog and posts to the `#documentation` Slack channel when add-ons are added to or removed from it.
+A daily job that checks the published AndroidIDE-Dev add-ons catalog and posts to the `#documentation` Slack channel when add-ons are added to or removed from it.
 
 ## Background
 
@@ -39,7 +39,7 @@ Only these fields of each record are used:
 
 | Field | Use |
 | --- | --- |
-| `addonId` | Unique identity of an add-on (e.g. `org.appdevforall.rainbowbrackets`) |
+| `addonId` | Unique identity of an add-on (e.g. `dev.mutwakil.androidide.rainbowbrackets`) |
 | `name` | Display name in the Slack message |
 | `type` | `plugin` or `template`, shown in the Slack message |
 

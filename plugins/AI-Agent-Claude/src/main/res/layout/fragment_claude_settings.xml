@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Material fields and buttons throughout, on the shared house spacing scale: QA reported the pane
-  did not look like part of Code on the Go, which was the bare framework widgets — unstyled grey
+  did not look like part of AndroidIDE-Dev, which was the bare framework widgets — unstyled grey
   button slabs and underlined EditTexts. The root android:theme is what guarantees the plugin's
   own button/input styles win over whatever theme the host builds the inflation Context from.
 -->

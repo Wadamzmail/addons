@@ -90,8 +90,8 @@
 
 <header>
   <h1>NDK Installer Plugin</h1>
-  <p class="subtitle">Bundled NDK and CMake installer with NDK Activity project template for Code on the Go</p>
-  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>org.appdevforall.ndkinstaller</code></div>
+  <p class="subtitle">Bundled NDK and CMake installer with NDK Activity project template for AndroidIDE-Dev</p>
+  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>dev.mutwakil.androidide.ndkinstaller</code></div>
 </header>
 
 <nav>
@@ -110,7 +110,7 @@
 <section id="overview">
   <h2>1. Executive Overview</h2>
   <p>
-    NDK Installer is a Code on the Go plugin that automatically installs a
+    NDK Installer is an AndroidIDE-Dev plugin that automatically installs a
     bundled Android NDK (Native Development Kit) and CMake into the IDE's Android SDK directory when
     activated, and cleanly removes them when deactivated. Alongside the binary
     installation, it registers an "NDK Activity" project template that
@@ -243,7 +243,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
         <li>src/main/
           <ul>
             <li>AndroidManifest.xml</li>
-            <li>kotlin/org/appdevforall/ndkinstaller/
+            <li>kotlin/dev/mutwakil/androidide/ndkinstaller/
               <ul>
                 <li><strong>NdkInstallerPlugin.kt</strong> &mdash; plugin entry point, lifecycle, NDK install/removal</li>
               </ul>
@@ -329,7 +329,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
         |
         +--&gt; IdeFileService.delete(ndk/)
         +--&gt; IdeFileService.delete(cmake/)
-        +--&gt; IdeTemplateService.unregisterTemplate("NDK.cgt")</div>
+        +--&gt; IdeTemplateService.unregisterTemplate("NDK.ait")</div>
 
   <h3>NDK installation</h3>
   <pre><code>private fun installNdk() {
@@ -409,7 +409,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
   <h3>Build configuration</h3>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
-    <tr><td>Gradle plugin</td><td><code>org.appdevforall.codeonthego.plugins.build</code></td></tr>
+    <tr><td>Gradle plugin</td><td><code>dev.mutwakil.androidide.plugins.build</code></td></tr>
     <tr><td>Plugin name</td><td><code>ndk-installer</code></td></tr>
     <tr><td>Compile / Target SDK</td><td>34</td></tr>
     <tr><td>Min SDK</td><td>26</td></tr>
@@ -418,7 +418,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
     <tr><td>Plugin API</td><td><code>compileOnly</code> via <code>libs/plugin-api.jar</code></td></tr>
     <tr><td>Coroutines</td><td><code>kotlinx-coroutines-core:1.9.0</code></td></tr>
     <tr><td>No-compress</td><td><code>.xz</code> files (preserves archive integrity)</td></tr>
-    <tr><td>Output format</td><td><code>.cgp</code> package</td></tr>
+    <tr><td>Output format</td><td><code>.aip</code> package</td></tr>
   </table>
 
   <h3>Generated project configuration</h3>
@@ -451,7 +451,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
     manifest declares the entry point:
   </p>
   <pre><code>&lt;meta-data android:name="plugin.main_class"
-           android:value="org.appdevforall.ndkinstaller.NdkInstallerPlugin" /&gt;</code></pre>
+           android:value="dev.mutwakil.androidide.ndkinstaller.NdkInstallerPlugin" /&gt;</code></pre>
   <p>
     <code>initialize()</code> stores the <code>PluginContext</code> and obtains
     <code>IdeTemplateService</code>. <code>activate()</code> launches the
@@ -488,7 +488,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
   <h3>4.5 Template registration (<code>IdeTemplateService</code>)</h3>
   <p>
     The plugin uses the template service's builder API to assemble and register
-    a <code>.cgt</code> template package. The builder supports:
+    a <code>.ait</code> template package. The builder supports:
   </p>
   <ul>
     <li><code>description()</code> &mdash; sets the template description</li>
@@ -497,11 +497,11 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
     <li><code>thumbnailFromAssets()</code> &mdash; sets the template thumbnail</li>
     <li><code>addStaticFromAssets()</code> &mdash; registers template files from
         bundled assets</li>
-    <li><code>build()</code> &mdash; produces the <code>.cgt</code> package</li>
+    <li><code>build()</code> &mdash; produces the <code>.ait</code> package</li>
   </ul>
   <p>
     On deactivation, the template is unregistered via
-    <code>unregisterTemplate("NDK.cgt")</code>.
+    <code>unregisterTemplate("NDK.ait")</code>.
   </p>
 
   <h3>4.6 Services consumed</h3>
@@ -546,7 +546,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
 
   <h3>Integration summary</h3>
   <div class="diagram">
-                    Code on the Go IDE Host
+                    AndroidIDE-Dev IDE Host
   +------------------------------------------------------+
   |                                                      |
   |  IdeEnvironmentService -- getAndroidHomeDirectory()  |
@@ -593,7 +593,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
   <h3>Building</h3>
   <pre><code>./gradlew :NDK-Installer:assemblePluginDebug</code></pre>
   <p>
-    This produces a <code>.cgp</code> plugin package under
+    This produces a <code>.aip</code> plugin package under
     <code>plugins/NDK-Installer/build/outputs/</code>. The build configuration
     sets <code>noCompress += listOf("xz")</code> to prevent the Android asset
     system from re-compressing the archive.
@@ -601,8 +601,8 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
 
   <h3>Installation</h3>
   <ol>
-    <li>Open Code on the Go's plugin manager.</li>
-    <li>Import the <code>.cgp</code> file.</li>
+    <li>Open AndroidIDE-Dev's plugin manager.</li>
+    <li>Import the <code>.aip</code> file.</li>
     <li>The IDE discovers <code>NdkInstallerPlugin</code> via the manifest
         metadata and activates it automatically.</li>
     <li>The NDK and CMake binaries are extracted in the background &mdash;
@@ -611,7 +611,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
 
   <h3>Creating an NDK project</h3>
   <ol>
-    <li>Open the new-project wizard in Code on the Go.</li>
+    <li>Open the new-project wizard in AndroidIDE-Dev.</li>
     <li>Select the "NDK Activity" template.</li>
     <li>Enter the app name, package name, and save location.</li>
     <li>Optionally choose the language (Java or Kotlin) and minimum SDK.</li>
@@ -667,7 +667,7 @@ Java_${{ PACKAGE_NAME | replace({".": "_"}) }}_MainActivity_stringFromJNI(
 </section>
 
 <footer>
-  NDK Installer Plugin Documentation &middot; Version 1.0.0 &middot; org.appdevforall.ndkinstaller
+  NDK Installer Plugin Documentation &middot; Version 1.0.0 &middot; dev.mutwakil.androidide.ndkinstaller
 </footer>
 
 </body>

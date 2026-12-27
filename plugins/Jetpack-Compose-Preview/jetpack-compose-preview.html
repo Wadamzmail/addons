@@ -91,7 +91,7 @@
 <header>
   <h1>Jetpack Compose Preview</h1>
   <p class="subtitle">Render Jetpack Compose <code>@Preview</code> functions on-device, without building and running the whole app</p>
-  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>org.appdevforall.composepreview</code></div>
+  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>dev.mutwakil.androidide.composepreview</code></div>
 </header>
 
 <nav>
@@ -111,7 +111,7 @@
 <section id="overview">
   <h2>1. Executive Overview</h2>
   <p>
-    Compose Preview is a Code on the Go plugin that renders Jetpack Compose
+    Compose Preview is an AndroidIDE-Dev plugin that renders Jetpack Compose
     <code>@Preview</code> functions directly on the device. Open a Kotlin file
     that contains previews, tap the <strong>Compose preview</strong> action in the
     editor toolbar, and the plugin draws your composables on a screen-sized
@@ -219,7 +219,7 @@ fun GreetingDarkPreview() {
           <ul>
             <li>AndroidManifest.xml (plugin id, main class, icons, permissions)</li>
             <li>assets/ (<code>icon_day.png</code>, <code>icon_night.png</code>; <code>compose/compose-jars.zip</code> toolchain; <code>docs/</code>)</li>
-            <li>kotlin/org/appdevforall/composepreview/
+            <li>kotlin/dev/mutwakil/androidide/composepreview/
               <ul>
                 <li><strong>ComposePreviewPlugin.kt</strong>: entry point; toolbar action, hide rule, tooltip + docs</li>
                 <li><strong>ComposePreviewFragment.kt</strong>: the preview screen (all / single modes, selector, configuration)</li>
@@ -279,13 +279,13 @@ fun GreetingDarkPreview() {
   <h3>Build configuration</h3>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
-    <tr><td>Gradle plugin</td><td><code>org.appdevforall.codeonthego.plugins.build</code></td></tr>
+    <tr><td>Gradle plugin</td><td><code>dev.mutwakil.androidide.plugins.build</code></td></tr>
     <tr><td>Compile / Target SDK</td><td>34</td></tr>
     <tr><td>Min SDK</td><td>26</td></tr>
     <tr><td>Java / Kotlin target</td><td>17</td></tr>
     <tr><td>Compose</td><td>Enabled; bundled (compose-bom) so the host need not ship it</td></tr>
     <tr><td>Plugin API</td><td><code>compileOnly</code> via <code>../../libs/plugin-api.jar</code></td></tr>
-    <tr><td>Output format</td><td><code>.cgp</code> package</td></tr>
+    <tr><td>Output format</td><td><code>.aip</code> package</td></tr>
   </table>
 </section>
 
@@ -363,12 +363,12 @@ fun GreetingDarkPreview() {
   <pre><code>cd plugins/Jetpack-Compose-Preview
 ./gradlew clean assemblePluginDebug   # or assemblePlugin for release</code></pre>
   <p>
-    Produces <code>plugins/Jetpack-Compose-Preview/build/plugin/jetpack-compose-preview-debug.cgp</code>,
-    the bundle you sideload into Code on the Go.
+    Produces <code>plugins/Jetpack-Compose-Preview/build/plugin/jetpack-compose-preview-debug.aip</code>,
+    the bundle you sideload into AndroidIDE-Dev.
   </p>
   <div class="callout">
     <strong>Always <code>clean</code> first.</strong> The plugin builder copies the
-    built APK to the <code>.cgp</code> and then deletes the source APK, so an
+    built APK to the <code>.aip</code> and then deletes the source APK, so an
     incremental build can pick up an empty artifact. A correct build is tens of MB
     (it carries the bundled Compose toolchain).
   </div>
@@ -376,7 +376,7 @@ fun GreetingDarkPreview() {
   <h3>Installation</h3>
   <ol>
     <li>Open <em>Preferences &rarr; Plugin Manager &rarr; +</em>.</li>
-    <li>Select the <code>jetpack-compose-preview-debug.cgp</code> file.</li>
+    <li>Select the <code>jetpack-compose-preview-debug.aip</code> file.</li>
     <li>The IDE discovers <code>ComposePreviewPlugin</code> via manifest metadata and activates it.</li>
   </ol>
 
@@ -416,7 +416,7 @@ fun GreetingDarkPreview() {
 <section id="license">
   <h2>7. Attribution &amp; License</h2>
   <p>
-    Compose Preview is an open-source example plugin for Code on the Go. Its source
+    Compose Preview is an open-source example plugin for AndroidIDE-Dev. Its source
     is licensed per the surrounding <code>plugin-examples</code> repository (see
     <code>LICENSE</code> at the repo root).
   </p>
@@ -429,7 +429,7 @@ fun GreetingDarkPreview() {
 </section>
 
 <footer>
-  Compose Preview Plugin Documentation &middot; Version 1.0.0 &middot; org.appdevforall.composepreview
+  Compose Preview Plugin Documentation &middot; Version 1.0.0 &middot; dev.mutwakil.androidide.composepreview
 </footer>
 
 </body>

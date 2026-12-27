@@ -9,7 +9,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -175,15 +175,15 @@ downloadPythonBundle.configure {
 }
 
 android {
-    namespace = "com.appdevforall.python.plugin"
+    namespace = "dev.mutwakil.androidide.python.plugin"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.appdevforall.python.plugin"
+        applicationId = "dev.mutwakil.androidide.python.plugin"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "2.2.1"
+        versionCode = 9
+        versionName = "3.0.0"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")

@@ -1,5 +1,5 @@
 name: "${{APP_NAME | lower | replace({" ": "_", "-": "_"})}}"
-description: Flutter Riverpod project created from the Flutter Starter Kit for Code on the Go
+description: Flutter Riverpod project created from the Flutter Starter Kit for AndroidIDE-Dev
 publish_to: 'none'
 version: 1.0.0+1
 

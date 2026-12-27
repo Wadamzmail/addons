@@ -80,7 +80,7 @@ fi
 "$PY" - "$STEP" "$BK" "$SUMS" <<'PYEOF'
 import hashlib, os, shutil, sys
 step, bk, sums_path = sys.argv[1], sys.argv[2], sys.argv[3]
-SRC = "app/src/main/java/org/appdevforall/shareyourapps/server/"
+SRC = "app/src/main/java/dev/mutwakil/androidide/shareyourapps/server/"
 P = []
 def patch(f, what, old, new): P.append((SRC + f, what, old, new))
 

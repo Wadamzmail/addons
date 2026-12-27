@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context="com.appdevforall.sketchtoui.plugin.fragments.SketchToUiFragment">
+    tools:context="dev.mutwakil.androidide.sketchtoui.plugin.fragments.SketchToUiFragment">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
@@ -21,14 +21,14 @@
         android:layout_margin="8dp"
         android:layout_weight="1">
 
-        <org.appdevforall.codeonthego.computervision.ui.ZoomableImageView
+        <dev.mutwakil.androidide.computervision.ui.ZoomableImageView
             android:id="@+id/imageView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@android:color/darker_gray"
             android:contentDescription="@string/image_placeholder_desc" />
 
-        <org.appdevforall.codeonthego.computervision.ui.GuidelinesView
+        <dev.mutwakil.androidide.computervision.ui.GuidelinesView
             android:id="@+id/guidelinesView"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />

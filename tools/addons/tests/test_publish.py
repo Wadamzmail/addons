@@ -12,10 +12,10 @@ class FakeClient:
 
 
 def test_headers_for_a_download():
-    head = publish.headers_for("dl/keystore-generator.cgp")
+    head = publish.headers_for("dl/keystore-generator.aip")
     assert head["ContentType"] == "application/octet-stream"
     assert head["CacheControl"] == "public, max-age=60"
-    assert head["ContentDisposition"] == 'attachment; filename="keystore-generator.cgp"'
+    assert head["ContentDisposition"] == 'attachment; filename="keystore-generator.aip"'
 
 
 def test_headers_for_a_page():
@@ -36,16 +36,16 @@ def test_the_catalogs_go_last(tmp_path):
     Every published major is written, and all of them after the objects they
     reference, so a reader mid-publish never sees an entry without its download.
     """
-    one = tmp_path / "a.cgp"
+    one = tmp_path / "a.aip"
     one.write_bytes(b"a")
     v1 = tmp_path / "catalog.v1.json"
     v1.write_bytes(b"{}")
     v2 = tmp_path / "catalog.json"
     v2.write_bytes(b"{}")
     client = FakeClient()
-    publish.publish(client, "addons", [("dl/a.cgp", one)],
+    publish.publish(client, "addons", [("dl/a.aip", one)],
                     [("v1/catalog.json", v1), ("v2/catalog.json", v2)])
-    assert client.order == ["dl/a.cgp", "v1/catalog.json", "v2/catalog.json"]
+    assert client.order == ["dl/a.aip", "v1/catalog.json", "v2/catalog.json"]
 
 
 def test_bucket_comes_from_the_environment(monkeypatch):
@@ -86,7 +86,7 @@ def test_assets_stay_immutable_under_a_staging_prefix():
 
 
 def test_a_download_under_a_prefix_is_still_an_attachment():
-    head = publish.headers_for("staging/1234/dl/voice-alerts.cgp")
+    head = publish.headers_for("staging/1234/dl/voice-alerts.aip")
     assert head["CacheControl"] == "public, max-age=60"
     assert head["ContentDisposition"].startswith("attachment")
 
@@ -104,7 +104,7 @@ def _repo(tmp_path, names):
     for n in names:
         d = tmp_path / "plugins" / n
         (d / "src" / "main" / "assets").mkdir(parents=True)
-        (d / "build.gradle.kts").write_text("org.appdevforall.codeonthego.plugins.build")
+        (d / "build.gradle.kts").write_text("dev.mutwakil.androidide.plugins.build")
     return tmp_path
 
 
@@ -136,7 +136,7 @@ def test_publish_emits_every_expected_key(tmp_path, monkeypatch):
 
     addon = tmp_path / "plugins" / "Demo-Addon"
     (addon / "src" / "main" / "assets").mkdir(parents=True)
-    (addon / "build.gradle.kts").write_text("org.appdevforall.codeonthego.plugins.build")
+    (addon / "build.gradle.kts").write_text("dev.mutwakil.androidide.plugins.build")
     for icon in ("icon_day.png", "icon_night.png"):
         (addon / "src" / "main" / "assets" / icon).write_bytes(b"png")
     (addon / "demo-addon.html").write_text(
@@ -158,7 +158,7 @@ def test_publish_emits_every_expected_key(tmp_path, monkeypatch):
     dist.mkdir()
     (dist / "catalog.json").write_text("{}")
     (dist / "catalog.v1.json").write_text("{}")
-    (dist / "demo-addon.cgp").write_bytes(b"cgp")
+    (dist / "demo-addon.aip").write_bytes(b"aip")
     (dist / "demo-addon-src.tar.gz").write_bytes(b"tar")
 
     client = FakeClient()
@@ -171,7 +171,7 @@ def test_publish_emits_every_expected_key(tmp_path, monkeypatch):
                      "staging/7/p/demo-addon.html",
                      "staging/7/p/demo-addon.png",
                      "staging/7/p/demo-addon-night.png",
-                     "staging/7/dl/demo-addon.cgp",
+                     "staging/7/dl/demo-addon.aip",
                      "staging/7/src/demo-addon-src.tar.gz",
                      "staging/7/v1/catalog.schema.json",
                      "staging/7/v2/catalog.schema.json",

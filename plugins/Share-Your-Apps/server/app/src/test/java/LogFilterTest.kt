@@ -1,6 +1,6 @@
 package logtest
-import org.appdevforall.shareyourapps.server.LogFilter
-import org.appdevforall.shareyourapps.server.LogFilter.Kind
+import dev.mutwakil.androidide.shareyourapps.server.LogFilter
+import dev.mutwakil.androidide.shareyourapps.server.LogFilter.Kind
 
 var failures = 0
 val failedNames = mutableListOf<String>()

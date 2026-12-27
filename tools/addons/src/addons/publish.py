@@ -14,11 +14,11 @@ CONTENT_TYPES = {
     ".js": "text/javascript",
     ".png": "image/png",
     ".svg": "image/svg+xml",
-    ".cgp": "application/octet-stream",
-    ".cgt": "application/octet-stream",
+    ".aip": "application/octet-stream",
+    ".ait": "application/octet-stream",
     ".gz": "application/gzip",
 }
-ATTACHMENTS = {".cgp", ".cgt", ".gz"}
+ATTACHMENTS = {".aip", ".ait", ".gz"}
 
 
 def hashed_name(path: Path) -> str:

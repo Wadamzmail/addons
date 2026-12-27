@@ -8,7 +8,7 @@
         <!-- Plugin metadata -->
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.voicealerts" />
+            android:value="dev.mutwakil.androidide.voicealerts" />
 
         <meta-data
             android:name="plugin.name"
@@ -47,7 +47,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.voicealerts.VoiceAlertsPlugin" />
+            android:value="dev.mutwakil.androidide.voicealerts.VoiceAlertsPlugin" />
 
         <!-- Plugin Manager icons (day/night). Required for debug installs. -->
         <meta-data

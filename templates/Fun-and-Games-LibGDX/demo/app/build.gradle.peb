@@ -7,7 +7,7 @@ configurations {
 }
 
 // libGDX 1.13.x needs androidx.core at runtime. Pin its tree to versions that
-// Code On The Go's offline Maven repository carries (the same ones its built-in
+// AndroidIDE-Dev's offline Maven repository carries (the same ones its built-in
 // AndroidX templates use); the newer androidx.core libGDX asks for pulls in
 // modules (profileinstaller, collection 1.0.0, ...) that the repository lacks.
 configurations.configureEach {

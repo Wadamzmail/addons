@@ -165,7 +165,7 @@ built_in_tools:
         Lowest level to include: verbose, debug, info, warning or error. Defaults to all levels.
       filter: Case-insensitive text a line must contain, matched against its tag and message.
   read_ide_logs:
-    description: Read the IDE Logs of Code on the Go and its plugins, from the newest error
+    description: Read the IDE Logs of AndroidIDE-Dev and its plugins, from the newest error
     arguments:
       min_level: >-
         Lowest level to include: verbose, debug, info, warning or error. Defaults to all levels.

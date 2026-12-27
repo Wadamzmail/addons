@@ -1,10 +1,10 @@
 package pubtest
 
-import org.appdevforall.shareyourapps.*
-import org.appdevforall.shareyourapps.server.Auth
-import org.appdevforall.shareyourapps.server.Compressor
-import org.appdevforall.shareyourapps.server.HttpServer
-import org.appdevforall.shareyourapps.server.StoreLog
+import dev.mutwakil.androidide.shareyourapps.*
+import dev.mutwakil.androidide.shareyourapps.server.Auth
+import dev.mutwakil.androidide.shareyourapps.server.Compressor
+import dev.mutwakil.androidide.shareyourapps.server.HttpServer
+import dev.mutwakil.androidide.shareyourapps.server.StoreLog
 import java.io.File
 import java.net.InetAddress
 import java.nio.file.Files
@@ -161,7 +161,7 @@ fun runChecks(): List<String> {
     check("zip doesn't follow symlinks", "link.txt" !in names)
     check("zip drops .kotlin, .externalNativeBuild, captures", names.none { it.startsWith(".kotlin/") || it.startsWith(".externalNativeBuild/") || it.startsWith("captures/") })
     check("zip drops *.hprof, .DS_Store, Thumbs.db", names.none { it.endsWith(".hprof") || it.endsWith(".DS_Store") || it.endsWith("Thumbs.db") })
-    check("zip drops CodeOnTheGo's .cg folder", names.none { it.startsWith(".cg/") })
+    check("zip drops AndroidIDE-Dev's .cg folder", names.none { it.startsWith(".cg/") })
     check("zip drops release.properties at any depth (signing passwords)", names.none { it.endsWith("release.properties") })
     check("zip drops *.p12 and *.pfx keystores", names.none { it.endsWith(".p12") || it.endsWith(".pfx") })
     check("zip skips the named pipe and the socket (and the publish didn't hang)", "pipe" !in names && "app/ipc.sock" !in names)

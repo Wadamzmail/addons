@@ -1,6 +1,6 @@
 package templatesync
 
-import org.appdevforall.shareyourapps.Templates
+import dev.mutwakil.androidide.shareyourapps.Templates
 import java.io.File
 
 /**

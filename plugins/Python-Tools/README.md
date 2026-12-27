@@ -1,8 +1,8 @@
 # Python Tools
 
-A Python + Flask plugin for Code on the Go
+A Python + Flask plugin for AndroidIDE-Dev
 
-This plugin shows how to add languages and projects to Code on the Go. It contains a version of Python and Flask.
+This plugin shows how to add languages and projects to AndroidIDE-Dev. It contains a version of Python and Flask.
 
 ## What it adds
 
@@ -13,11 +13,11 @@ Two Python project templates:
 
 It also installs Python on-device the first time it is needed, and provides built-in run, install-dependencies, and test actions for Python projects.
 
-`.py` files get syntax highlighting from a bundled tree-sitter Python grammar, and code completion, diagnostics (pyflakes), and formatting (yapf) from `pylsp`, which runs on the device. Both are contributed through the plugin API's `LanguageExtension`, and Run app and Run current file use its Terminal service, so the plugin needs Code on the Go 26.51 or later.
+`.py` files get syntax highlighting from a bundled tree-sitter Python grammar, and code completion, diagnostics (pyflakes), and formatting (yapf) from `pylsp`, which runs on the device. Both are contributed through the plugin API's `LanguageExtension`, and Run app and Run current file use its Terminal service, so the plugin needs AndroidIDE-Dev 26.51 or later.
 
 ## Offline bundle
 
-Python isn't in Code on the Go's release bootstrap. On first launch the plugin installs `python` and `python-pip` with apt from packages.appdevforall.org (about 100 MB to download, so it needs an internet connection once; about 750 MB of free space while it installs, about 650 MB of it kept afterwards, most of it the `clang` toolchain that `python-pip` depends on). If only pip is missing, the plugin installs just `python-pip`, reinstalling it when dpkg already lists it. It first simulates the install, and if that would install, upgrade or remove `python` or `python3*` it does nothing and says so once per launch, because a new Python version drops your installed packages. That case needs the student or a teacher to act: update Python from the Terminal. It also covers `libpython*`. If Python is installed but its files are damaged, the plugin reinstalls it; offline, nothing changes and the message says it needs internet. If the check for Python gets no answer (for example it times out), the plugin installs nothing and says so. The install repairs broken packages without removing any, and a source that fails to update (a mirror that is down, or a repository you added) does not stop it. A failure message names apt's own error. The bundled packages below are installed only after Python works; if you repair Python yourself, they are installed the next time the toolbar of an open Python project refreshes. The plugin bundles what used to need a network connection after that:
+Python isn't in AndroidIDE-Dev's release bootstrap. On first launch the plugin installs `python` and `python-pip` with apt from packages.appdevforall.org (about 100 MB to download, so it needs an internet connection once; about 750 MB of free space while it installs, about 650 MB of it kept afterwards, most of it the `clang` toolchain that `python-pip` depends on). If only pip is missing, the plugin installs just `python-pip`, reinstalling it when dpkg already lists it. It first simulates the install, and if that would install, upgrade or remove `python` or `python3*` it does nothing and says so once per launch, because a new Python version drops your installed packages. That case needs the student or a teacher to act: update Python from the Terminal. It also covers `libpython*`. If Python is installed but its files are damaged, the plugin reinstalls it; offline, nothing changes and the message says it needs internet. If the check for Python gets no answer (for example it times out), the plugin installs nothing and says so. The install repairs broken packages without removing any, and a source that fails to update (a mirror that is down, or a repository you added) does not stop it. A failure message names apt's own error. The bundled packages below are installed only after Python works; if you repair Python yourself, they are installed the next time the toolbar of an open Python project refreshes. The plugin bundles what used to need a network connection after that:
 
 - **Wheelhouse** - python-lsp-server with pyflakes and yapf, Flask, gunicorn, and everything they depend on. On first use the plugin installs them with `pip install --no-index` from the bundled files. `ujson` and `markupsafe` have no Android wheels, so they ship as source and are compiled on the device by the `clang` that `python-pip` brings (with `setuptools`, `setuptools-scm`, and `wheel` bundled for the build).
 - **Project requirements** are installed automatically when a Python project opens, looking in the wheelhouse first, so the Flask template (Flask and gunicorn) needs no network. Other packages in a project's `requirements.txt` still download from PyPI.
@@ -35,8 +35,8 @@ long-press on its own toolbar buttons, so no host change is needed:
 - **Tier 3** - `src/main/assets/docs/index.html`, served offline in the IDE's help viewer.
 
 Tooltip tags are `<plugin.id>.<action id>` (for example
-`com.appdevforall.python.plugin.python.run.app`) under the category
-`plugin_com.appdevforall.python.plugin`, which is what the IDE derives when it resolves a tooltip
+`dev.mutwakil.androidide.python.plugin.python.run.app`) under the category
+`plugin_dev.mutwakil.androidide.python.plugin`, which is what the IDE derives when it resolves a tooltip
 for a plugin-contributed action.
 
 ## Disclaimer

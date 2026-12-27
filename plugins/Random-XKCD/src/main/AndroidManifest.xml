@@ -8,7 +8,7 @@
         <!-- Plugin metadata -->
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.randomxkcd" />
+            android:value="dev.mutwakil.androidide.randomxkcd" />
 
         <meta-data
             android:name="plugin.name"
@@ -33,7 +33,7 @@
         <!-- network.access — required by the manifest validator and conveys
              intent to the user at install time. xkcd JSON + image fetch.
 
-             CoGo's filesystem.* permissions only gate the *host IDE's*
+             AndroidIDE-Dev's filesystem.* permissions only gate the *host IDE's*
              project-file services. Writes to the plugin's own filesDir
              (used by the copy-image clipboard flow's FileProvider hop)
              and access to the system clipboard are sandbox-allowed and
@@ -44,10 +44,10 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.randomxkcd.XkcdRandomPlugin" />
+            android:value="dev.mutwakil.androidide.randomxkcd.XkcdRandomPlugin" />
 
         <!-- Plugin Manager icons. Required for debug builds; release builds
-             skip this check. Paths are inside the .cgp (APK) zip — assets/
+             skip this check. Paths are inside the .aip (APK) zip — assets/
              entries land at exactly this path because the Android build
              system bundles assets verbatim. -->
         <meta-data

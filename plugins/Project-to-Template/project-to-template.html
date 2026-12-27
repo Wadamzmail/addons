@@ -89,8 +89,8 @@
 
 <header>
   <h1>Project to Template Plugin</h1>
-  <p class="subtitle">Convert the open Android project into a reusable Code on the Go template</p>
-  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>org.appdevforall.projecttotemplate</code></div>
+  <p class="subtitle">Convert the open Android project into a reusable AndroidIDE-Dev template</p>
+  <div class="meta">Version 1.0.0 &middot; Author: App Dev For All &middot; Package: <code>dev.mutwakil.androidide.projecttotemplate</code></div>
 </header>
 
 <nav>
@@ -111,7 +111,7 @@
   <h2>1. Executive Overview</h2>
   <p>
     Project to Template converts the Android project currently open in Code On
-    The Go into a reusable project template &mdash; a <code>.cgt</code> bundle
+    The Go into a reusable project template &mdash; a <code>.ait</code> bundle
     &mdash; and can install it directly into the New Project template picker,
     entirely from inside the IDE. It adds a <strong>Project to Template</strong>
     item to the sidebar (under <em>tools</em>); tapping it opens a tab that
@@ -119,7 +119,7 @@
   </p>
   <p>
     The original project is never modified. The plugin copies it into a sibling
-    <code>&lt;project&gt;-cgt</code> directory and templatizes the copy,
+    <code>&lt;project&gt;-ait</code> directory and templatizes the copy,
     replacing concrete values (Gradle/AGP/Kotlin versions, package name, app
     name, SDK levels, Java compatibility levels) with Pebble tokens of the form
     <code>${{ TOKEN }}</code>, then writes the template metadata and zips the
@@ -153,7 +153,7 @@
   <h3>The pipeline</h3>
   <p>Each run performs these steps:</p>
   <ol>
-    <li>Create the output directory <code>&lt;project&gt;-cgt</code> next to the project.</li>
+    <li>Create the output directory <code>&lt;project&gt;-ait</code> next to the project.</li>
     <li>Copy the project into a subdirectory named after the template, skipping
         <code>.git</code>, <code>.gradle</code>, <code>.cg</code>,
         <code>.idea</code>, <code>.claude</code>, <code>.androidide</code>, and
@@ -166,7 +166,7 @@
         personal information for manual review.</li>
     <li>Write <code>templates.json</code> and <code>template/template.json</code>,
         and a placeholder <code>template/thumb.png</code>.</li>
-    <li>Zip the bundle into <code>&lt;template name&gt;.cgt</code>.</li>
+    <li>Zip the bundle into <code>&lt;template name&gt;.ait</code>.</li>
   </ol>
 
   <h3>Substitutions</h3>
@@ -191,7 +191,7 @@
   <p>
     With <strong>Dry run</strong> checked, the entire pipeline runs against a
     disposable temp copy and reports what it <em>would</em> do &mdash; no output
-    directory, <code>.cgt</code>, or deletions are produced. This is the safe way
+    directory, <code>.ait</code>, or deletions are produced. This is the safe way
     to preview substitutions on an unfamiliar project.
   </p>
 
@@ -199,7 +199,7 @@
   <p>
     After a real (non-dry) conversion, an <strong>Install Template</strong>
     button appears below the log. Tapping it calls
-    <code>IdeTemplateService.registerTemplate(cgtFile)</code>, so the template
+    <code>IdeTemplateService.registerTemplate(aitFile)</code>, so the template
     appears in the New Project picker immediately.
   </p>
 
@@ -233,10 +233,10 @@
                 <li>icon_day.png / icon_night.png &mdash; Plugin Manager icons</li>
               </ul>
             </li>
-            <li>kotlin/org/appdevforall/projecttotemplate/
+            <li>kotlin/dev/mutwakil/androidide/projecttotemplate/
               <ul>
                 <li><strong>ProjectToTemplatePlugin.kt</strong> &mdash; lifecycle, sidebar + tab registration, tooltip wiring</li>
-                <li><strong>Templatizer.kt</strong> &mdash; the substitution pipeline and <code>.cgt</code> writer/zipper (no plugin-API dependency)</li>
+                <li><strong>Templatizer.kt</strong> &mdash; the substitution pipeline and <code>.ait</code> writer/zipper (no plugin-API dependency)</li>
                 <li>fragments/<strong>ProjectToTemplateFragment.kt</strong> &mdash; the tab UI, background execution, live log, install flow</li>
               </ul>
             </li>
@@ -279,29 +279,29 @@
         |  Dispatchers.IO
         v
   createTemplateBundle(projectDir, module, templateName, ...)
-   ├─ copyProject()          copy into &lt;project&gt;-cgt/&lt;name&gt;
+   ├─ copyProject()          copy into &lt;project&gt;-ait/&lt;name&gt;
    ├─ runPipeline()          tokenize gradle / sources / strings
    ├─ cleanup                remove build/, keystores; flag secrets
    ├─ write templates.json, template/template.json, thumb.png
-   └─ zipDirectory()         -> &lt;name&gt;.cgt
+   └─ zipDirectory()         -> &lt;name&gt;.ait
         |
         | streams [OK]/[SKIP]/[REMOVED]/[REVIEW] lines to the log
         v
   "Install Template" button
         |
         v
-  IdeTemplateService.registerTemplate(cgtFile)</div>
+  IdeTemplateService.registerTemplate(aitFile)</div>
 
   <h3>Build configuration</h3>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
-    <tr><td>Gradle plugin</td><td><code>org.appdevforall.codeonthego.plugins.build</code></td></tr>
+    <tr><td>Gradle plugin</td><td><code>dev.mutwakil.androidide.plugins.build</code></td></tr>
     <tr><td>Compile / Target SDK</td><td>34</td></tr>
     <tr><td>Min SDK</td><td>26</td></tr>
     <tr><td>Java / Kotlin target</td><td>17</td></tr>
     <tr><td>ProGuard</td><td>Disabled (<code>isMinifyEnabled = false</code>)</td></tr>
     <tr><td>Plugin API</td><td><code>compileOnly</code> via <code>../../libs/plugin-api.jar</code> (shared repo-root jar)</td></tr>
-    <tr><td>Output format</td><td><code>.cgp</code> package</td></tr>
+    <tr><td>Output format</td><td><code>.aip</code> package</td></tr>
   </table>
 </section>
 
@@ -337,7 +337,7 @@
     <tbody>
       <tr><td><code>IdeProjectService</code></td><td>Resolve the currently open project and its modules.</td></tr>
       <tr><td><code>IdeEditorTabService</code></td><td>Select/open the plugin's editor tab from the sidebar.</td></tr>
-      <tr><td><code>IdeTemplateService</code></td><td>Register the produced <code>.cgt</code> so it appears in the template picker.</td></tr>
+      <tr><td><code>IdeTemplateService</code></td><td>Register the produced <code>.ait</code> so it appears in the template picker.</td></tr>
     </tbody>
   </table>
   <p>
@@ -349,7 +349,7 @@
   <h3>4.4 Three-tier docs (<code>DocumentationExtension</code>)</h3>
   <p>
     <code>getTooltipCategory()</code> returns
-    <code>"plugin_org.appdevforall.projecttotemplate"</code> &mdash; the literal
+    <code>"plugin_dev.mutwakil.androidide.projecttotemplate"</code> &mdash; the literal
     <code>"plugin_"</code> prefix plus the full plugin id, which the host both
     registers under and looks up by. <code>getTooltipEntries()</code> returns a
     single entry (Tier 1 summary + Tier 2 HTML detail) with a button that opens
@@ -383,7 +383,7 @@
   <pre><code>cd plugins/Project-to-Template
 ../../gradlew assemblePlugin</code></pre>
   <p>
-    Produces <code>plugins/Project-to-Template/build/plugin/project-to-template.cgp</code>.
+    Produces <code>plugins/Project-to-Template/build/plugin/project-to-template.aip</code>.
     The plugin uses the shared repo-root Gradle wrapper and
     <code>../../libs/*.jar</code> &mdash; it does not bundle its own copies. A
     <code>local.properties</code> with <code>sdk.dir=&lt;Android SDK path&gt;</code>
@@ -393,7 +393,7 @@
   <h3>Installation</h3>
   <ol>
     <li>Open <em>Preferences &rarr; Plugin Manager &rarr; +</em>.</li>
-    <li>Select the <code>project-to-template.cgp</code> file.</li>
+    <li>Select the <code>project-to-template.aip</code> file.</li>
     <li>The IDE discovers <code>ProjectToTemplatePlugin</code> via the manifest
         metadata and activates it.</li>
     <li>A <strong>Project to Template</strong> item appears in the sidebar under
@@ -430,7 +430,7 @@
     <li><strong>Non-destructive.</strong> Works on a copy; the original project
         is never touched. A dry run previews everything with zero writes.</li>
     <li><strong>End-to-end inside the IDE.</strong> Convert and install without
-        leaving Code on the Go &mdash; the result lands directly in the New
+        leaving AndroidIDE-Dev &mdash; the result lands directly in the New
         Project picker.</li>
     <li><strong>Safety-aware cleanup.</strong> Removes build output and
         keystores, and flags secret-bearing files (<code>local.properties</code>,
@@ -452,7 +452,7 @@
 </section>
 
 <footer>
-  Project to Template Plugin Documentation &middot; Version 1.0.0 &middot; org.appdevforall.projecttotemplate
+  Project to Template Plugin Documentation &middot; Version 1.0.0 &middot; dev.mutwakil.androidide.projecttotemplate
 </footer>
 
 </body>

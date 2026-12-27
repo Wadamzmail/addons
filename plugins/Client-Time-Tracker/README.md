@@ -1,6 +1,6 @@
 # client-time-tracker
 
-A time-tracking and invoicing plugin for [Code on the Go](https://github.com/appdevforall/CodeOnTheGo). It tracks billable coding sessions per project and generates invoices as PDF, Excel, or CSV.
+A time-tracking and invoicing plugin for [AndroidIDE-Dev](https://github.com/appdevforall/CodeOnTheGo). It tracks billable coding sessions per project and generates invoices as PDF, Excel, or CSV.
 
 Surfaces as a **Client Time Tracker** sidebar item and editor tab. Sessions start/stop automatically from editor activity, and each tracked project carries its own client, rate, currency, and tax settings.
 
@@ -11,7 +11,7 @@ cd client-time-tracker
 ./gradlew assemblePlugin
 ```
 
-The `.cgp` lands in `build/plugin/`. Install it from inside Code on the Go via the Plugin Manager.
+The `.aip` lands in `build/plugin/`. Install it from inside AndroidIDE-Dev via the Plugin Manager.
 
 ## How it works
 
@@ -25,6 +25,6 @@ The `.cgp` lands in `build/plugin/`. Install it from inside Code on the Go via t
 Beyond the usual two shared jars, this plugin needs a **third**:
 
 - `../libs/plugin-api.jar` — the plugin API surface (compile-only).
-- `../libs/gradle-plugin.jar` — the `.cgp` packaging Gradle plugin.
-- `../libs/eventbus-events.jar` — the IDE's event classes (`org.appdevforall.codeonthego.eventbus.events.*`). These are **not** part of `plugin-api.jar`; any plugin that subscribes to host events over EventBus needs them at compile time. Provided by the IDE at runtime.
+- `../libs/gradle-plugin.jar` — the `.aip` packaging Gradle plugin.
+- `../libs/eventbus-events.jar` — the IDE's event classes (`dev.mutwakil.androidide.eventbus.events.*`). These are **not** part of `plugin-api.jar`; any plugin that subscribes to host events over EventBus needs them at compile time. Provided by the IDE at runtime.
 

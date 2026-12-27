@@ -1,4 +1,4 @@
-# Layout Editor Plugin for Code on the Go
+# Layout Editor Plugin for AndroidIDE-Dev
 
 A visual, drag-and-drop editor for Android XML layouts, running on-device. Open a
 layout XML file, tap the Layout Editor action in the editor toolbar, and build the
@@ -73,13 +73,13 @@ cd layout-editor
 ./gradlew clean assemblePluginDebug   # or assemblePlugin for release
 ```
 
-Output: `build/plugin/layout-editor-debug.cgp`. Run `clean` first, since the plugin
-builder copies the built APK into the `.cgp` and then deletes the source APK.
+Output: `build/plugin/layout-editor-debug.aip`. Run `clean` first, since the plugin
+builder copies the built APK into the `.aip` and then deletes the source APK.
 
 ## Installation
 
 1. Open Preferences, then Plugin Manager, then the add button.
-2. Select the `layout-editor-debug.cgp` file.
+2. Select the `layout-editor-debug.aip` file.
 3. The IDE discovers `LayoutEditorPlugin` from the manifest metadata and activates it.
 
 ## Usage
@@ -104,5 +104,5 @@ long-press any control, palette item, or attribute for its tooltip.
 
 ## License
 
-Layout Editor is an open-source example plugin for Code on the Go, licensed per the
+Layout Editor is an open-source example plugin for AndroidIDE-Dev, licensed per the
 surrounding `plugin-examples` repository. See `LICENSE` at the repo root.

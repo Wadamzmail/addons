@@ -7,4 +7,4 @@
 -keep class org.commonmark.** { *; }
 
 # Keep plugin classes
--keep class org.appdevforall.markdownpreviewer.** { *; }
+-keep class dev.mutwakil.androidide.markdownpreviewer.** { *; }

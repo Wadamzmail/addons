@@ -8,7 +8,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.sqliteexplorer" />
+            android:value="dev.mutwakil.androidide.sqliteexplorer" />
 
         <meta-data
             android:name="plugin.name"
@@ -18,7 +18,7 @@
             android:name="plugin.version"
             android:value="${pluginVersion}" />
 
-        <!-- Build provenance (ADFA-5256): the commit and commit-date this .cgp was built from. -->
+        <!-- Build provenance (ADFA-5256): the commit and commit-date this .aip was built from. -->
         <meta-data
             android:name="plugin.vcs_revision"
             android:value="${pluginVcsRevision}" />
@@ -35,9 +35,9 @@
             android:name="plugin.author"
             android:value="App Dev for All" />
 
-        <!-- 26.51: the first release with the renamed plugin API (org.appdevforall.codeonthego,
+        <!-- 26.51: the first release with the renamed plugin API (dev.mutwakil.androidide,
              ADFA-174), which also has debugger.endpoints (26.49, ADFA-7139). The result format
-             this plugin needs (ADFA-7297, CodeOnTheGo#2319) is in no release yet, so the plugin
+             this plugin needs (ADFA-7297, AndroidIDE-Dev#2319) is in no release yet, so the plugin
              is held out of the gallery by tools/addons/skip.txt; raise this to that release
              when the skip line comes out. -->
         <meta-data
@@ -54,7 +54,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.sqliteexplorer.SqliteExplorerPlugin" />
+            android:value="dev.mutwakil.androidide.sqliteexplorer.SqliteExplorerPlugin" />
 
         <meta-data
             android:name="plugin.icon_day"

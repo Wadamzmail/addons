@@ -1,7 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -9,15 +9,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "com.appdevforall.pair.plugin"
+    namespace = "dev.mutwakil.androidide.pair.plugin"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.appdevforall.pair.plugin"
+        applicationId = "dev.mutwakil.androidide.pair.plugin"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.0.0"
+        versionCode = 4
+        versionName = "3.0.0"
     }
 
     buildTypes {

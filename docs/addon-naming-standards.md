@@ -1,8 +1,8 @@
 The problem
 
-Every addon has up to six places its name or slug appears: the published name on the site, the name in the Code on the Go manager that installs it, the artifact filename, the GitHub src directory, the documentation HTML filename, and the title shown inside that documentation page. The current addons already show drift: different hyphenation, plurals, abbreviations, or leftover names from earlier drafts. This standard fixes that by making five of the six values derived automatically from one: the GitHub src directory name.
+Every addon has up to six places its name or slug appears: the published name on the site, the name in the AndroidIDE-Dev manager that installs it, the artifact filename, the GitHub src directory, the documentation HTML filename, and the title shown inside that documentation page. The current addons already show drift: different hyphenation, plurals, abbreviations, or leftover names from earlier drafts. This standard fixes that by making five of the six values derived automatically from one: the GitHub src directory name.
 
-The rules are the same for all four addon types. Only the artifact filename differs by type — a plugin compiles to a .cgp, a template zips to a .cgt (ADFA-6252).
+The rules are the same for all four addon types. Only the artifact filename differs by type — a plugin compiles to a .aip, a template zips to a .ait (ADFA-6252).
 
 Rules
 
@@ -14,7 +14,7 @@ Replace hyphens with spaces (APK-Analyzer → "APK Analyzer"). The display name 
 
 The published name on the site
 
-The name in the Code on the Go Extensions Manager — on its Plugins tab for a plugin, its Templates tab for a template
+The name in the AndroidIDE-Dev Extensions Manager — on its Plugins tab for a plugin, its Templates tab for a template
 
 The title/heading in the documentation HTML page
 
@@ -22,7 +22,7 @@ Slug, derived from the GitHub src directory:
 
 Lowercase the directory name (APK-Analyzer → apk-analyzer). The slug is then reused exactly in both of these:
 
-the artifact filename → slug.cgp for a plugin, slug.cgt for a template
+the artifact filename → slug.aip for a plugin, slug.ait for a template
 
 the documentation HTML filename → slug.html
 
@@ -54,7 +54,7 @@ APK Analyzer
 
 Artifact filename
 
-apk-analyzer.cgp
+apk-analyzer.aip
 
 Documentation HTML filename
 
@@ -86,7 +86,7 @@ Flutter Starter Kit
 
 Artifact filename
 
-flutter-starter-kit.cgt
+flutter-starter-kit.ait
 
 Documentation HTML filename
 
@@ -98,7 +98,7 @@ Naming guidelines
 
 Leave implementation details out of the directory name. Naming an addon after its implementation locks you in if that implementation ever changes. Put that detail in the documentation body instead.
 
-Drop generic type-words when naming the directory. Words that describe the artifact rather than the addon's identity ("plugin," "template," "CGP," "CGT," "Documentation") shouldn't be part of the directory name. Keep words that are genuinely part of the name even if generic-sounding on their own. E.g., "Manager" stays in "Template-Manager," because the addon's name is genuinely "Template Manager," not just "Template."
+Drop generic type-words when naming the directory. Words that describe the artifact rather than the addon's identity ("plugin," "template," "AIP," "AIT," "Documentation") shouldn't be part of the directory name. Keep words that are genuinely part of the name even if generic-sounding on their own. E.g., "Manager" stays in "Template-Manager," because the addon's name is genuinely "Template Manager," not just "Template."
 
 Prefer the spelling that most of the addon's existing artifacts already use, unless one spelling is clearly more accurate or more common going forward.
 

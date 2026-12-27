@@ -26,11 +26,11 @@
 <body>
 
 <h1>AI Literacy Course</h1>
-<p class="sub">An offline "Introduction to AI" course from Learn AI Anywhere, packaged for Code On The Go.</p>
+<p class="sub">An offline "Introduction to AI" course from Learn AI Anywhere, packaged for AndroidIDE-Dev.</p>
 
 <h2>Executive overview</h2>
 <p>The AI Literacy Course plugin brings Learn AI Anywhere's complete
-<strong>Introduction to Artificial Intelligence</strong> course into Code On The Go,
+<strong>Introduction to Artificial Intelligence</strong> course into AndroidIDE-Dev,
 playable entirely offline. It bundles twenty-six short lesson videos, interactive
 HTML activities, the NeuroPocket machine-learning app, and teacher resources into a
 single full-screen experience. Once installed, it needs no internet connection — making
@@ -72,14 +72,14 @@ on a device they already use for coding.</p>
 </table>
 <p>The ~110&nbsp;MB course ZIP is not committed to source control; a Gradle
 <code>downloadAssets</code> task fetches it at build time (verifying a pinned MD5) and packs
-it into the <code>.cgp</code>. The only declared permission is
+it into the <code>.aip</code>. The only declared permission is
 <code>ide.environment.write</code>, needed for the one-time extraction into the plugin's data
 directory.</p>
 
 <h2>Usage</h2>
 <ol>
   <li>Install the plugin: <strong>Preferences → Plugin Manager → +</strong>, then select
-      <code>ai-literacy-course.cgp</code> and enable it.</li>
+      <code>ai-literacy-course.aip</code> and enable it.</li>
   <li>Open a project so the editor (and its sidebar) is visible.</li>
   <li>Tap the <strong>AI Literacy Course</strong> icon (graduation cap) in the editor sidebar.</li>
   <li>On first launch the course unpacks once (a brief progress screen); after that it opens

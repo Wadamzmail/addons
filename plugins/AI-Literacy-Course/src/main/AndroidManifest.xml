@@ -8,7 +8,7 @@
         <!-- Plugin metadata -->
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.ailiteracycourse" />
+            android:value="dev.mutwakil.androidide.ailiteracycourse" />
 
         <meta-data
             android:name="plugin.name"
@@ -18,7 +18,7 @@
             android:name="plugin.version"
             android:value="${pluginVersion}" />
 
-        <!-- Build provenance (ADFA-5256): the commit and commit-date this .cgp was
+        <!-- Build provenance (ADFA-5256): the commit and commit-date this .aip was
              built from. Both placeholders are always supplied by the plugin builder. -->
         <meta-data
             android:name="plugin.vcs_revision"
@@ -30,7 +30,7 @@
 
         <meta-data
             android:name="plugin.description"
-            android:value="An offline &quot;Introduction to AI&quot; course from Learn AI Anywhere: 26 lesson videos plus interactive activities, the NeuroPocket app, and teacher resources. Everything runs fully offline inside Code On The Go — no internet required." />
+            android:value="An offline &quot;Introduction to AI&quot; course from Learn AI Anywhere: 26 lesson videos plus interactive activities, the NeuroPocket app, and teacher resources. Everything runs fully offline inside AndroidIDE-Dev — no internet required." />
 
         <meta-data
             android:name="plugin.author"
@@ -55,7 +55,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.ailiteracycourse.AiLiteracyCoursePlugin" />
+            android:value="dev.mutwakil.androidide.ailiteracycourse.AiLiteracyCoursePlugin" />
 
         <!-- One editor-sidebar slot for the course launcher. The host skips a
              plugin's sidebar items entirely if it declares fewer slots than it
@@ -64,7 +64,7 @@
             android:name="plugin.sidebar_items"
             android:value="1" />
 
-        <!-- Plugin Manager icons (inside the .cgp at exactly these asset paths). -->
+        <!-- Plugin Manager icons (inside the .aip at exactly these asset paths). -->
         <meta-data
             android:name="plugin.icon_day"
             android:value="assets/icon_day.png" />

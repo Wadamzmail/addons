@@ -39,7 +39,7 @@ SPECS = {
  'I08': [(1, [r'SHOW QR CODES FOR BUYERS'], dict(grow=True))],
  'I09': [(1, [r'^OK$'], dict(grow=True))],
  'B01': [(1, [r'Accessible version'], dict(pady=6)), (2, [r'^Top Android apps$', r'real one\.$'], dict(xmin=190, xmax=1250)), (3, [r'Download APK'], dict(first=True, grow=True, down=60, pady=8))],
- 'B02': [(1, [r'Code on the Go \(32-bit\)'], dict(xmin=30, xmax=1060, up_to=40)), (2, [r'A complete Android development', r'Get it from'], dict(first=True, span=(40, 1330))), (3, [r'Download APK'], dict(first=True, grow=True, down=60, pady=8)), (4, [r'For 32-bit phones'])],
+ 'B02': [(1, [r'AndroidIDE-Dev \(32-bit\)'], dict(xmin=30, xmax=1060, up_to=40)), (2, [r'A complete Android development', r'Get it from'], dict(first=True, span=(40, 1330))), (3, [r'Download APK'], dict(first=True, grow=True, down=60, pady=8)), (4, [r'For 32-bit phones'])],
  'B03': [(1, [r'Standard version']), (2, [r'^15 apps$', r'PipePipe'], dict(xmax=560))],
  'S15': [(1, [r'^Start, Stop and the port$', r"codes change with it|another app already"], dict(span=(40, 1400)))],
 }

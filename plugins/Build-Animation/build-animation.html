@@ -91,7 +91,7 @@
 <header>
   <h1>Build Animation</h1>
   <p class="subtitle">An animated toolbar icon that shows when Gradle is working</p>
-  <div class="meta">Version 1.0.0 &middot; Author: App Dev for All &middot; Package: <code>org.appdevforall.buildanimation</code></div>
+  <div class="meta">Version 1.0.0 &middot; Author: App Dev for All &middot; Package: <code>dev.mutwakil.androidide.buildanimation</code></div>
 </header>
 
 <nav>
@@ -163,7 +163,7 @@
 <section id="usage">
   <h2>4. Usage</h2>
   <ol>
-    <li>Install the plugin from the Plugin Manager and restart Code on the Go when asked.</li>
+    <li>Install the plugin from the Plugin Manager and restart AndroidIDE-Dev when asked.</li>
     <li>Open a project. A greyed-out wrench appears at the end of the editor toolbar.</li>
     <li>Run, build or sync. The wrench rocks until Gradle finishes, then shows a tick or a cross.</li>
     <li>Long-press the icon for help, including a link to the full in-app guide.</li>
@@ -171,7 +171,7 @@
   <p>To build the plugin from source:</p>
   <pre><code>cd plugins/Build-Animation
 ../../gradlew assemblePlugin</code></pre>
-  <p>The <code>.cgp</code> lands in <code>build/plugin/</code>.</p>
+  <p>The <code>.aip</code> lands in <code>build/plugin/</code>.</p>
 </section>
 
 <section id="benefits">
@@ -193,12 +193,12 @@
     <li><strong>Sync animates too.</strong> The IDE reports a project sync to plugins as a build start.</li>
     <li><strong>Quick Build does not animate.</strong> Quick Build is not reported to plugins yet.</li>
     <li><strong>Activity, not progress.</strong> The plugin API carries no progress, so the animation is indeterminate.</li>
-    <li>Supports Code on the Go 26.29 through 26.99. 26.29 is the first release with dynamic toolbar icons.</li>
+    <li>Supports AndroidIDE-Dev 26.29 through 26.99. 26.29 is the first release with dynamic toolbar icons.</li>
   </ul>
 </section>
 
 <footer>
-  Build Animation Plugin Documentation &middot; Version 1.0.0 &middot; org.appdevforall.buildanimation
+  Build Animation Plugin Documentation &middot; Version 1.0.0 &middot; dev.mutwakil.androidide.buildanimation
 </footer>
 
 </body>

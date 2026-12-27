@@ -128,7 +128,7 @@ Everything is plain HTTP. The app sets `android:usesCleartextTraffic="true"`, si
 
 ## Where it is in the code
 
-In Share Your Apps Server's `app/src/main/java/org/appdevforall/shareyourapps/server/`:
+In Share Your Apps Server's `app/src/main/java/dev/mutwakil/androidide/shareyourapps/server/`:
 
 | File | What's there |
 |---|---|

@@ -14,14 +14,14 @@ SOURCE = "https://github.com/appdevforall/plugin-examples"
 # and the one a reader wants first is the addon's, not this notice.
 NOTES = """# Building {name}
 
-Source for the {name} addon for Code on the Go.
+Source for the {name} addon for AndroidIDE-Dev.
 
 - Origin: {origin}
 - Author: {author}
 - Comes from: {source}/tree/main/{directory}
 - License: {license}. The full text is in LICENSE beside this file.
 {prerequisites}
-This folder is the project root. Open it in Code on the Go, or build it from a
+This folder is the project root. Open it in AndroidIDE-Dev, or build it from a
 desktop:
 
     ./gradlew assemblePlugin
@@ -32,7 +32,7 @@ A desktop build needs `local.properties` beside this file, with one line:
 
     sdk.dir=/path/to/your/Android/sdk
 
-On a phone you do not need that file: Code on the Go puts `ANDROID_HOME` and
+On a phone you do not need that file: AndroidIDE-Dev puts `ANDROID_HOME` and
 `ANDROID_SDK_ROOT` in the build environment.
 {caveats}"""
 
@@ -41,7 +41,7 @@ On a phone you do not need that file: Code on the Go puts `ANDROID_HOME` and
 # placeholder the older on-device builder does not define, and an asset merge
 # refusing to package an addon whose downloads were never fetched.
 PROVENANCE_NOTE = """
-Building this addon on a phone needs Code on the Go 26.37 or newer. Older
+Building this addon on a phone needs AndroidIDE-Dev 26.37 or newer. Older
 releases ship a plugin builder that does not define the build-provenance
 placeholders this addon's manifest names, and the build stops in the manifest
 merger.
@@ -178,7 +178,7 @@ def _stage(root: Path, addon: Path, out: Path, meta: dict) -> Path:
     files = [entry.path for entry in entries if not entry.is_submodule]
     if not files:
         raise RuntimeError(f"{addon.name}: git tracks no file in this directory")
-    # The archive root IS the project root: Code on the Go reads a folder as a
+    # The archive root IS the project root: AndroidIDE-Dev reads a folder as a
     # plugin project only when build.gradle.kts and libs/plugin-api.jar sit in
     # the folder it was given (isPluginProject in ProjectValidations.kt).
     for repo_path in files:
@@ -291,7 +291,7 @@ def build(root: Path, addon: Path, out: Path,
     unpack the archive and build it: the shared jars are copied in, the Gradle
     wrapper is copied in, ../libs/ references are flattened, and BUILDING.md
     says to run assemblePlugin. A template has no project to open and no
-    compiler to run, and its .cgt is plain text throughout, so the published
+    compiler to run, and its .ait is plain text throughout, so the published
     download already is its source. The catalog omits sourceTarball for it and
     the gallery card drops the Source link.
     """

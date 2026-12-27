@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Light-mode palette. Semantic names shared with the other CoGo AI plugins (see ai-agent-gemini)
+  Light-mode palette. Semantic names shared with the other AndroidIDE-Dev AI plugins (see ai-agent-gemini)
   so both modes have vetted contrast; only the accent differs, so two AI plugins' screens are
   distinguishable. values-night/colors.xml holds the dark variants; the host keeps this plugin's
   inflation Context in sync with the IDE's day/night setting, so a plain @color/plugin_* reference

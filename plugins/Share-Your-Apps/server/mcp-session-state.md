@@ -4,7 +4,7 @@ Current state only. No history: the older versions were deleted on purpose.
 
 ## 1. How to resume (instructions for the agent)
 - **Work folder:** /storage/emulated/0/CodeOnTheGoProjects/Share Your Apps Server Combined (project A, the MCP server, merged
-  with project B, the sound handshake, in step C). Source: app/src/main/java/org/appdevforall/shareyourapps/server.
+  with project B, the sound handshake, in step C). Source: app/src/main/java/dev/mutwakil/androidide/shareyourapps/server.
   Unit tests: app/src/test/java. Help: help/build_help_db.py, built by help/build_help_db.sh.
 - **Other folders in CodeOnTheGoProjects:** "Share Your Apps Server" = the original, the only fallback (Git isn't used).
   "Share Your Apps Server MCP" (A) and "Share Your Apps Server Sound" (B) = the pre-merge projects, to be deleted by the user.
@@ -18,7 +18,7 @@ Current state only. No history: the older versions were deleted on purpose.
 - **The user runs:** Standard Run; `:app:testDebugUnitTest` from the terminal; help/build_help_db.sh; the shell
   scripts (plain `sh`, no bash; python3 and curl are installed).
 - **Writes:**
-  - Every write needs the user's approval in Code on the Go, which times out after 5 minutes. So write only as
+  - Every write needs the user's approval in AndroidIDE-Dev, which times out after 5 minutes. So write only as
     the first step after a user message, and start that reply with "⚠ APPROVAL PROMPT NOW".
   - One file per turn. Change existing files with edit_file, reading the exact file first.
   - Larger changes go in self-checking sh scripts: an END line checked first; every patch found exactly once before

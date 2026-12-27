@@ -1,4 +1,4 @@
-# Code on the Go plugin submission rubric
+# AndroidIDE-Dev plugin submission rubric
 
 Verbatim criteria as provided by the reviewer. These are the authoritative grading conditions.
 
@@ -31,7 +31,7 @@ Helps potential users of the plugin to decide if they want to download and insta
 
 ## 6.7 Tooltips and in-app help
 
-Help must be available *inside* the running IDE, not only in the standalone 6.6 page. Code on the Go uses a three-tier help model and plugins are expected to participate fully:
+Help must be available *inside* the running IDE, not only in the standalone 6.6 page. AndroidIDE-Dev uses a three-tier help model and plugins are expected to participate fully:
 
 - **Tier 1 (brief)** and **Tier 2 (more detail)** are delivered as tooltips. A user long-presses any UI element and sees a brief summary, then "See More" for detail.
 - **Tier 3 (full)** is an exhaustive in-app web page reached from a button on the tooltip, served from the bundled documentation database — no network required.
@@ -51,8 +51,8 @@ This is distinct from 6.6: 6.6 is the install-decision page that ships at the pl
 
 The Plugin Manager renders a day/night icon pair for every plugin, and template-installer plugins additionally render a thumbnail for each template variant on the New Project screen. Both must be present and correct.
 
-- **Plugin icon (day/night pair).** The manifest declares `plugin.icon_day` and `plugin.icon_night` as `<meta-data>` on `<application>`, each `android:value` pointing at an in-`.cgp` path (`assets/<name>.png`). Both variants are required — the IDE picks the light or dark icon per theme, and debug installs enforce the icon (release builds skip the check). The images are real PNGs (not res-drawables, not `android:icon`, not Git LFS stubs), conventionally ~192×192.
-- **Template variant thumbnails.** Every template variant a plugin registers via `CgtTemplateBuilder.thumbnailFromAssets(...)` supplies a real, distinct `thumb.png` (512×512 PNG) at the referenced asset path. Identical placeholder thumbnails shared across variants, or a missing `thumb.png` for a registered variant, is a defect — each variant must be visually distinguishable on the New Project screen.
+- **Plugin icon (day/night pair).** The manifest declares `plugin.icon_day` and `plugin.icon_night` as `<meta-data>` on `<application>`, each `android:value` pointing at an in-`.aip` path (`assets/<name>.png`). Both variants are required — the IDE picks the light or dark icon per theme, and debug installs enforce the icon (release builds skip the check). The images are real PNGs (not res-drawables, not `android:icon`, not Git LFS stubs), conventionally ~192×192.
+- **Template variant thumbnails.** Every template variant a plugin registers via `AitTemplateBuilder.thumbnailFromAssets(...)` supplies a real, distinct `thumb.png` (512×512 PNG) at the referenced asset path. Identical placeholder thumbnails shared across variants, or a missing `thumb.png` for a registered variant, is a defect — each variant must be visually distinguishable on the New Project screen.
 
 ## Manifest
 
@@ -64,7 +64,7 @@ The manifest must declare every extension, every permission, the supported IDE v
 
 Extracted from `libs/plugin-api.jar`. Verify against the JAR shipped with the project under review if anything seems off.
 
-### Permission keys (`org.appdevforall.codeonthego.plugins.PluginPermission`)
+### Permission keys (`dev.mutwakil.androidide.plugins.PluginPermission`)
 - `filesystem.read`
 - `filesystem.write`
 - `ide.environment.write`
@@ -74,7 +74,7 @@ Extracted from `libs/plugin-api.jar`. Verify against the JAR shipped with the pr
 - `project.structure`
 - `system.commands`
 
-### Common extension interfaces (`org.appdevforall.codeonthego.plugins.extensions.*`)
+### Common extension interfaces (`dev.mutwakil.androidide.plugins.extensions.*`)
 - `UIExtension` — contributes UI (sidebar nav, editor tabs)
 - `EditorTabExtension` — `getMainEditorTabs()` returns `EditorTabItem`s
 - `BuildActionExtension` — contributes build actions
@@ -82,20 +82,20 @@ Extracted from `libs/plugin-api.jar`. Verify against the JAR shipped with the pr
 - `EditorExtension`
 - `ProjectExtension`
 
-### Tooltip / help API surface (`org.appdevforall.codeonthego.plugins.extensions.*`)
+### Tooltip / help API surface (`dev.mutwakil.androidide.plugins.extensions.*`)
 - `DocumentationExtension` — `getTooltipCategory()`, `getTooltipEntries(): List<PluginTooltipEntry>`, `getTier3DocsAssetPath(): String?`, `onDocumentationInstall()`, `onDocumentationUninstall()`
 - `PluginTooltipEntry(tag, summary /* Tier 1 */, detail /* Tier 2 */, buttons)`
 - `PluginTooltipButton(description, uri /* links to Tier 3 */, order, directPath)`
 - Per-element tooltip fields: `NavigationItem.tooltipTag`, `MenuItem.tooltipTag`, `TabItem.tooltipTag`, `EditorTabItem.tooltip`
-- `org.appdevforall.codeonthego.plugins.services.IdeTooltipService` — `showTooltip(anchorView, [category,] tag)` for tooltips on custom views
+- `dev.mutwakil.androidide.plugins.services.IdeTooltipService` — `showTooltip(anchorView, [category,] tag)` for tooltips on custom views
 
-### Lifecycle hooks (`org.appdevforall.codeonthego.plugins.IPlugin`)
+### Lifecycle hooks (`dev.mutwakil.androidide.plugins.IPlugin`)
 - `initialize(PluginContext)` — set up state
 - `activate()` / `deactivate()`
 - `dispose()` — **the place to release threads, observers, sockets, and clear static references**
 
-### Build variants (`org.appdevforall.codeonthego.plugins.build.PluginBuilder$BuildVariant`)
+### Build variants (`dev.mutwakil.androidide.plugins.build.PluginBuilder$BuildVariant`)
 - `DEBUG` → task `assemblePluginDebug`, suffix `-debug`
 - `RELEASE` → task `assemblePlugin`, no suffix
 
-The release task produces `build/plugin/<pluginName>.cgp`.
+The release task produces `build/plugin/<pluginName>.aip`.

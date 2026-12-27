@@ -18,12 +18,12 @@ A simple 3D space game for Android built with [libGDX 1.13.1](https://libgdx.com
 | Item | Version |
 |------|---------|
 | Native libs | unpacked from the gdx-platform natives jars by `copyAndroidNatives` |
-| SDK levels | set by Code on the Go when the project is created |
+| SDK levels | set by AndroidIDE-Dev when the project is created |
 | OpenGL ES | 2.0+ |
 
 ## Getting Started
 
-1. Tap **Run** in Code on the Go.
+1. Tap **Run** in AndroidIDE-Dev.
 
 libGDX 1.13.1 is already in `app/libs`, so the build does not fetch it from Maven Central.
 
@@ -54,7 +54,7 @@ app/libs/gdx-platform-1.13.1-natives-armeabi-v7a.jar     # libgdx.so for armeabi
 app/libs/gdx-platform-1.13.1-natives-arm64-v8a.jar       # libgdx.so for arm64-v8a
 ```
 
-`androidx.core` comes from Code on the Go's offline repository.
+`androidx.core` comes from AndroidIDE-Dev's offline repository.
 
 libGDX is distributed under the Apache License 2.0.
 

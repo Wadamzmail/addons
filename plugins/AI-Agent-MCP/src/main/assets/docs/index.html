@@ -36,7 +36,7 @@
 <body>
   <h1>AI Agent MCP — Remote Tools for the Agent</h1>
 
-  <p><b>AI Agent MCP</b> connects Code on the Go's Agent to
+  <p><b>AI Agent MCP</b> connects AndroidIDE-Dev's Agent to
   <b>Model Context Protocol</b> servers. A server you configure advertises tools —
   search a documentation index, open a ticket, query an internal API — and the
   Agent can call them the same way it calls its built-in tools.</p>
@@ -79,7 +79,7 @@
   deliberate: each enabled tool costs prompt space on every message you send, and a
   large server can advertise ninety of them — enough to fill a phone-sized context
   window on its own. Switch on the handful you actually want.</p>
-  <p>The one exception is the <b>SQLite debugger</b> entry, which Code on the Go
+  <p>The one exception is the <b>SQLite debugger</b> entry, which AndroidIDE-Dev
   adds by itself for an app you build with the SQLite debugger, named
   "SQLite debugger (<i>application ID</i>)". Four of its read-only tools start
   switched on: <code>list_databases</code>, <code>get_schema</code>,
@@ -106,7 +106,7 @@
   such as <code>sqlite/report.sql.peb</code>, and ask the Agent to read it. Code on
   the Go fills it in from your app's databases and gives the Agent the SQL. Nothing
   is run until the Agent runs it, one statement at a time.</p>
-  <p>Templates use the same Pebble syntax as Code on the Go's project templates:
+  <p>Templates use the same Pebble syntax as AndroidIDE-Dev's project templates:
   <code>${{ value }}</code> prints, <code>${% for ... %}</code> and
   <code>${% if ... %}</code> control, <code>${# ... #}</code> is a comment. A
   closing <code>}}</code>, <code>%}</code> or <code>#}</code> swallows the line break
@@ -171,7 +171,7 @@ SELECT * FROM ${{ "orders" | sql_ident }} WHERE customer_id = :id;</pre>
   for that tool and that app only, it ends when you start or open another chat,
   and it ignores the arguments, so the Agent can then call the tool with any
   arguments. It rests on the plugin's own claim that the tool only reads, which
-  Code on the Go cannot check. This needs AI Core 3.6.0 or later; an older AI
+  AndroidIDE-Dev cannot check. This needs AI Core 3.6.0 or later; an older AI
   Core asks on every call. The Agent's own file tools are confined to the open
   project; a remote tool is confined by nothing this device controls, so the
   dialog is the only gate — read it.</p>
@@ -181,7 +181,7 @@ SELECT * FROM ${{ "orders" | sql_ident }} WHERE customer_id = :id;</pre>
     <li>The tool's arguments, as the model composed them, to that server only.</li>
     <li>Nothing else: this plugin has <b>network access</b>, plus
       <b>debugger.endpoints</b>, <b>and no other permission</b>.
-      <b>debugger.endpoints</b> reads the SQLite debugger endpoints Code on the Go stores
+      <b>debugger.endpoints</b> reads the SQLite debugger endpoints AndroidIDE-Dev stores
       and, for <code>read_sql_template</code> only, your project's
       <code>*.sql.peb</code> templates and the Room schemas it exports, which Code on
       the Go reads and renders for the plugin. The plugin has no filesystem or shell

@@ -1,6 +1,6 @@
 package sharetest
 
-import org.appdevforall.shareyourapps.server.*
+import dev.mutwakil.androidide.shareyourapps.server.*
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream

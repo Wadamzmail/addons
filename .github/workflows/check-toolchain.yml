@@ -5,7 +5,7 @@ name: Check toolchain
 # deliberately not restated here, so there is only one copy of the numbers.
 #
 # This is the only workflow here that runs automatically on pull requests.
-# "Build addon artifacts" and "Update libs from CodeOnTheGo" are both
+# "Build addon artifacts" and "Update libs from AndroidIDE" are both
 # workflow_dispatch-only, which is why toolchain drift previously reached
 # main with no CI signal at all.
 #
@@ -13,7 +13,7 @@ name: Check toolchain
 # few seconds and is safe to make a required check.
 #
 # It also lints the template bundle sources (ADFA-6252). Those checks are
-# borrowed from dev-assets' lint-templates.yml, which guards core.cgt the same
+# borrowed from dev-assets' lint-templates.yml, which guards core.ait the same
 # way. They are cheap, and since this is the only workflow that runs on a pull
 # request, it is the only place a broken bundle can be caught before merge.
 
@@ -84,9 +84,9 @@ jobs:
           set -e
           # Both are generated at publish time. A committed one goes stale
           # silently and would ship instead of a fresh build (ADFA-6252).
-          BAD=$(git ls-files templates/ | grep -E '\.cgt$|(^|/)cgt-build\.properties$' || true)
+          BAD=$(git ls-files templates/ | grep -E '\.ait$|(^|/)ait-build\.properties$' || true)
           if [ -n "$BAD" ]; then
-            echo "::error::A .cgt or cgt-build.properties is committed; both are generated:"
+            echo "::error::A .ait or ait-build.properties is committed; both are generated:"
             echo "$BAD"
             exit 1
           fi
@@ -148,22 +148,22 @@ jobs:
         run: |
           set -euo pipefail
           # Proves the bundle packages and that templates.json names only paths
-          # that exist: build-cgt.sh derives its file list from that manifest and
+          # that exist: build-ait.sh derives its file list from that manifest and
           # fails when one is missing.
           ./scripts/build-templates.sh
-          for cgt in dist/*.cgt; do
-            [ -e "$cgt" ] || continue
-            slug="$(basename "$cgt" .cgt)"
+          for ait in dist/*.ait; do
+            [ -e "$ait" ] || continue
+            slug="$(basename "$ait" .ait)"
             # The IDE looks templates.json up by that exact bare name, so a
             # nested one means no template is ever found.
-            unzip -l "$cgt" | grep -qE '[[:space:]]templates\.json$' \
-              || { echo "::error::${slug}.cgt has no bare templates.json entry"; exit 1; }
+            unzip -l "$ait" | grep -qE '[[:space:]]templates\.json$' \
+              || { echo "::error::${slug}.ait has no bare templates.json entry"; exit 1; }
             # Repository metadata must not reach a user-facing download. It sits at
             # the addon root, so only root entries count: a template may ship HTML
             # of its own, such as an app's web page. Not grep -q, which would stop
             # unzip early and, under pipefail, hide a match.
-            if unzip -Z1 "$cgt" | grep -E '^(addon\.json|[^/]+\.html|icon_(day|night)\.png)$' >/dev/null; then
-              echo "::error::${slug}.cgt contains gallery metadata that belongs only in the repository"
+            if unzip -Z1 "$ait" | grep -E '^(addon\.json|[^/]+\.html|icon_(day|night)\.png)$' >/dev/null; then
+              echo "::error::${slug}.ait contains gallery metadata that belongs only in the repository"
               exit 1
             fi
           done

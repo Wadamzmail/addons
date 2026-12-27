@@ -15,7 +15,7 @@
     "url": ""
   },
   "template": {
-    "id": "org.appdevforall.funandgamesjme",
+    "id": "dev.mutwakil.androidide.funandgamesjme",
     "version": "1.0.0",
     "minAppVersion": "26.40"
   }

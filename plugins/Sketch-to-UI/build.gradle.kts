@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -10,7 +10,7 @@ pluginBuilder {
 }
 
 android {
-    namespace = "com.appdevforall.sketchtoui.plugin"
+    namespace = "dev.mutwakil.androidide.sketchtoui.plugin"
     compileSdk = 36
 
     sourceSets {
@@ -31,11 +31,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.appdevforall.sketchtoui.plugin"
+        applicationId = "dev.mutwakil.androidide.sketchtoui.plugin"
         minSdk = 28
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.0.0"
+        versionCode = 4
+        versionName = "3.0.0"
     }
 
     buildFeatures {

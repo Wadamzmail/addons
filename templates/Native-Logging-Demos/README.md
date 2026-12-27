@@ -1,6 +1,6 @@
 # Native Logging Demos
 
-A [Code on the Go](https://github.com/appdevforall/CodeOnTheGo) template bundle that adds two
+A [AndroidIDE-Dev](https://github.com/appdevforall/CodeOnTheGo) template bundle that adds two
 native projects to the New Project screen. Each shows how to write to the IDE's **App Logs**
 window from native code.
 
@@ -17,7 +17,7 @@ Both offer Kotlin or Java for `MainActivity`, which has one button that calls th
 - **The NDK-Installer plugin.** It installs the NDK and CMake that `externalNativeBuild`
   needs. Without it the build fails at the CMake step. `app/build.gradle.kts` pins
   `ndkVersion` to the NDK that plugin installs.
-- **A debug build.** Code on the Go injects LogSender, which forwards the app's log to App
+- **A debug build.** AndroidIDE-Dev injects LogSender, which forwards the app's log to App
   Logs, into debuggable variants only.
 - **The project open in the editor**, with *Developer Options -> Enable LogSender* on (the
   default).
@@ -38,7 +38,7 @@ line as raw text.
   works for every package name, and a mismatch fails when the library loads rather than at
   the first call.
 - **`arm64-v8a` only**, because that is what the NDK-Installer plugin's toolchain targets.
-- **The skeleton is the built-in Empty Activity** from `core.cgt`, plus the
+- **The skeleton is the built-in Empty Activity** from `core.ait`, plus the
   `externalNativeBuild` block and `src/main/cpp/`.
 
 ## Build and test

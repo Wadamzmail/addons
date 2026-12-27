@@ -1,4 +1,4 @@
-# AI Code Suggestions plugin for Code on the Go
+# AI Code Suggestions plugin for AndroidIDE-Dev
 
 **Requires the AI Core addon and an AI backend.** This plugin holds no model of
 its own. It asks AI Core for every completion, so install AI Core and a backend
@@ -55,7 +55,7 @@ Prerequisites: Android SDK (API 33+), JDK 21. Create `local.properties` with
 
 ```bash
 cd plugins/AI-Code-Suggestions
-./gradlew assemblePlugin          # release  -> build/plugin/ai-code-suggestions.cgp
+./gradlew assemblePlugin          # release  -> build/plugin/ai-code-suggestions.aip
 ./gradlew assemblePluginDebug     # debug variant
 ```
 
@@ -64,8 +64,8 @@ The build resolves `plugin-api.jar` from the repo-root `../../libs/`.
 ## Installation
 
 1. Build and install **`ai-core` first** (see [`../ai-core/README.md`](../ai-core/README.md)).
-2. Build this plugin, install `build/plugin/ai-code-suggestions.cgp` via
-   Code on the Go's Plugin Manager, and restart the IDE.
+2. Build this plugin, install `build/plugin/ai-code-suggestions.aip` via
+   AndroidIDE-Dev's Plugin Manager, and restart the IDE.
 3. Install an AI backend and choose it in **Preferences → Configuration → Agent**.
 
 ## Key classes
@@ -75,4 +75,4 @@ The build resolves `plugin-api.jar` from the repo-root `../../libs/`.
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / Code on the Go.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.

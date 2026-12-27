@@ -90,8 +90,8 @@
 
 <header>
   <h1>Python Tools</h1>
-  <p class="subtitle">Python and Flask project templates with a native run experience for Code on the Go</p>
-  <div class="meta">Version 2.2.1 &middot; Author: App Dev For All &middot; Package: <code>com.appdevforall.python.plugin</code></div>
+  <p class="subtitle">Python and Flask project templates with a native run experience for AndroidIDE-Dev</p>
+  <div class="meta">Version 2.2.1 &middot; Author: App Dev For All &middot; Package: <code>dev.mutwakil.androidide.python.plugin</code></div>
 </header>
 
 <nav>
@@ -110,7 +110,7 @@
 <section id="overview">
   <h2>1. Executive Overview</h2>
   <p>
-    Python Tools is a Code on the Go plugin that adds two new project types,
+    Python Tools is an AndroidIDE-Dev plugin that adds two new project types,
     a <strong>Flask web app</strong> and a minimal <strong>Python starter</strong>,
     and makes them runnable on the device. It is a reference example of how a
     plugin adds a language and its project templates.
@@ -141,7 +141,7 @@
   <p>
     The plugin registers two templates with the host's template service.
     Both render from <code>.peb</code> (Pebble) assets bundled in the
-    <code>.cgp</code>:
+    <code>.aip</code>:
   </p>
   <ul>
     <li><strong>Python Flask App:</strong> a Flask web app with routes, HTML
@@ -306,8 +306,8 @@ ctypes.CDLL("libc.so").prctl(1, signal.SIGKILL)  # PR_SET_PDEATHSIG</code></pre>
   <pre><code>cd plugins/Python-Tools
 ./gradlew assemblePlugin</code></pre>
   <p>
-    The resulting <code>.cgp</code> lands under <code>build/plugin/</code>.
-    Install it from inside Code on the Go via the Plugin Manager. Then:
+    The resulting <code>.aip</code> lands under <code>build/plugin/</code>.
+    Install it from inside AndroidIDE-Dev via the Plugin Manager. Then:
   </p>
   <ol>
     <li>Create a project from <strong>Python Flask App</strong> or
@@ -337,7 +337,7 @@ ctypes.CDLL("libc.so").prctl(1, signal.SIGKILL)  # PR_SET_PDEATHSIG</code></pre>
 </section>
 
 <footer>
-  Python Tools Plugin Documentation &middot; Version 2.2.1 &middot; com.appdevforall.python.plugin
+  Python Tools Plugin Documentation &middot; Version 2.2.1 &middot; dev.mutwakil.androidide.python.plugin
 </footer>
 
 </body>

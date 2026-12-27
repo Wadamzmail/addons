@@ -1,7 +1,7 @@
 # Share Your Apps Server
 
 An Android app that serves the store published by the **Share Your Apps** plugin for
-[Code On The Go](https://github.com/appdevforall/CodeOnTheGo). People on the same Wi-Fi
+[AndroidIDE-Dev](https://github.com/appdevforall/CodeOnTheGo). People on the same Wi-Fi
 network or hotspot open the store in their phone's browser to download the owner's apps
 and their source. No internet or accounts are needed.
 
@@ -26,7 +26,7 @@ The full design is in the Share Your Apps design document (ADFA-6207).
 
 ## Building
 
-Open the project in Code On The Go and build it. `minSdk` is 28, the same as Code On The Go.
+Open the project in AndroidIDE-Dev and build it. `minSdk` is 28, the same as AndroidIDE-Dev.
 
 Release builds are signed in CI with the server's own release key, from repository secrets; see
 *The release signing key* in the design document. The copy the plugin bundles and the copy
@@ -45,7 +45,7 @@ The plugin installs this app when it's missing or older than the copy it carries
 
 The help text lives in `help/build_help_db.py`, which generates
 `app/src/main/assets/web_server_documentation.db`. It uses the same tables, columns and
-queries as Code On The Go's `documentation.db`, with every page stored as plain HTML.
+queries as AndroidIDE-Dev's `documentation.db`, with every page stored as plain HTML.
 
 The app copies the database only when its `versionCode` changes. If you edit the help
 text, rebuild the database, then raise `versionCode` before building, or the old help stays
@@ -66,17 +66,17 @@ fail, names them. They run on a computer's Java, not on Android:
 
 - **Start Gradle with `sh`.** Shared storage doesn't keep the executable bit, so `./gradlew` won't
   run there. Use `sh ./gradlew testDebugUnitTest` instead.
-- **Use CodeOnTheGo's `aapt2`.** Run from a terminal, Gradle downloads the standard `aapt2`, which
+- **Use AndroidIDE-Dev's `aapt2`.** Run from a terminal, Gradle downloads the standard `aapt2`, which
   is built for Linux computers and can't run on a phone. The build then fails at
-  `processDebugResources` with `Syntax error: word unexpected (expecting ")")`. CodeOnTheGo
+  `processDebugResources` with `Syntax error: word unexpected (expecting ")")`. AndroidIDE-Dev
   supplies its own `aapt2` to builds it starts, but not to a terminal, so pass it to Gradle:
 
-      sh ./gradlew testDebugUnitTest -Pandroid.aapt2FromMavenOverride=/data/data/org.appdevforall.codeonthego/files/home/android-sdk/build-tools/36.0.0/aapt2
+      sh ./gradlew testDebugUnitTest -Pandroid.aapt2FromMavenOverride=/data/data/dev.mutwakil.androidide/files/home/android-sdk/build-tools/36.0.0/aapt2
 
-  That's where CodeOnTheGo keeps it, with build tools 36.0.0. If a different version of
-  CodeOnTheGo keeps it elsewhere, find it with
+  That's where AndroidIDE-Dev keeps it, with build tools 36.0.0. If a different version of
+  AndroidIDE-Dev keeps it elsewhere, find it with
 
-      find /data/data/org.appdevforall.codeonthego/files -name aapt2 -type f 2>/dev/null | grep -v transforms
+      find /data/data/dev.mutwakil.androidide/files -name aapt2 -type f 2>/dev/null | grep -v transforms
 
   and check a copy with `<path> version`, which should print `Android Asset Packaging Tool (aapt) 2.…`.
 

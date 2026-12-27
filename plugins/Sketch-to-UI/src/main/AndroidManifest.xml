@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="com.appdevforall.sketchtoui.plugin" />
+            android:value="dev.mutwakil.androidide.sketchtoui.plugin" />
 
         <meta-data
             android:name="plugin.name"
@@ -17,7 +17,7 @@
             android:name="plugin.version"
             android:value="${pluginVersion}" />
 
-        <!-- Build provenance (ADFA-5256): the commit and commit-date this .cgp was
+        <!-- Build provenance (ADFA-5256): the commit and commit-date this .aip was
              built from. Both placeholders are always supplied by the plugin builder. -->
         <meta-data
             android:name="plugin.vcs_revision"
@@ -45,7 +45,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="com.appdevforall.sketchtoui.plugin.SketchToUiPlugin" />
+            android:value="dev.mutwakil.androidide.sketchtoui.plugin.SketchToUiPlugin" />
 
         <meta-data
             android:name="plugin.sidebar_items"

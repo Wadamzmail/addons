@@ -1,6 +1,6 @@
-# AI Agent Gemini plugin for CodeOnTheGo
+# AI Agent Gemini plugin for AndroidIDE-Dev
 
-Google Gemini API inference for CodeOnTheGo's AI plugins. Registers itself as the
+Google Gemini API inference for AndroidIDE-Dev's AI plugins. Registers itself as the
 `gemini` backend with [`ai-core`](../AI-Core/)'s `LlmInferenceService`, which is
 what `ai-core`'s Agent chat, `Code-Suggestions`, `Speech-to-Text` and
 `Vector-Search` actually talk to.
@@ -17,7 +17,7 @@ Prerequisites: Android SDK (API 33+), JDK 21. Create `local.properties` with
 
 ```bash
 cd plugins/AI-Agent-Gemini
-../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-gemini.cgp
+../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-gemini.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ```
 
@@ -40,8 +40,8 @@ re-encrypted here.
 
 Install **`ai-core` as well** — without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
-ai-core activate. Copy `build/plugin/ai-agent-gemini.cgp` to the device, install
-via CodeOnTheGo's Plugin Manager, then restart the IDE.
+ai-core activate. Copy `build/plugin/ai-agent-gemini.aip` to the device, install
+via AndroidIDE-Dev's Plugin Manager, then restart the IDE.
 
 ## Cross-plugin contract
 
@@ -92,13 +92,13 @@ needs `GeminiPromptConfig` and its parser; a new name needs `GeminiPromptVariabl
 
 The engine and the YAML plumbing (`PromptTemplateEngine`, `PromptConfigLoader`,
 `PromptConfigStore`, `PromptConfigObject`, ...) are the IDE's, in `plugin-api.jar`'s
-`org.appdevforall.codeonthego.plugins.ai.prompt`, shared with ai-core and the other backends.
+`dev.mutwakil.androidide.plugins.ai.prompt`, shared with ai-core and the other backends.
 Only `GeminiPromptConfig`, its mapping in `GeminiPromptConfigParser`, and `sharedPromptConfig` are this plugin's own.
 
 ## Key classes
 
 Every source file sits in a package named for its layer; nothing is loose at the
-root of `org/appdevforall/codeonthego/plugins/aiagentgemini/`.
+root of `dev/mutwakil/androidide/plugins/aiagentgemini/`.
 
 - `plugin/GeminiPlugin.kt` — plugin entry point; registers the backend with ai-core
 - `backend/GeminiBackend.kt` — the REST transport, streaming (SSE), embeddings and model catalog
@@ -115,4 +115,4 @@ root of `org/appdevforall/codeonthego/plugins/aiagentgemini/`.
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / CodeOnTheGo.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.

@@ -1,6 +1,6 @@
 # Get AI Models
 
-A Code on the Go plugin that adds a **Get AI Models** tab to the project editor's bottom drawer. The
+An AndroidIDE-Dev plugin that adds a **Get AI Models** tab to the project editor's bottom drawer. The
 tab lists a bundled catalog of small GGUF language-model files; each row downloads one `.gguf`
 to `/sdcard/Download` and verifies its SHA-256.
 
@@ -13,7 +13,7 @@ record — which entries passed the checksum — so a verified file is not forgo
 
 ```sh
 cd get-ai-models
-../gradlew assemblePlugin        # release .cgp -> build/plugin/get-ai-models.cgp
+../gradlew assemblePlugin        # release .aip -> build/plugin/get-ai-models.aip
 ../gradlew assemblePluginDebug   # debug variant
 ../gradlew test                  # re-validates the shipped catalog asset
 ```
@@ -22,7 +22,7 @@ Uses the shared repo-root Gradle wrapper and the shared repo-root `libs/` jars �
 wrapper or jars of its own. A `local.properties` containing `sdk.dir=<path-to-android-sdk>` is
 required.
 
-Install the resulting `.cgp` through Code on the Go's Plugin Manager, then open a project and look in
+Install the resulting `.aip` through AndroidIDE-Dev's Plugin Manager, then open a project and look in
 the editor's bottom drawer.
 
 ## Supported IDE versions
@@ -154,7 +154,7 @@ per-entry evidence, the rejected candidates and why, and the procedure for addin
 Long-press the tab, any row, or the Download / Cancel / Verify / Delete controls for Tier 1/Tier 2
 tooltips (six entries); the tab's tooltip links to the full offline guide bundled at
 `src/main/assets/docs/index.html`. Registered through `DocumentationExtension` under the category
-`plugin_org.appdevforall.getaimodels`.
+`plugin_dev.mutwakil.androidide.getaimodels`.
 
 ## Permissions
 

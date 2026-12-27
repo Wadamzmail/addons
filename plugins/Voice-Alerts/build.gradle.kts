@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -10,15 +10,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "org.appdevforall.voicealerts"
+    namespace = "dev.mutwakil.androidide.voicealerts"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.appdevforall.voicealerts"
+        applicationId = "dev.mutwakil.androidide.voicealerts"
         minSdk = 28
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "3.0.0"
     }
 
     buildTypes {

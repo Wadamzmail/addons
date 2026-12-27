@@ -9,13 +9,13 @@
 <body>
 
 <h1>Building the XKCD Plugin</h1>
-<p class="lede">A 7-step tour of how a small Code on the Go plugin is
+<p class="lede">A 7-step tour of how a small AndroidIDE-Dev plugin is
 built end-to-end. Each step adds one capability and teaches one
 plugin-platform concept. The whole plugin is under 300 lines of
 Kotlin — small enough to read top-to-bottom in an evening.</p>
 
 <div class="callout">
-    <b>What you'll build.</b> An "XKCD" tab in CoGo's editor bottom
+    <b>What you'll build.</b> An "XKCD" tab in AndroidIDE-Dev's editor bottom
     sheet. A 5-button row above the comic
     (<em>|&lt; · Prev · Random · Next · &gt;|</em>) mirrors
     xkcd.com's own navigation bar; the panel defaults to the latest
@@ -43,7 +43,7 @@ Get this right and the rest is opt-in.</p>
     private lateinit var context: PluginContext
 
     companion object {
-        const val PLUGIN_ID = "org.appdevforall.randomxkcd"
+        const val PLUGIN_ID = "dev.mutwakil.androidide.randomxkcd"
     }
 
     override fun initialize(context: PluginContext): Boolean {
@@ -86,11 +86,11 @@ to find your plugin and what host resources you're allowed to touch.</p>
         android:theme="@style/PluginTheme"&gt;
 
         &lt;meta-data android:name="plugin.id"
-                   android:value="org.appdevforall.randomxkcd" /&gt;
+                   android:value="dev.mutwakil.androidide.randomxkcd" /&gt;
         &lt;meta-data android:name="plugin.name"
                    android:value="Random XKCD" /&gt;
         &lt;meta-data android:name="plugin.main_class"
-                   android:value="org.appdevforall.randomxkcd.XkcdRandomPlugin" /&gt;
+                   android:value="dev.mutwakil.androidide.randomxkcd.XkcdRandomPlugin" /&gt;
         &lt;meta-data android:name="plugin.permissions"
                    android:value="network.access" /&gt;
     &lt;/application&gt;
@@ -127,7 +127,7 @@ else.</p>
 <h2>3. The bottom-sheet tab UI</h2>
 
 <p class="why"><b>Why you care:</b> bottom-sheet tabs are the primary
-place small plugins live in CoGo. They appear alongside Build Output,
+place small plugins live in AndroidIDE-Dev. They appear alongside Build Output,
 App Logs, IDE Logs, etc. — visible without leaving the editor. You
 register one with <code>UIExtension.getEditorTabs()</code> and
 provide a Fragment factory.</p>
@@ -361,7 +361,7 @@ image-aware app — it pastes the image, not the URL.</p>
 
 <h2>7. Three-tier tooltip for plugin help</h2>
 
-<p class="why"><b>Why you care:</b> CoGo has a per-plugin help API.
+<p class="why"><b>Why you care:</b> AndroidIDE-Dev has a per-plugin help API.
 A user long-presses your plugin's tab and gets in-IDE help that you
 provide. Three tiers, progressively-detailed: a one-liner, then an
 HTML detail panel, then a full HTML walkthrough page (this page).
@@ -419,7 +419,7 @@ just works.</p>
 <p class="callout-inline"><b>To preview the Tier 3 page outside the
 IDE:</b> just open <code>random-xkcd/src/main/assets/docs/index.html</code>
 in any browser. It renders identically; the localhost:6174 URL is
-only used when the host serves it inside CoGo.</p>
+only used when the host serves it inside AndroidIDE-Dev.</p>
 
 <h2>The sandbox model in one screen</h2>
 

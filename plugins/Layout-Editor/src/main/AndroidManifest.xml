@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.codeonthego.layouteditor" />
+            android:value="dev.mutwakil.androidide.layouteditor" />
 
         <meta-data
             android:name="plugin.name"
@@ -35,7 +35,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.codeonthego.layouteditor.LayoutEditorPlugin" />
+            android:value="dev.mutwakil.androidide.layouteditor.LayoutEditorPlugin" />
 
         <meta-data
             android:name="plugin.icon_day"

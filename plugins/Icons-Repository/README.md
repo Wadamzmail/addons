@@ -10,15 +10,15 @@ This plugin was originally created by [OMAR HAIDAR](https://github.com/omar-haid
 
 ### **Project overview**
 
-A plugin to help add drawable icons to your Android project on the Code on the Go IDE.
+A plugin to help add drawable icons to your Android project on the AndroidIDE-Dev IDE.
 
 ### **Requirements and dependencies**
 
-*   **Supported Code on the Go versions:** 26.42 – 26.99
+*   **Supported AndroidIDE-Dev versions:** 26.42 – 26.99
 
 ### **Installation**
 
-Install using the Plugin Manager in Code on the Go.
+Install using the Plugin Manager in AndroidIDE-Dev.
 
 ### **Building from source**
 
@@ -34,7 +34,7 @@ Build command:
 ./gradlew assemblePlugin
 ```
 
-The signed `.cgp` artifact is written to `build/plugin/icons-repository.cgp`. Use `./gradlew assemblePluginDebug` for the debug variant.
+The signed `.aip` artifact is written to `build/plugin/icons-repository.aip`. Use `./gradlew assemblePluginDebug` for the debug variant.
 
 ### **Usage**
 

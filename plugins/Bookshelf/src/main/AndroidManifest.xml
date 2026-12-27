@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.bookshelfplugin" />
+            android:value="dev.mutwakil.androidide.bookshelfplugin" />
 
         <meta-data
             android:name="plugin.name"
@@ -19,7 +19,7 @@
 
         <meta-data
             android:name="plugin.description"
-            android:value="Adds reference materials and textbooks that you can access from the Bookshelf page in Code on the Go's help." />
+            android:value="Adds reference materials and textbooks that you can access from the Bookshelf page in AndroidIDE-Dev's help." />
 
         <meta-data
             android:name="plugin.author"
@@ -39,7 +39,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.bookshelfplugin.BookshelfPlugin" />
+            android:value="dev.mutwakil.androidide.bookshelfplugin.BookshelfPlugin" />
 
         <!-- Plugin Manager icons (day/night). Required for debug installs. -->
         <meta-data

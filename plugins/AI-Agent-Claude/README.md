@@ -1,6 +1,6 @@
-# AI Agent Claude plugin for CodeOnTheGo
+# AI Agent Claude plugin for AndroidIDE-Dev
 
-Claude inference for CodeOnTheGo's AI plugins. Registers itself as the `claude`
+Claude inference for AndroidIDE-Dev's AI plugins. Registers itself as the `claude`
 backend with [`ai-core`](../AI-Core/)'s `LlmInferenceService`, which is what
 `ai-core`'s Agent chat, `Code-Suggestions` and `Speech-to-Text` talk to.
 
@@ -25,7 +25,7 @@ Prerequisites: Android SDK (API 33+), JDK 21. Create `local.properties` with
 
 ```bash
 cd plugins/AI-Agent-Claude
-../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-claude.cgp
+../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-claude.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ../../gradlew testDebugUnitTest       # the JVM unit tests
 ```
@@ -118,8 +118,8 @@ one printable token, no whitespace or line breaks.
 
 Install **`ai-core` as well**; without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
-ai-core activate. Copy `build/plugin/ai-agent-claude.cgp` to the device, install
-via CodeOnTheGo's Plugin Manager, then restart the IDE.
+ai-core activate. Copy `build/plugin/ai-agent-claude.aip` to the device, install
+via AndroidIDE-Dev's Plugin Manager, then restart the IDE.
 
 ## System prompt config
 
@@ -160,7 +160,7 @@ needs `ClaudePromptConfig` and its parser; a new name needs `ClaudePromptVariabl
 
 The engine and the YAML plumbing (`PromptTemplateEngine`, `PromptConfigLoader`,
 `PromptConfigStore`, `PromptConfigObject`, ...) are the IDE's, in `plugin-api.jar`'s
-`org.appdevforall.codeonthego.plugins.ai.prompt`, shared with ai-core and the other backends.
+`dev.mutwakil.androidide.plugins.ai.prompt`, shared with ai-core and the other backends.
 Only `ClaudePromptConfig`, its mapping in `ClaudePromptConfigParser`, and `sharedPromptConfig` are this plugin's own.
 
 ## Key classes
@@ -184,4 +184,4 @@ Only `ClaudePromptConfig`, its mapping in `ClaudePromptConfigParser`, and `share
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / CodeOnTheGo.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.

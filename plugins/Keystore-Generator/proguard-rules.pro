@@ -18,12 +18,12 @@
 #-renamesourcefileattribute SourceFile
 
 # Keep plugin classes
--keep class com.appdevforall.keygen.plugin.** { *; }
+-keep class dev.mutwakil.androidide.keygen.plugin.** { *; }
 
 # Keep BouncyCastle classes
 -keep class org.bouncycastle.** { *; }
 -dontwarn org.bouncycastle.**
 
 # Keep AndroidIDE plugin API classes
--keep class org.appdevforall.codeonthego.plugins.** { *; }
--dontwarn org.appdevforall.codeonthego.plugins.**
+-keep class dev.mutwakil.androidide.plugins.** { *; }
+-dontwarn dev.mutwakil.androidide.plugins.**

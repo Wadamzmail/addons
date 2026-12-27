@@ -3,14 +3,14 @@
   "id": "P01",
   "guide": "plugin",
   "section": "Installing the plugin",
-  "title": "Code On The Go's Addons Manager, installing the plugin",
+  "title": "AndroidIDE-Dev's Addons Manager, installing the plugin",
   "key": [
    [
     1,
     "Install the plugin."
    ]
   ],
-  "how": "In Code On The Go, open the Addons Manager, and choose the Share Your Apps .cgp file. Capture the screen that asks to install it.",
+  "how": "In AndroidIDE-Dev, open the Addons Manager, and choose the Share Your Apps .aip file. Capture the screen that asks to install it.",
   "real": true,
   "captured": true
  },
@@ -91,7 +91,7 @@
    ],
    [
     2,
-    "The Code On The Go project it comes from."
+    "The AndroidIDE-Dev project it comes from."
    ],
    [
     3,
@@ -248,10 +248,10 @@
   "key": [
    [
     1,
-    "Open <b>Settings</b>, and allow Code On The Go to install apps. Needed once, for Share Your Apps Server."
+    "Open <b>Settings</b>, and allow AndroidIDE-Dev to install apps. Needed once, for Share Your Apps Server."
    ]
   ],
-  "how": "On a phone where Code On The Go has never installed an app, publish for the first time, and capture Android's prompt.",
+  "how": "On a phone where AndroidIDE-Dev has never installed an app, publish for the first time, and capture Android's prompt.",
   "real": true,
   "captured": true
  },
@@ -320,14 +320,14 @@
   "key": [
    [
     1,
-    "A short explanation, after long-pressing a heading. Code On The Go adds a note that it comes from a plugin."
+    "A short explanation, after long-pressing a heading. AndroidIDE-Dev adds a note that it comes from a plugin."
    ],
    [
     2,
     "<b>+ See more</b>, for detail and a help page."
    ]
   ],
-  "how": "Long-press the PIN (optional) heading. Code On The Go draws this: capture its real look.",
+  "how": "Long-press the PIN (optional) heading. AndroidIDE-Dev draws this: capture its real look.",
   "real": true,
   "captured": true
  },

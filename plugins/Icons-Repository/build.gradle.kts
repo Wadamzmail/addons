@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -11,10 +11,10 @@ pluginBuilder {
 }
 
 android {
-    namespace = "dev.omar.plugin.iconsrepo"
+    namespace = "dev.mutwakil.androidide.iconsrepo"
     compileSdk = 36
     defaultConfig {
-        applicationId = "dev.omar.plugin.iconsrepo"
+        applicationId = "dev.mutwakil.androidide.iconsrepo"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

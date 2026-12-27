@@ -33,7 +33,7 @@
 <body>
 
 <h1>Get AI Models</h1>
-<p class="subtitle">A Code on the Go plugin that adds a "Get AI Models" tab to the project editor's
+<p class="subtitle">An AndroidIDE-Dev plugin that adds a "Get AI Models" tab to the project editor's
 bottom drawer, listing a curated catalog of small GGUF language-model files and downloading them to
 the device with a SHA-256 gate.</p>
 
@@ -272,9 +272,9 @@ memory is never read, so the user is informed rather than gated.</p>
 <h2>Technical architecture</h2>
 
 <h3>Shape</h3>
-<p>A standard Code on the Go plugin: an Android application module that installs as a library,
-applying <code>org.appdevforall.codeonthego.plugins.build</code> and packaged by
-<code>assemblePlugin</code> into <code>build/plugin/get-ai-models.cgp</code>. The IDE API arrives as
+<p>A standard AndroidIDE-Dev plugin: an Android application module that installs as a library,
+applying <code>dev.mutwakil.androidide.plugins.build</code> and packaged by
+<code>assemblePlugin</code> into <code>build/plugin/get-ai-models.aip</code>. The IDE API arrives as
 <code>compileOnly(files("../../libs/plugin-api.jar"))</code> from the shared repo-root
 <code>libs/</code>, and the build uses the shared repo-root Gradle wrapper.</p>
 
@@ -287,7 +287,7 @@ applying <code>org.appdevforall.codeonthego.plugins.build</code> and packaged by
     <li><code>UIExtension.getEditorTabs()</code> - contributes the single bottom-drawer
     <code>TabItem</code>, whose factory produces a fresh <code>ModelCatalogFragment</code>.</li>
     <li><code>DocumentationExtension</code> - registers three tooltip entries (tab, row, download
-    button) under the category <code>plugin_org.appdevforall.getaimodels</code>, each with a Tier 1
+    button) under the category <code>plugin_dev.mutwakil.androidide.getaimodels</code>, each with a Tier 1
     summary and Tier 2 detail, and points Tier 3 at <code>assets/docs/index.html</code>.</li>
 </ul>
 
@@ -446,7 +446,7 @@ not a real installed UID and takes the IDE down with a <code>SecurityException</
 
 <h3>Build</h3>
 <pre>cd plugins/Get-AI-Models
-../../gradlew assemblePlugin        # release .cgp -> build/plugin/get-ai-models.cgp
+../../gradlew assemblePlugin        # release .aip -> build/plugin/get-ai-models.aip
 ../../gradlew assemblePluginDebug   # debug variant
 ../../gradlew test                  # validates the shipped catalog asset</pre>
 <p>The plugin uses the shared repo-root Gradle wrapper and the shared repo-root
@@ -454,7 +454,7 @@ not a real installed UID and takes the IDE down with a <code>SecurityException</
 <code>local.properties</code> with <code>sdk.dir=</code> is required.</p>
 
 <h3>Install</h3>
-<p>Copy the <code>.cgp</code> to the device and install it through Code on the Go's Plugin Manager,
+<p>Copy the <code>.aip</code> to the device and install it through AndroidIDE-Dev's Plugin Manager,
 then open a project.</p>
 
 <h3>Use</h3>

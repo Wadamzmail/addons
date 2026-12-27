@@ -1,6 +1,6 @@
 # Fun and Games LibGDX
 
-A [Code on the Go](https://github.com/appdevforall/CodeOnTheGo) template bundle that adds
+A [AndroidIDE-Dev](https://github.com/appdevforall/CodeOnTheGo) template bundle that adds
 **three small Android games** built with [libGDX](https://libgdx.com/) 1.13.1 to the New Project
 screen. Each one creates a complete, playable game project that builds and runs on the device.
 They are ports of the jMonkeyEngine games in [`../Fun-and-Games-JME`](../Fun-and-Games-JME).
@@ -13,8 +13,8 @@ They are ports of the jMonkeyEngine games in [`../Fun-and-Games-JME`](../Fun-and
 
 ## How it works
 
-There is no code. The bundle is a `.cgt` file: a zip of the three directories plus
-`templates.json`, which Code on the Go reads directly. Install it under **Preferences →
+There is no code. The bundle is a `.ait` file: a zip of the three directories plus
+`templates.json`, which AndroidIDE-Dev reads directly. Install it under **Preferences →
 Extensions Manager → Templates** with the **+** button, and the three templates appear in
 **New Project**. Nothing to enable, no permissions.
 
@@ -38,7 +38,7 @@ compatibility tokens.
   go into `app/libs/`: a Copy task owns its whole destination, so Gradle would count the jars
   there as its output and fail the compile for using them without depending on it.
 - **AndroidX:** libGDX needs `androidx.core` at runtime. A local `.aar` does not carry its
-  dependencies, so `app/build.gradle` declares `androidx.core:core` directly. Code on the Go
+  dependencies, so `app/build.gradle` declares `androidx.core:core` directly. AndroidIDE-Dev
   resolves `androidx.*` only from its offline Maven repository, which lacks some of what newer
   `androidx.core` releases pull in, so the templates force versions the repository has:
 
@@ -49,7 +49,7 @@ compatibility tokens.
   | `androidx.annotation:annotation` | 1.8.1 |
   | `androidx.lifecycle:lifecycle-runtime`, `lifecycle-common` | 2.5.1 |
 
-  These match the versions Code on the Go's own AndroidX templates use.
+  These match the versions AndroidIDE-Dev's own AndroidX templates use.
 
 ## Controls
 
@@ -77,11 +77,11 @@ A hardware keyboard also works (arrow keys, space, WASD).
 
 ## Building
 
-The `.cgt` is **never committed**. The publish workflow generates it. To build one locally:
+The `.ait` is **never committed**. The publish workflow generates it. To build one locally:
 
 ```sh
 ./scripts/build-templates.sh Fun-and-Games-LibGDX
-unzip -l dist/fun-and-games-libgdx.cgt
+unzip -l dist/fun-and-games-libgdx.ait
 ```
 
 See [`../README.md`](../README.md) for authoring guidance and the format reference.

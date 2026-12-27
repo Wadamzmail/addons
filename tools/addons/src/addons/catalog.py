@@ -53,10 +53,10 @@ def schema_file(root: Path, version: int) -> Path:
 
 def artifact_suffix(addon: Path) -> str:
     """What this addon downloads as: a plugin compiles, a template zips."""
-    return "cgt" if discover.is_template(addon) else "cgp"
+    return "ait" if discover.is_template(addon) else "aip"
 
 
-def entry(root: Path, addon: Path, cgp: Path, archive: Path | None,
+def entry(root: Path, addon: Path, aip: Path, archive: Path | None,
           base: str = BASE, schema_version: int = LATEST) -> dict:
     # Named schema_version, not version: `version` is already the addon's own
     # version string a few lines down, and the two silently collided once.
@@ -84,9 +84,9 @@ def entry(root: Path, addon: Path, cgp: Path, archive: Path | None,
         "iconDarkUrl": f"{base}/p/{slug}-night.png",
         "pageUrl": f"{base}/p/{slug}.html",
         "sourceUrl": f"{REPO}/tree/{REF}/{relative}",
-        "download": _file(cgp, f"{base}/dl/{slug}.{artifact_suffix(addon)}"),
+        "download": _file(aip, f"{base}/dl/{slug}.{artifact_suffix(addon)}"),
     }
-    # A template ships no source tarball: the .cgt is plain text throughout, so
+    # A template ships no source tarball: the .ait is plain text throughout, so
     # the download already is the source, and sourceUrl above points at the
     # directory (ADFA-6252). sourceTarball is therefore optional from
     # schemaVersion 2 on, and consumers must tolerate its absence.
@@ -108,8 +108,8 @@ def build(root: Path, dist: Path, base: str = BASE,
         if schema_version == LEGACY and discover.is_template(addon):
             continue
         slug = model.slug(addon.name)
-        cgp = dist / f"{slug}.{artifact_suffix(addon)}"
-        required = [cgp]
+        aip = dist / f"{slug}.{artifact_suffix(addon)}"
+        required = [aip]
         archive = None
         if not discover.is_template(addon):
             archive = dist / f"{slug}-src.tar.gz"
@@ -118,7 +118,7 @@ def build(root: Path, dist: Path, base: str = BASE,
             if not f.exists():
                 raise RuntimeError(f"{addon.name}: {f.name} is missing from {dist}")
         entries.append(
-            entry(root, addon, cgp, archive, base.rstrip('/'), schema_version))
+            entry(root, addon, aip, archive, base.rstrip('/'), schema_version))
 
     document = {
         "schemaVersion": schema_version,

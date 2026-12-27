@@ -7,7 +7,7 @@
 
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.composepreview" />
+            android:value="dev.mutwakil.androidide.composepreview" />
 
         <meta-data
             android:name="plugin.name"
@@ -35,7 +35,7 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.composepreview.ComposePreviewPlugin" />
+            android:value="dev.mutwakil.androidide.composepreview.ComposePreviewPlugin" />
 
         <meta-data
             android:name="plugin.icon_day"

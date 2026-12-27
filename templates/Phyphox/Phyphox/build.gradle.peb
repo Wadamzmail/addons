@@ -1,4 +1,4 @@
-// Code on the Go adds its on-device Maven repository to this block, so the plugins resolve offline.
+// AndroidIDE-Dev adds its on-device Maven repository to this block, so the plugins resolve offline.
 buildscript {
     repositories {
         google()

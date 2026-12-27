@@ -129,7 +129,7 @@ cd tools/addons && uv sync
 from pathlib import Path
 from addons import discover
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 
 def make_addon(root: Path, path: str, is_addon: bool = True) -> None:
@@ -166,7 +166,7 @@ Expected: FAIL with `ModuleNotFoundError: No module named 'addons.discover'`
 # tools/addons/src/addons/discover.py
 from pathlib import Path
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 
 def read_skip(root: Path) -> set[str]:
@@ -332,10 +332,10 @@ Expected: PASS, 4 tests
 from pathlib import Path
 from addons import check
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 MANIFEST = """<manifest><application>
-<meta-data android:name="plugin.id" android:value="com.appdevforall.keygen.plugin" />
+<meta-data android:name="plugin.id" android:value="dev.mutwakil.androidide.keygen.plugin" />
 <meta-data android:name="plugin.name" android:value="{name}" />
 </application></manifest>"""
 
@@ -519,7 +519,7 @@ import json
 from pathlib import Path
 from addons import check
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 GOOD = {
     "summary": "Creates and manages app signing keystores on the device.",
@@ -666,7 +666,7 @@ from pathlib import Path
 MANIFEST = """<manifest><application>
     <meta-data
         android:name="plugin.id"
-        android:value="com.appdevforall.keygen.plugin" />
+        android:value="dev.mutwakil.androidide.keygen.plugin" />
     <meta-data
         android:name="plugin.version"
         android:value="{version}" />
@@ -684,7 +684,7 @@ def make(tmp_path: Path, version: str, build: str = "") -> Path:
 
 def test_reads_the_plugin_id(tmp_path):
     addon = make(tmp_path, "${pluginVersion}")
-    assert model.plugin_id(addon) == "com.appdevforall.keygen.plugin"
+    assert model.plugin_id(addon) == "dev.mutwakil.androidide.keygen.plugin"
 
 
 def test_a_placeholder_falls_back_to_the_default(tmp_path):
@@ -802,7 +802,7 @@ import pytest
 
 from addons import tarball
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 
 def make_repo(tmp_path: Path) -> Path:
@@ -1023,9 +1023,9 @@ git commit -m "Build and verify source tarballs"
 
 **Interfaces:**
 - Consumes: `discover.find_addons`, `model.slug`, `model.display_name`, `model.plugin_id`, `model.version`.
-- Produces: `catalog.entry(root, addon, cgp, archive) -> dict`, `catalog.build(root: Path, dist: Path) -> dict`.
+- Produces: `catalog.entry(root, addon, aip, archive) -> dict`, `catalog.build(root: Path, dist: Path) -> dict`.
 
-`build` expects `dist/<slug>.cgp` and `dist/<slug>-src.tar.gz` for every addon.
+`build` expects `dist/<slug>.aip` and `dist/<slug>-src.tar.gz` for every addon.
 
 - [x] **Step 1: Write the schema**
 
@@ -1099,7 +1099,7 @@ import pytest
 
 from addons import catalog
 
-PREDICATE = "com.itsaky.androidide.plugins.build"
+PREDICATE = "dev.mutwakil.androidide.plugins.build"
 
 METADATA = {
     "summary": "Creates and manages app signing keystores on the device.",
@@ -1115,7 +1115,7 @@ METADATA = {
 MANIFEST = """<manifest><application>
     <meta-data
         android:name="plugin.id"
-        android:value="com.appdevforall.keygen.plugin" />
+        android:value="dev.mutwakil.androidide.keygen.plugin" />
     <meta-data
         android:name="plugin.version"
         android:value="${pluginVersion}" />
@@ -1130,7 +1130,7 @@ def make(tmp_path: Path, build_extra: str = "") -> Path:
     (addon / "addon.json").write_text(json.dumps(METADATA))
     dist = tmp_path / "dist"
     dist.mkdir()
-    (dist / "keystore-generator.cgp").write_bytes(b"cgp")
+    (dist / "keystore-generator.aip").write_bytes(b"aip")
     (dist / "keystore-generator-src.tar.gz").write_bytes(b"tar")
     return dist
 
@@ -1143,7 +1143,7 @@ def test_builds_a_valid_entry(tmp_path):
     assert entry["type"] == "plugin"
     assert entry["slug"] == "keystore-generator"
     assert entry["name"] == "Keystore Generator"
-    assert entry["pluginId"] == "com.appdevforall.keygen.plugin"
+    assert entry["pluginId"] == "dev.mutwakil.androidide.keygen.plugin"
     assert entry["version"] == "1.0.0"
     assert entry["download"]["url"].startswith("https://")
     assert entry["download"]["size"] == 3
@@ -1164,8 +1164,8 @@ def test_a_bad_version_stops_the_build(tmp_path):
 
 def test_a_missing_artifact_stops_the_build(tmp_path):
     dist = make(tmp_path)
-    (dist / "keystore-generator.cgp").unlink()
-    with pytest.raises(RuntimeError, match="keystore-generator.cgp"):
+    (dist / "keystore-generator.aip").unlink()
+    with pytest.raises(RuntimeError, match="keystore-generator.aip"):
         catalog.build(tmp_path, dist)
 ```
 
@@ -1200,7 +1200,7 @@ def _file(path: Path, url: str) -> dict:
     return {"url": url, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
 
 
-def entry(root: Path, addon: Path, cgp: Path, archive: Path) -> dict:
+def entry(root: Path, addon: Path, aip: Path, archive: Path) -> dict:
     directory = addon.name
     slug = model.slug(directory)
     meta = json.loads((addon / "addon.json").read_text())
@@ -1224,7 +1224,7 @@ def entry(root: Path, addon: Path, cgp: Path, archive: Path) -> dict:
         "iconUrl": f"{BASE}/p/{slug}.png",
         "pageUrl": f"{BASE}/p/{slug}.html",
         "sourceUrl": f"{SOURCE}/{relative}",
-        "download": _file(cgp, f"{BASE}/dl/{slug}.cgp"),
+        "download": _file(aip, f"{BASE}/dl/{slug}.aip"),
         "sourceTarball": _file(archive, f"{BASE}/src/{slug}-src.tar.gz"),
     }
 
@@ -1233,12 +1233,12 @@ def build(root: Path, dist: Path) -> dict:
     entries = []
     for addon in discover.find_addons(root):
         slug = model.slug(addon.name)
-        cgp = dist / f"{slug}.cgp"
+        aip = dist / f"{slug}.aip"
         archive = dist / f"{slug}-src.tar.gz"
-        for f in (cgp, archive):
+        for f in (aip, archive):
             if not f.exists():
                 raise RuntimeError(f"{addon.name}: {f.name} is missing from {dist}")
-        entries.append(entry(root, addon, cgp, archive))
+        entries.append(entry(root, addon, aip, archive))
 
     document = {
         "schemaVersion": 1,
@@ -1439,10 +1439,10 @@ class FakeClient:
 
 
 def test_headers_for_a_download():
-    head = publish.headers_for("dl/keystore-generator.cgp")
+    head = publish.headers_for("dl/keystore-generator.aip")
     assert head["ContentType"] == "application/octet-stream"
     assert head["CacheControl"] == "public, max-age=60"
-    assert head["ContentDisposition"] == 'attachment; filename="keystore-generator.cgp"'
+    assert head["ContentDisposition"] == 'attachment; filename="keystore-generator.aip"'
 
 
 def test_headers_for_a_page():
@@ -1458,14 +1458,14 @@ def test_headers_for_an_asset():
 
 
 def test_the_catalog_goes_last(tmp_path):
-    one = tmp_path / "a.cgp"
+    one = tmp_path / "a.aip"
     one.write_bytes(b"a")
     document = tmp_path / "catalog.json"
     document.write_bytes(b"{}")
     client = FakeClient()
-    publish.publish(client, "addons", [("dl/a.cgp", one)],
+    publish.publish(client, "addons", [("dl/a.aip", one)],
                     ("v1/catalog.json", document))
-    assert client.order == ["dl/a.cgp", "v1/catalog.json"]
+    assert client.order == ["dl/a.aip", "v1/catalog.json"]
 
 ```
 
@@ -1491,10 +1491,10 @@ CONTENT_TYPES = {
     ".css": "text/css",
     ".js": "text/javascript",
     ".png": "image/png",
-    ".cgp": "application/octet-stream",
+    ".aip": "application/octet-stream",
     ".gz": "application/gzip",
 }
-ATTACHMENTS = {".cgp", ".gz"}
+ATTACHMENTS = {".aip", ".gz"}
 
 
 def headers_for(key: str) -> dict:
@@ -1568,7 +1568,7 @@ Add this branch:
                 (f"{prefix}p/{slug}.html", page_file),
                 (f"{prefix}p/{slug}.png",
                  addon / "src" / "main" / "assets" / "icon_day.png"),
-                (f"{prefix}dl/{slug}.cgp", dist / f"{slug}.cgp"),
+                (f"{prefix}dl/{slug}.aip", dist / f"{slug}.aip"),
                 (f"{prefix}src/{slug}-src.tar.gz", dist / f"{slug}-src.tar.gz"),
             ]
         objects.append((f"{prefix}v1/catalog.schema.json",
@@ -1919,8 +1919,8 @@ jobs:
               fi
               "$gradlew" --console=plain assemblePlugin )
             slug="$(echo "$name" | tr '[:upper:]' '[:lower:]')"
-            src="$(ls "$dir"/build/plugin/*.cgp | grep -v -- '-debug\.cgp$' | head -n1)"
-            cp "$src" "dist/${slug}.cgp"
+            src="$(ls "$dir"/build/plugin/*.aip | grep -v -- '-debug\.aip$' | head -n1)"
+            cp "$src" "dist/${slug}.aip"
           done
 
       - name: Build the source tarballs
@@ -1975,7 +1975,7 @@ In GitHub, open Settings, then Secrets and variables, then Actions. Add `R2_ACCO
 
 - [ ] **Step 4: Run the workflow with `staging: true`** — **DEFERRED by the owner.** Closed out at 98 of 99 rather than merging early. Blocked until this branch merges: `workflow_dispatch` only triggers a workflow that exists on the default branch, so `gh workflow run` returns 404 while `publish-addons.yml` lives on a feature branch. Nothing else is missing: the secrets are configured and the workflow maps them correctly.
 
-  The substance of this step was carried out locally against the live bucket, using the same tool the workflow calls: 97 objects published to `staging/local-verify/`, the gallery rendering all 23 addons, a description page rendering with its chrome, and a `.cgp` returning `content-disposition: attachment`. What remains untested is the CI wiring itself, which cannot be tested before the merge.
+  The substance of this step was carried out locally against the live bucket, using the same tool the workflow calls: 97 objects published to `staging/local-verify/`, the gallery rendering all 23 addons, a description page rendering with its chrome, and a `.aip` returning `content-disposition: attachment`. What remains untested is the CI wiring itself, which cannot be tested before the merge.
 
   **Partly covered by `act`.** `check-toolchain.yml` runs end to end in a Linux container and passes, which is the first proof the tool and its 42 tests work off macOS. The secret-to-environment mapping was verified the same way: the `CLOUDFLARE_*` variables and secrets resolve to `R2_*`, and `R2_BUCKET` resolves to `addons`.
 
@@ -2009,7 +2009,7 @@ This task removes about 15 GB of transfer for each run and ends the use of the o
 
 - [x] **Step 1: Remove the artifact steps from `build-plugins.yml`**
 
-Delete the `Upload all .cgp as one bundle` step, which starts near line 112 and uses `actions/upload-artifact@v4`. Delete the whole `publish:` job, which starts at line 126 and runs to the end of the file. Keep the `build` job and the step that prints the addon names.
+Delete the `Upload all .aip as one bundle` step, which starts near line 112 and uses `actions/upload-artifact@v4`. Delete the whole `publish:` job, which starts at line 126 and runs to the end of the file. Keep the `build` job and the step that prints the addon names.
 
 - [x] **Step 2: Check that no artifact step is left**
 
@@ -2019,7 +2019,7 @@ Expected: one match, in `update-libs.yml` line 141. Step 3 removes it.
 - [x] **Step 3: Remove the deploy from `update-libs.yml`**
 
 Delete these parts:
-- the `Stage .cgp files with website filenames` step, near line 93 to line 138;
+- the `Stage .aip files with website filenames` step, near line 93 to line 138;
 - the `actions/upload-artifact@v4` step, near line 140 to line 146;
 - the whole `deploy:` job, from near line 158 to the end of the file.
 
@@ -2161,10 +2161,10 @@ In `README.md`, update the table of addons to the new names. In `CLAUDE.md`, cor
 
 - [x] **Step 6: Verify on a device**
 
-Build one renamed addon. Install the `.cgp` through the Plugin Manager. Long-press an element that has a tooltip and confirm the tooltip text appears. A tooltip that shows `n/a` means the rename broke the identity, which Step 1 must not do.
+Build one renamed addon. Install the `.aip` through the Plugin Manager. Long-press an element that has a tooltip and confirm the tooltip text appears. A tooltip that shows `n/a` means the rename broke the identity, which Step 1 must not do.
 
 ```bash
-adb shell am start -n com.itsaky.androidide/.activities.SplashActivity
+adb shell am start -n dev.mutwakil.androidide/.activities.SplashActivity
 ```
 
 - [x] **Step 7: Commit**
@@ -2186,7 +2186,7 @@ Run this list after the last task.
 - [x] `uv run --directory tools/addons addons --root "$(pwd)" check` exits 0.
 - [ ] `https://addons.appdevforall.org/` shows the gallery. — NOT DONE at the root. Verified at `.../staging/local-verify/index.html`: all 23 addons render from the live catalog. The root publish is migration step 5.
 - [ ] `https://addons.appdevforall.org/v1/catalog.json` returns the catalog, and no field is `null`. — NOT DONE at the root. Verified at the staging path: 23 addons, 26 KB, no nulls, `application/json`, `access-control-allow-origin: *`, `max-age=60`.
-- [ ] One `.cgp` downloads in a browser instead of showing as text. — NOT DONE at the root. Verified at the staging path: `application/octet-stream` with `content-disposition: attachment`.
+- [ ] One `.aip` downloads in a browser instead of showing as text. — NOT DONE at the root. Verified at the staging path: `application/octet-stream` with `content-disposition: attachment`.
 - [x] One tarball extracts and builds:
 
 ```bash

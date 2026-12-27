@@ -1,6 +1,6 @@
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -8,15 +8,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "com.example.pcfinstaller"
+    namespace = "dev.mutwakil.androidide.pcfinstaller"
     compileSdk = 36 
 
     defaultConfig {
-        applicationId = "com.example.pcfinstaller"
+        applicationId = "dev.mutwakil.androidide.pcfinstaller"
         minSdk = 21 
         targetSdk = 36 
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "3.0.0"
     }
 
     buildTypes {

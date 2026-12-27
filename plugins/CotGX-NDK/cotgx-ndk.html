@@ -90,8 +90,8 @@
 
 <header>
   <h1>CotGX NDK</h1>
-  <p class="subtitle">On-device C++ compiler and NDK toolchain for Code on the Go</p>
-  <div class="meta">Version 6.0.0 &middot; Author: Aman Khan &middot; Package: <code>com.cotg.cotgndk</code></div>
+  <p class="subtitle">On-device C++ compiler and NDK toolchain for AndroidIDE-Dev</p>
+  <div class="meta">Version 6.0.0 &middot; Author: Aman Khan &middot; Package: <code>dev.mutwakil.androidide.cotgndk</code></div>
 </header>
 
 <nav>
@@ -125,7 +125,7 @@
     <a href="#preparing-the-ndk">Preparing the NDK</a>.
   </p>
   <p>
-    The plugin contributes a <strong>"COTG C++ Engine"</strong> item to the IDE sidebar and a
+    The plugin contributes a <strong>"AndroidIDE-Dev C++ Engine"</strong> item to the IDE sidebar and a
     <strong>"C++ Compiler"</strong> main editor tab. The tab hosts a build console with a
     <strong>Compile C++ to .so</strong> action, a <strong>Copy Output Logs</strong> button, a
     <strong>Download NDK Archive</strong> shortcut, and two build options:
@@ -259,7 +259,7 @@ libvulkan     libaaudio     libcamera2ndk libnativewindow</div>
         <li>src/main/
           <ul>
             <li>AndroidManifest.xml : metadata, permissions, day/night icons</li>
-            <li>kotlin/com/cotg/cotgndk/
+            <li>kotlin/dev/mutwakil/androidide/cotgndk/
               <ul>
                 <li><strong>cotgndk.kt</strong> : plugin entry point; sidebar and editor-tab contributions</li>
                 <li>fragments/<strong>cotgndkFragment.kt</strong> : console UI and compiler engine</li>
@@ -297,7 +297,7 @@ libvulkan     libaaudio     libcamera2ndk libnativewindow</div>
   <pre><code>override fun getSideMenuItems(): List&lt;NavigationItem&gt; = listOf(
     NavigationItem(
         id = "com_cotg_cotgndk_sidebar",
-        title = "COTG C++ Engine",
+        title = "AndroidIDE-Dev C++ Engine",
         icon = R.drawable.ic_plugin,
         group = "plugins",
         order = 1,
@@ -328,13 +328,13 @@ private fun openPluginTab() {
     <tbody>
       <tr><td><code>initialize()</code></td><td>Stores the <code>PluginContext</code> in a global bridge and logs initialization</td></tr>
       <tr><td><code>activate()</code> / <code>deactivate()</code></td><td>Return <code>true</code>; the plugin is UI-driven with no background activation work</td></tr>
-      <tr><td><code>getSideMenuItems()</code> / <code>getMainEditorTabs()</code></td><td>Register the "COTG C++ Engine" item and "C++ Compiler" tab</td></tr>
+      <tr><td><code>getSideMenuItems()</code> / <code>getMainEditorTabs()</code></td><td>Register the "AndroidIDE-Dev C++ Engine" item and "C++ Compiler" tab</td></tr>
       <tr><td><code>dispose()</code></td><td>No-op; the fragment cleans up its own coroutine scope and view references</td></tr>
     </tbody>
   </table>
 
   <h3>Build pipeline (data flow)</h3>
-  <div class="diagram">Sidebar "COTG C++ Engine"  -->  selectPluginTab("...main")
+  <div class="diagram">Sidebar "AndroidIDE-Dev C++ Engine"  -->  selectPluginTab("...main")
                                       |
                                       v
                           "C++ Compiler" tab (cotgndkFragment)
@@ -363,7 +363,7 @@ private fun openPluginTab() {
   <h3>Build configuration</h3>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
-    <tr><td>Gradle plugin</td><td><code>com.itsaky.androidide.plugins.build</code></td></tr>
+    <tr><td>Gradle plugin</td><td><code>dev.mutwakil.androidide.plugins.build</code></td></tr>
     <tr><td>Plugin name</td><td><code>cotgx-ndk</code></td></tr>
     <tr><td>Compile / Target SDK</td><td>36</td></tr>
     <tr><td>Min SDK</td><td>26</td></tr>
@@ -372,7 +372,7 @@ private fun openPluginTab() {
     <tr><td>ProGuard</td><td>Disabled (<code>isMinifyEnabled = false</code>)</td></tr>
     <tr><td>Plugin API</td><td><code>compileOnly</code> through shared <code>../../libs/plugin-api.jar</code></td></tr>
     <tr><td>Coroutines</td><td><code>kotlinx-coroutines-core</code> / <code>-android</code> 1.9.0</td></tr>
-    <tr><td>Output format</td><td><code>.cgp</code> package</td></tr>
+    <tr><td>Output format</td><td><code>.aip</code> package</td></tr>
   </table>
 </section>
 
@@ -388,7 +388,7 @@ private fun openPluginTab() {
   <h3>4.1 Plugin lifecycle (<code>IPlugin</code>)</h3>
   <p>The manifest declares the entry point:</p>
   <pre><code>&lt;meta-data android:name="plugin.main_class"
-           android:value="com.cotg.cotgndk.cotgndk" /&gt;</code></pre>
+           android:value="dev.mutwakil.androidide.cotgndk.cotgndk" /&gt;</code></pre>
   <p>
     <code>initialize()</code> stores the <code>PluginContext</code> in a global bridge so the
     fragment can reach host services. The plugin also implements <code>UIExtension</code> for
@@ -451,7 +451,7 @@ private fun openPluginTab() {
   </table>
 
   <h3>Integration summary</h3>
-  <div class="diagram">                    Code on the Go IDE Host
+  <div class="diagram">                    AndroidIDE-Dev IDE Host
   +------------------------------------------------------+
   |  IdeEnvironmentService -- getAndroidHomeDirectory()  |
   |  IdeProjectService     -- getCurrentProject()        |
@@ -483,18 +483,18 @@ private fun openPluginTab() {
 # release
 ../../gradlew assemblePlugin</code></pre>
   <p>
-    This produces a <code>.cgp</code> package under <code>build/plugin/</code>
-    (<code>cotgx-ndk-debug.cgp</code> or <code>cotgx-ndk.cgp</code>). The plugin links the Code on
+    This produces a <code>.aip</code> package under <code>build/plugin/</code>
+    (<code>cotgx-ndk-debug.aip</code> or <code>cotgx-ndk.aip</code>). The plugin links the Code on
     the Go API as <code>compileOnly</code> from the repository's shared
     <code>../../libs/plugin-api.jar</code>.
   </p>
 
   <h3>Installation</h3>
   <ol>
-    <li>Open Code on the Go's plugin manager.</li>
-    <li>Import the <code>.cgp</code> file.</li>
-    <li>The IDE discovers <code>com.cotg.cotgndk.cotgndk</code> from the manifest metadata and loads it.</li>
-    <li>Open <strong>COTG C++ Engine</strong> from the sidebar, or the <strong>C++ Compiler</strong> editor tab.</li>
+    <li>Open AndroidIDE-Dev's plugin manager.</li>
+    <li>Import the <code>.aip</code> file.</li>
+    <li>The IDE discovers <code>dev.mutwakil.androidide.cotgndk.cotgndk</code> from the manifest metadata and loads it.</li>
+    <li>Open <strong>AndroidIDE-Dev C++ Engine</strong> from the sidebar, or the <strong>C++ Compiler</strong> editor tab.</li>
   </ol>
 
   <h3 id="preparing-the-ndk">Preparing the NDK</h3>
@@ -549,7 +549,7 @@ private fun openPluginTab() {
 </section>
 
 <footer>
-  CotGX NDK &middot; Version 6.0.0 &middot; com.cotg.cotgndk
+  CotGX NDK &middot; Version 6.0.0 &middot; dev.mutwakil.androidide.cotgndk
 </footer>
 
 </body>

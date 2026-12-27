@@ -1,6 +1,6 @@
 # Code Together
 
-A plugin for [Code on the Go](https://github.com/appdevforall/CodeOnTheGo) that turns the IDE into a real-time collaborative editor. Two phones on the same WiFi share one editing session: one device **hosts**, others **join** by typing the host's `ip:port` or scanning its QR code, and from then on edits, cursors, and file opens flow between devices as they happen — no server, no cloud, no signup.
+A plugin for [AndroidIDE-Dev](https://github.com/appdevforall/CodeOnTheGo) that turns the IDE into a real-time collaborative editor. Two phones on the same WiFi share one editing session: one device **hosts**, others **join** by typing the host's `ip:port` or scanning its QR code, and from then on edits, cursors, and file opens flow between devices as they happen — no server, no cloud, no signup.
 
 It surfaces as a **Pair** tab in the editor. Host a session and an invite card shows the address and a QR code; join one and the peer list fills in. When the host types in `MainActivity.kt`, the guest sees the same file open and the text arrive keystroke by keystroke, with each peer's live position shown in the peer list.
 
@@ -11,7 +11,7 @@ cd plugins/Code-Together
 ../../gradlew clean assemblePlugin
 ```
 
-The `.cgp` lands in `build/plugin/`. Install it from inside Code on the Go via the Plugin Manager. Always `clean` first — the plugin builder copies the built APK into the `.cgp` and then deletes the source APK, so an incremental build can package an empty artifact.
+The `.aip` lands in `build/plugin/`. Install it from inside AndroidIDE-Dev via the Plugin Manager. Always `clean` first — the plugin builder copies the built APK into the `.aip` and then deletes the source APK, so an incremental build can package an empty artifact.
 
 ## How it works
 
@@ -31,7 +31,7 @@ plugins/Code-Together/
 └── src/main/
     ├── AndroidManifest.xml        plugin id, main class, icons, permissions
     ├── assets/                    icon_day.png, icon_night.png (190×190 interlocking-rings mark)
-    └── kotlin/com/appdevforall/pair/plugin/
+    └── kotlin/dev/mutwakil/androidide/pair/plugin/
         ├── PairPlugin.kt          IPlugin + EditorTabExtension + UIExtension entry
         ├── data/                  wire protocol, WebSocket server/client, session store
         ├── domain/                EditBroker orchestrator, observer/applier, path mapping, peer registry
@@ -42,14 +42,14 @@ plugins/Code-Together/
 ## Dependencies from `libs/`
 
 - `../../libs/plugin-api.jar` — the plugin API surface (`IPlugin`, extensions, `Ide*Service`); `compileOnly`, provided by the IDE at runtime.
-- `../../libs/gradle-plugin.jar` — the `org.appdevforall.codeonthego.plugins.build` Gradle plugin that packages the `.cgp`.
+- `../../libs/gradle-plugin.jar` — the `dev.mutwakil.androidide.plugins.build` Gradle plugin that packages the `.aip`.
 - `../../libs/eventbus-events.jar` — the editor and file `*Event` types Code Together subscribes to on the EventBus.
-- `libs/shared.jar` — `org.appdevforall.codeonthego.models.Range`, the type of `DocumentChangeEvent.changeRange` that Code Together reads. Rebuild it with `./gradlew :shared:jar` in CodeOnTheGo and copy `shared/build/libs/shared.jar`.
+- `libs/shared.jar` — `dev.mutwakil.androidide.models.Range`, the type of `DocumentChangeEvent.changeRange` that Code Together reads. Rebuild it with `./gradlew :utilities:shared:jar` in AndroidIDE and copy the newest `utilities/shared/build/libs/shared-*.jar` to `libs/shared.jar` (`scripts/update-libs.sh` does this).
 
 Jetpack Compose is linked `compileOnly` (host-provided), not bundled.
 
-> **Note:** Code Together requires an extended `plugin-api` beyond the current `stage` baseline — `IdeProjectService.openProject(File)` (open a project after a pull-model sync) and `IdeEditorService.showPeerCursor` / `hidePeerCursor` / `clearPeerCursors` (inline remote-cursor decoration). These land on the `feat/ADFA-4419-remote-peer-editor-decoration` branch. If `assemblePlugin` fails with unresolved references to those symbols, the shared `libs/` jars are older than the API Code Together needs; refresh them from a Code on the Go build that includes the extensions (`../../scripts/update-libs.sh --local <path-to-CodeOnTheGo> --ref feat/ADFA-4419-remote-peer-editor-decoration`).
+> **Note:** Code Together requires an extended `plugin-api` beyond the current `stage` baseline — `IdeProjectService.openProject(File)` (open a project after a pull-model sync) and `IdeEditorService.showPeerCursor` / `hidePeerCursor` / `clearPeerCursors` (inline remote-cursor decoration). These land on the `feat/ADFA-4419-remote-peer-editor-decoration` branch. If `assemblePlugin` fails with unresolved references to those symbols, the shared `libs/` jars are older than the API Code Together needs; refresh them from an AndroidIDE-Dev build that includes the extensions (`../../scripts/update-libs.sh --local <path-to-CodeOnTheGo> --ref feat/ADFA-4419-remote-peer-editor-decoration`).
 
 ## License
 
-Code Together is an open-source example plugin for Code on the Go. Its source is licensed per the surrounding `plugin-examples` repository (see `LICENSE` at the repo root). It makes no cloud calls — all traffic stays on the local network between the paired devices.
+Code Together is an open-source example plugin for AndroidIDE-Dev. Its source is licensed per the surrounding `plugin-examples` repository (see `LICENSE` at the repo root). It makes no cloud calls — all traffic stays on the local network between the paired devices.

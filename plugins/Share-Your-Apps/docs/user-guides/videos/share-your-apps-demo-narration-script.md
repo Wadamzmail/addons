@@ -4,10 +4,10 @@ Recorded narration: `Share_Your_Apps_demo.mp3, slowed to 0.9 with atempo`. The v
 
 | # | Start | End | Recording | On screen | Narration |
 |---|---|---|---|---|---|
-| 1 | 00:00.400 | 00:08.402 | 0.00–8.00 s | Title card: Share Your Apps | Share Your Apps lets you share the Android apps you build in Code On The Go with people nearby. No internet, no app store, and no accounts. |
+| 1 | 00:00.400 | 00:08.402 | 0.00–8.00 s | Title card: Share Your Apps | Share Your Apps lets you share the Android apps you build in AndroidIDE-Dev with people nearby. No internet, no app store, and no accounts. |
 | 2 | 00:10.300 | 00:20.145 | 8.40–18.25 s | Title card: Two parts | It has two parts. The Share Your Apps plugin, where you describe your apps and publish them. And the Share Your Apps Server app, which serves them over Wi-Fi, or your phone's hotspot. |
 | 3 | 00:22.050 | 00:23.683 | 18.81–20.44 s | Title card: Creating your store | First, creating your store. |
-| 4 | 00:25.580 | 00:28.667 | 20.92–24.01 s | Screen P01: Install the plugin | Install the plugin from Code On The Go's Addons Manager. |
+| 4 | 00:25.580 | 00:28.667 | 20.92–24.01 s | Screen P01: Install the plugin | Install the plugin from AndroidIDE-Dev's Addons Manager. |
 | 5 | 00:30.570 | 00:36.705 | 24.45–30.59 s | Screen P02: Name your store | In the Share Your Apps tab, give your store a name. A description, a header picture and a PIN are optional. |
 | 6 | 00:38.600 | 00:42.905 | 31.06–35.36 s | Screen P04: Add your apps | Add a product for each app. Each card shows what buyers can download. |
 | 7 | 00:44.810 | 00:48.415 | 35.74–39.35 s | Screen P05: Choose the APK | Choose the app's project, and the APK that buyers will install. |

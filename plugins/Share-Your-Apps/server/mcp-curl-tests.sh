@@ -6,7 +6,7 @@
 #      and wait until the line under the switch says "On, at http://127.0.0.1:6176/mcp".
 #   2. Tap Copy token.
 #
-# Run it from a terminal on the same phone (Code on the Go's terminal, or Termux):
+# Run it from a terminal on the same phone (AndroidIDE-Dev's terminal, or Termux):
 #     bash mcp-curl-tests.sh
 # It asks for the token: paste it and press Enter (it isn't shown). Or set MCP_TOKEN first.
 #

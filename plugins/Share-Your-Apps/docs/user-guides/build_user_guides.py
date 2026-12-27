@@ -1,6 +1,6 @@
 """Builds Share Your Apps's three user guides, as PDFs, in the store's look:
 
-  share-your-apps-plugin-guide.pdf    — for owners: the Share Your Apps plugin in Code On The Go
+  share-your-apps-plugin-guide.pdf    — for owners: the Share Your Apps plugin in AndroidIDE-Dev
   share-your-apps-server-guide.pdf    — for owners: the Share Your Apps Server app
   serving-an-imported-store.pdf   — for a seller who imported a copy of someone's store
 
@@ -189,14 +189,14 @@ def add_appendix(out, name, book):
 
 # ------------------------------------------------------------------ 1. The plugin
 plugin = [
- P('Share Your Apps shares the apps you build in Code On The Go with people nearby — no internet, and no accounts. It has two parts:'),
- bullets(['The <b>Share Your Apps plugin</b>, in Code On The Go, where you describe your apps and publish them. This guide is about the plugin.',
+ P('Share Your Apps shares the apps you build in AndroidIDE-Dev with people nearby — no internet, and no accounts. It has two parts:'),
+ bullets(['The <b>Share Your Apps plugin</b>, in AndroidIDE-Dev, where you describe your apps and publish them. This guide is about the plugin.',
           'The <b>Share Your Apps Server</b> app, which the plugin installs for you. It serves your store over Wi-Fi or a hotspot, and people open it in their phone\'s browser. It has its own guide.']),
- P('<b>You\'ll need:</b> Android 9 or later, Code On The Go, and an app you\'ve built at least once, so it has an APK.'),
+ P('<b>You\'ll need:</b> Android 9 or later, AndroidIDE-Dev, and an app you\'ve built at least once, so it has an APK.'),
 
  H1('Installing the plugin'),
- bullets(['Get the plugin\'s <b>.cgp</b> file.',
-          'In Code On The Go, open the <b>Addons Manager</b>, install that file, and activate the plugin.',
+ bullets(['Get the plugin\'s <b>.aip</b> file.',
+          'In AndroidIDE-Dev, open the <b>Addons Manager</b>, install that file, and activate the plugin.',
           'A <b>Share Your Apps</b> tab appears. Everything below happens there.'], True),
 
  H1('Your store'),
@@ -209,7 +209,7 @@ plugin = [
  H1('Products'),
  P('Each product is one of your apps. <b>+ Add product</b> adds one at the end of the list. Tap a product\'s card to open it.'),
  H2('Name'), P('The product\'s name, as buyers see it. It also names its downloads, such as <i>todo-app.apk</i>; a second product of the same name gets <i>todo-app-2</i>.'),
- H2('Project and APK'), P('<b>Project</b> is the Code On The Go project the product comes from. <b>APK</b> is the installable app buyers download, chosen from the project\'s builds, newest first. The list marks builds that aren\'t signed: buyers can\'t install those, so choose a signed one.'),
+ H2('Project and APK'), P('<b>Project</b> is the AndroidIDE-Dev project the product comes from. <b>APK</b> is the installable app buyers download, chosen from the project\'s builds, newest first. The list marks builds that aren\'t signed: buyers can\'t install those, so choose a signed one.'),
  H2('What to publish'), P('<b>Publish the APK</b> and <b>Publish the source</b> choose what buyers can download: the app, the project\'s source code as a zip, or both. A product with nothing to download is left out of the store, and its card says <i>draft: not published</i>.'),
  H2('Pictures and video'), P('<b>+ Add media</b> adds pictures, videos or sounds, which buyers swipe through on the product\'s card. Beside each one:'),
  bullets(['<b>Describe</b> says what it shows, for visually-impaired people, whose screen readers read it aloud in the picture\'s place. Say what matters for choosing the app — <i>The chat screen, with two messages</i> — not what kind of item it is.',
@@ -221,7 +221,7 @@ plugin = [
  H1('Publishing'),
  P('Tap <b>Publish</b>. A dialog asks you to confirm, saying how many products the store will have, and which are left out. Tap <b>Publish</b> in it to go ahead, or <b>Cancel</b> to change nothing.'),
  P('<b>The first time,</b> Android asks you to allow three things. Allow each one:'),
- bullets(['<b>Code On The Go installing apps</b> — needed once, to install Share Your Apps Server.',
+ bullets(['<b>AndroidIDE-Dev installing apps</b> — needed once, to install Share Your Apps Server.',
           '<b>All files access</b> for Share Your Apps Server — so it can read your store\'s files.',
           '<b>Nearby devices</b> — asked only when the server needs to start its own hotspot: no Wi-Fi, and no Mobile hotspot.'], True),
  P('Publishing checks every file it needs, builds a new copy of the store beside the old one, installs or updates Share Your Apps Server if needed, then starts it on the new copy and checks every file it serves. Until the new store is ready, buyers keep the old one — unless Share Your Apps Server is being updated, which stops it briefly.'),
@@ -248,7 +248,7 @@ plugin = [
  P('Someone nearby can serve a copy of your store from their own phone, so it reaches people where you aren\'t. You do this in the Share Your Apps Server app, with <b>Share this store…</b>: its guide explains how. To give them a newer version later, publish, then share again.'),
 
  H1('Getting help'),
- P('Long-press any heading, button or checkbox for a short explanation. <b>+ See more</b> gives more, with a button that opens a help page. Code On The Go adds a note to each that it comes from a plugin. Long-pressing a text field selects its text, as usual; its heading has the help.'),
+ P('Long-press any heading, button or checkbox for a short explanation. <b>+ See more</b> gives more, with a button that opens a help page. AndroidIDE-Dev adds a note to each that it comes from a plugin. Long-pressing a text field selects its text, as usual; its heading has the help.'),
  H2('If something goes wrong'),
  bullets(['<b>Couldn\'t publish:</b> read the message; it says what\'s missing, such as a file that\'s been moved. Nothing changed, so buyers still have the previous store.',
           '<b>A buyer can\'t install an app:</b> check its APK isn\'t marked unsigned, and see the tip under <i>Letting buyers in</i>.',
@@ -417,7 +417,7 @@ def markdown(folder, name, subtitle, story, steps=False):
     return d, len(topics)
 
 GUIDES = (
-    ('share-your-apps-plugin-guide.pdf', 'Share Your Apps plugin — user guide', 'Describe your apps in Code On The Go, and publish them as a store for people nearby.', plugin),
+    ('share-your-apps-plugin-guide.pdf', 'Share Your Apps plugin — user guide', 'Describe your apps in AndroidIDE-Dev, and publish them as a store for people nearby.', plugin),
     ('share-your-apps-server-guide.pdf', 'Share Your Apps Server — user guide', 'Serve your store over Wi-Fi or a hotspot, let buyers in, and share it with other sellers.', server),
     ('serving-an-imported-store.pdf', 'Serving an imported store', 'Share someone else\'s apps with people near you, with their permission.', seller))
 # ------------------------------------------------------------------ tutorials: one task each, step by step
@@ -428,14 +428,14 @@ def step(n, title, *body):
     return [H2(f"Step {n}. {title}")] + [P(b) if isinstance(b, str) else b for b in body]
 
 tut_create = [
- P('In about ten minutes, you\'ll turn an app you\'ve built in Code On The Go into a store that people nearby can open in their phone\'s browser, and download from.'),
- tip('<b>You\'ll need:</b> Android 9 or later, Code On The Go, the Share Your Apps plugin\'s <b>.cgp</b> file, and an app you\'ve built at least once, so it has an APK.'),
- *step(1, 'Install the plugin', 'In Code On The Go, open the <b>Addons Manager</b>, choose the <b>.cgp</b> file, and tap <b>Install</b>. A <b>Share Your Apps</b> tab appears in the bottom panel.', fig('P01')),
+ P('In about ten minutes, you\'ll turn an app you\'ve built in AndroidIDE-Dev into a store that people nearby can open in their phone\'s browser, and download from.'),
+ tip('<b>You\'ll need:</b> Android 9 or later, AndroidIDE-Dev, the Share Your Apps plugin\'s <b>.aip</b> file, and an app you\'ve built at least once, so it has an APK.'),
+ *step(1, 'Install the plugin', 'In AndroidIDE-Dev, open the <b>Addons Manager</b>, choose the <b>.aip</b> file, and tap <b>Install</b>. A <b>Share Your Apps</b> tab appears in the bottom panel.', fig('P01')),
  *step(2, 'Name your store', 'In the <b>Share Your Apps</b> tab, under <b>Store</b>, type a <b>Store name</b>. Buyers see it at the top of the page. A description, a header picture and a PIN are optional; you can add them later.', fig('P02')),
  *step(3, 'Add your app', 'Under <b>Products</b>, tap <b>+ Add product</b>. Give it a <b>Name</b>, then tap <b>Choose</b> beside <b>Project</b> and pick your app\'s project, and <b>Choose</b> beside <b>APK</b> and pick its build. Leave <b>Publish the APK</b> ticked.', fig('P05')),
  *step(4, 'Add a picture, and describe it', 'Tap <b>+ Add media</b> and pick a screenshot of your app. Then tap <b>Describe</b> beside it, and say what it shows, for people who use a screen reader.', fig('P08')),
  *step(5, 'Publish', 'Tap <b>Publish</b>. A dialog says how many products the store will have. Tap <b>Publish</b> in it.', fig('P11'),
-        'The first time, Android asks to let Code On The Go install apps: tap <b>Settings</b>, and allow it. It also asks for <b>All files access</b> for Share Your Apps Server. Allow both; they\'re needed only once.', fig('P12')),
+        'The first time, Android asks to let AndroidIDE-Dev install apps: tap <b>Settings</b>, and allow it. It also asks for <b>All files access</b> for Share Your Apps Server. Allow both; they\'re needed only once.', fig('P12')),
  *step(6, 'Check the result', 'When it\'s done, the bottom of the tab says <i>Published … files verified</i>. Your store is ready, and Share Your Apps Server is already serving it.', fig('P13')),
  H1('Next'),
  P('To let people in, follow <i>Serving your first store</i>. To change anything, edit it in the tab and publish again: buyers keep the old version until the new one is ready.'),
@@ -485,8 +485,8 @@ def shot_list():
      P('The user guides show <b>%d screens</b>, with numbered callouts: <b>%d real screenshots</b>, and <b>%d drawings</b>, made from the apps\' code, for screens not yet captured. '
        'The list below says how to reach each screen, and what its callouts mark, so any can be captured again.' % (len(SHOTS), sum(1 for x in SHOTS if x.get("captured")), sum(1 for x in SHOTS if not x.get("captured")))),
      H2('Taking the screenshots'),
-     bullets(['Use a phone with Code On The Go and Share Your Apps installed, and a store published, preferably the demo store.',
-              'Set the phone to the theme the drawings use: <b>dark</b> for the Share Your Apps tab, as Code On The Go is shown here; either for Share Your Apps Server.',
+     bullets(['Use a phone with AndroidIDE-Dev and Share Your Apps installed, and a store published, preferably the demo store.',
+              'Set the phone to the theme the drawings use: <b>dark</b> for the Share Your Apps tab, as AndroidIDE-Dev is shown here; either for Share Your Apps Server.',
               'Capture the whole screen, in portrait, without cropping. Scroll so the items the callouts mark are on screen; a long screen can be two screenshots.',
               'Name each file by its ID, such as <b>P05.png</b>, and send them together. I\'ll add the callouts, and swap them into the guides.',
               '<b>Drawn: a real screenshot is still needed</b> marks the screens still shown as drawings.']),

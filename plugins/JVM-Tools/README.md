@@ -1,6 +1,6 @@
 # JVM Tools
 
-Runs Java and Kotlin programs in Code on the Go, the way a desktop IDE does: choose the main class,
+Runs Java and Kotlin programs in AndroidIDE-Dev, the way a desktop IDE does: choose the main class,
 give it program arguments, and tap Run.
 
 ## What it adds
@@ -21,7 +21,7 @@ The **Java/Kotlin Program** template on the New Project screen creates a two-cla
 
 ## How it runs code
 
-Nothing is downloaded. Java is compiled with the JDK that ships with Code on the Go, and Kotlin with
+Nothing is downloaded. Java is compiled with the JDK that ships with AndroidIDE-Dev, and Kotlin with
 the `kotlin-compiler-embeddable` already in the IDE's local Maven repository. Classes go to a folder
 under `$PREFIX/tmp/jvm-tools`, not into the project.
 
@@ -35,9 +35,9 @@ under `$PREFIX/tmp/jvm-tools`, not into the project.
 
 ```sh
 cd plugins/JVM-Tools
-../../gradlew assemblePlugin        # build/plugin/jvm-tools.cgp
-../../gradlew assemblePluginDebug   # build/plugin/jvm-tools-debug.cgp
+../../gradlew assemblePlugin        # build/plugin/jvm-tools.aip
+../../gradlew assemblePluginDebug   # build/plugin/jvm-tools-debug.aip
 ../../gradlew testDebugUnitTest
 ```
 
-Supports Code on the Go 26.37 through 26.99.
+Supports AndroidIDE-Dev 26.37 through 26.99.

@@ -11,7 +11,7 @@ import java.util.zip.ZipOutputStream
 
 plugins {
     id("com.android.application")
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -19,15 +19,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "org.appdevforall.ailiteracycourse"
+    namespace = "dev.mutwakil.androidide.ailiteracycourse"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.appdevforall.ailiteracycourse"
+        applicationId = "dev.mutwakil.androidide.ailiteracycourse"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.0.0"
+        versionCode = 4
+        versionName = "3.0.0"
     }
 
     buildTypes {
@@ -40,7 +40,7 @@ android {
     androidResources {
         // The course bundle is an already-compressed ZIP (its mp4/pdf/nested-zip
         // payloads are themselves compressed). Storing it uncompressed keeps the
-        // .cgp from paying a pointless second deflate pass over ~110 MB.
+        // .aip from paying a pointless second deflate pass over ~110 MB.
         noCompress += listOf("zip")
     }
 
@@ -137,7 +137,7 @@ fun httpDownloadToFile(url: String, target: File): Long {
 /**
  * Copy [src] zip to [dest], dropping `*.map` source-map entries. The official
  * PDF.js dist ships ~9 MB of source maps that point at TypeScript we don't bundle
- * — dead weight inside the .cgp and on-device. Everything else is passed through
+ * — dead weight inside the .aip and on-device. Everything else is passed through
  * verbatim, so [dest] keeps the dist's `build/` + `web/` root layout that
  * CourseInstaller extracts.
  */
@@ -257,7 +257,7 @@ val downloadAssets by tasks.registering {
 }
 
 // Neither archive is committed, so fail loudly instead of packaging a course
-// .cgp with no lessons and no PDF viewer. Matched by type, not by name: a name
+// .aip with no lessons and no PDF viewer. Matched by type, not by name: a name
 // filter that stops matching would silently unwire this guard.
 val downloadedAssets = listOf("ai-literacy-course.zip", "pdfjs.zip").map {
     project.file("src/main/assets/$it")

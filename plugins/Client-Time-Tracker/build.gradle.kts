@@ -4,7 +4,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.parcelize")
     id("com.google.devtools.ksp") version "2.3.6"
-    id("org.appdevforall.codeonthego.plugins.build")
+    id("dev.mutwakil.androidide.plugins.build")
 }
 
 pluginBuilder {
@@ -12,15 +12,15 @@ pluginBuilder {
 }
 
 android {
-    namespace = "com.appdevforall.contractor.plugin"
+    namespace = "dev.mutwakil.androidide.contractor.plugin"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.appdevforall.contractor.plugin"
+        applicationId = "dev.mutwakil.androidide.contractor.plugin"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "3.0.0"
     }
 
     ksp {

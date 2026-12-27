@@ -1,6 +1,6 @@
 # Voice Alerts
 
-A Code on the Go plugin that plays a short sound on build start, success, and failure. Useful when your eyes are on the editor and you want an audible cue that the build has turned over.
+An AndroidIDE-Dev plugin that plays a short sound on build start, success, and failure. Useful when your eyes are on the editor and you want an audible cue that the build has turned over.
 
 ## Behaviour
 
@@ -28,5 +28,5 @@ Drop your own WAVs into `Voice-Alerts/src/main/res/raw/` using the existing file
 ../../gradlew assemblePlugin
 ```
 
-Output is a `.cgp` plugin package in `Voice-Alerts/build/plugin/`, installable from the IDE's plugin manager.
+Output is a `.aip` plugin package in `Voice-Alerts/build/plugin/`, installable from the IDE's plugin manager.
 

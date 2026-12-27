@@ -42,7 +42,7 @@
   <h2>Executive overview</h2>
   <p><b>AI Core</b> is two things in one plugin: the <b>Agent chat</b> you code
   with, and the shared large-language-model (LLM) inference <b>router</b> that
-  every other AI plugin in Code on the Go calls at runtime. It contributes an
+  every other AI plugin in AndroidIDE-Dev calls at runtime. It contributes an
   <b>Agent</b> tab to the editor and an <b>Agent</b> row to
   <b>Preferences &rarr; Configuration</b>, and it registers a single inference
   service that <b>Code Suggestions</b>, <b>Speech to Text</b> and <b>Vector
@@ -92,7 +92,7 @@
       tool came from, and a contributed tool asks on every call, because it runs
       outside the path containment that covers the agent's own tools. The one
       exception is a tool its plugin says only reads: it may be allowed for the
-      rest of the chat, and the dialog says Code on the Go cannot check that claim.</li>
+      rest of the chat, and the dialog says AndroidIDE-Dev cannot check that claim.</li>
     <li>Text completion, chat with history, and streaming responses, plus a
       single cancellation path so <b>Stop</b> reaches whichever backend is
       running.</li>

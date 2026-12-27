@@ -7,7 +7,7 @@
         <!-- Plugin metadata -->
         <meta-data
             android:name="plugin.id"
-            android:value="org.appdevforall.rainbowbrackets" />
+            android:value="dev.mutwakil.androidide.rainbowbrackets" />
 
         <meta-data
             android:name="plugin.name"
@@ -19,13 +19,13 @@
 
         <meta-data
             android:name="plugin.description"
-            android:value="Colors matching parentheses, brackets, and braces by nesting depth in Java and Kotlin files so you can see which delimiter pairs with which. Cycles through six colors (red, orange, yellow, green, blue, purple) with separate palettes tuned for the Code on the Go editor's light and dark themes. Other languages are left untouched." />
+            android:value="Colors matching parentheses, brackets, and braces by nesting depth in Java and Kotlin files so you can see which delimiter pairs with which. Cycles through six colors (red, orange, yellow, green, blue, purple) with separate palettes tuned for the AndroidIDE-Dev editor's light and dark themes. Other languages are left untouched." />
 
         <meta-data
             android:name="plugin.author"
             android:value="App Dev For All" />
 
-        <!-- Supported Code on the Go IDE version range. -->
+        <!-- Supported AndroidIDE-Dev IDE version range. -->
         <meta-data
             android:name="plugin.min_ide_version"
             android:value="26.51" />
@@ -38,10 +38,10 @@
 
         <meta-data
             android:name="plugin.main_class"
-            android:value="org.appdevforall.rainbowbrackets.RainbowBracketsPlugin" />
+            android:value="dev.mutwakil.androidide.rainbowbrackets.RainbowBracketsPlugin" />
 
         <!-- Plugin Manager icons. Required for debug builds; release builds
-             skip this check. Paths are inside the .cgp (APK) zip — assets/
+             skip this check. Paths are inside the .aip (APK) zip — assets/
              entries land at exactly this path because the Android build
              system bundles assets verbatim. -->
         <meta-data

@@ -1,6 +1,6 @@
 # Flutter Starter Kit
 
-A [Code on the Go](https://github.com/appdevforall/CodeOnTheGo) template bundle that adds
+A [AndroidIDE-Dev](https://github.com/appdevforall/CodeOnTheGo) template bundle that adds
 **Flutter starter projects** to the New Project screen, alongside the built-in core templates.
 
 It contributes five templates, one per state-management approach:
@@ -19,8 +19,8 @@ Project dialog.
 
 ## How it works
 
-There is no code. The bundle is a `.cgt` file: a zip of the five directories plus
-`templates.json`, which Code on the Go reads directly. Install it under **Preferences →
+There is no code. The bundle is a `.ait` file: a zip of the five directories plus
+`templates.json`, which AndroidIDE-Dev reads directly. Install it under **Preferences →
 Extensions Manager → Templates** with the **+** button, and the five templates appear in
 **New Project**. Nothing to enable, no permissions.
 
@@ -30,18 +30,18 @@ everything else is copied byte for byte. These templates use three expressions o
 
 ## Building
 
-The `.cgt` is **never committed**. The publish workflow generates it. To build one locally:
+The `.ait` is **never committed**. The publish workflow generates it. To build one locally:
 
 ```sh
 ./scripts/build-templates.sh Flutter-Starter-Kit
-unzip -l dist/flutter-starter-kit.cgt
+unzip -l dist/flutter-starter-kit.ait
 ```
 
 See [`../README.md`](../README.md) for authoring guidance and the format reference.
 
 ## This replaces the Flutter Templates plugin
 
-Until ADFA-6252 these templates shipped as a plugin that built a `.cgt` on the device at
+Until ADFA-6252 these templates shipped as a plugin that built a `.ait` on the device at
 `activate()` and registered it. The plugin is gone; the skeletons are unchanged.
 
 If a device still has the old plugin installed, **disable or uninstall it before adding this
@@ -51,7 +51,7 @@ twice. Disabling the plugin calls its `deactivate()`, which removes its copies.
 ## Note on the Flutter SDK
 
 This bundle **scaffolds project files only** — it does not install the Flutter or Dart SDK.
-Code on the Go does not yet ship an on-device Flutter toolchain, so building or running a
+AndroidIDE-Dev does not yet ship an on-device Flutter toolchain, so building or running a
 generated project needs Flutter on a separate machine. Enter an app name that is a valid Dart
 package identifier (lowercase, no spaces — underscores are fine); it is lower-cased for the
 `name:` field in `pubspec.yaml`.
@@ -61,7 +61,7 @@ package identifier (lowercase, no spaces — underscores are fine); it is lower-
 Original idea by **Raju Kumar**
 ([ADFA-2599](https://appdevforall.atlassian.net/browse/ADFA-2599)).
 
-Contributed by **RJ Ali** &lt;rjali3232@gmail.com&gt; via the Code on the Go community
+Contributed by **RJ Ali** &lt;rjali3232@gmail.com&gt; via the AndroidIDE-Dev community
 submission process, rebuilt on the IDE's template system
 ([ADFA-3857](https://appdevforall.atlassian.net/browse/ADFA-3857)), and converted to a
 template bundle in [ADFA-6252](https://appdevforall.atlassian.net/browse/ADFA-6252).

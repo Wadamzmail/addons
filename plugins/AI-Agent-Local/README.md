@@ -1,6 +1,6 @@
-# AI Agent Local plugin for CodeOnTheGo
+# AI Agent Local plugin for AndroidIDE-Dev
 
-On-device GGUF inference for CodeOnTheGo's AI plugins. Registers itself as the
+On-device GGUF inference for AndroidIDE-Dev's AI plugins. Registers itself as the
 `local` backend with [`ai-core`](../AI-Core/)'s `LlmInferenceService`, which is
 what `ai-core`'s Agent chat, `Code-Suggestions`, `Speech-to-Text` and
 `Vector-Search` actually talk to.
@@ -18,7 +18,7 @@ root:
 
 ```bash
 cd plugins/AI-Agent-Local
-../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-local.cgp
+../../gradlew assemblePlugin          # release  -> build/plugin/ai-agent-local.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ```
 
@@ -26,6 +26,11 @@ The build resolves `plugin-api.jar` from the repo-root `../../libs/` and the nat
 library from `libs/v8/llama-v8-release.aar` + `libs/llama-api.jar`.
 
 ## Native llama.cpp: prebuilt by default
+
+The committed `libs/llama-api.jar` and `libs/v8/llama-v8-release.aar` had their JVM classes remapped
+to `dev.mutwakil.androidide` without a native rebuild. Regenerate them from source after changing any
+`external` declaration, since JNI symbol names follow the package.
+
 
 The plugin consumes the committed AAR, so the `llama.cpp` git submodule and the
 `llama-api` / `llama-impl` source modules are **not** part of a normal build.
@@ -42,8 +47,8 @@ submodule + NDK/CMake). Notes on the fork live in
 
 Install **`ai-core` as well** — without the router this plugin has nothing to
 register with. Order does not matter: this plugin re-registers when it sees
-ai-core activate. Copy `build/plugin/ai-agent-local.cgp` to the device, install
-via CodeOnTheGo's Plugin Manager, then restart the IDE.
+ai-core activate. Copy `build/plugin/ai-agent-local.aip` to the device, install
+via AndroidIDE-Dev's Plugin Manager, then restart the IDE.
 
 The model file itself is chosen in **AI Core → Agent settings**; this backend
 reads that setting at request time.
@@ -83,13 +88,13 @@ the prompt for requests that open and close every section and logs any failure, 
 
 The engine and the YAML plumbing (`PromptTemplateEngine`, `PromptConfigLoader`,
 `PromptConfigStore`, `PromptConfigObject`, ...) are the IDE's, in `plugin-api.jar`'s
-`org.appdevforall.codeonthego.plugins.ai.prompt`, shared with ai-core and the other backends.
+`dev.mutwakil.androidide.plugins.ai.prompt`, shared with ai-core and the other backends.
 Only `LocalPromptConfig`, its mapping in `LocalPromptConfigParser`, and `sharedPromptConfig` are this plugin's own.
 
 ## Key classes
 
 Every source file sits in a package named for its layer; nothing is loose at the
-root of `org/appdevforall/codeonthego/plugins/aiagentlocal/`.
+root of `dev/mutwakil/androidide/plugins/aiagentlocal/`.
 
 - `plugin/LocalLlmPlugin.kt` — plugin entry point; registers the backend with ai-core
 - `backend/LocalLlmBackend.kt` — on-device GGUF inference over the llama.cpp AAR
@@ -108,4 +113,4 @@ root of `org/appdevforall/codeonthego/plugins/aiagentlocal/`.
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / CodeOnTheGo.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.

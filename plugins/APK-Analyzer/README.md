@@ -1,6 +1,6 @@
-# Sample Plugin for Code on the Go
+# Sample Plugin for AndroidIDE-Dev
 
-A comprehensive sample plugin demonstrating all the capabilities available in the Code on the Go plugin system.
+A comprehensive sample plugin demonstrating all the capabilities available in the AndroidIDE-Dev plugin system.
 
 ## Features Demonstrated
 
@@ -64,7 +64,7 @@ sample-plugin/
 ├── proguard-rules.pro           # ProGuard rules
 ├── src/main/
 │   ├── AndroidManifest.xml      # Plugin metadata
-│   ├── kotlin/com/example/sampleplugin/
+│   ├── kotlin/dev/mutwakil/androidide/sampleplugin/
 │   │   ├── SamplePlugin.kt      # Main plugin class
 │   │   └── fragments/
 │   │       └── SampleFragment.kt # Reusable fragment
@@ -107,11 +107,11 @@ The plugin demonstrates usage of all available IDE services:
 ```
 
 ### Build Output
-- Release: `build/plugin/sample-plugin.cgp`
-- Debug: `build/plugin/sample-plugin-debug.cgp`
+- Release: `build/plugin/sample-plugin.aip`
+- Debug: `build/plugin/sample-plugin-debug.aip`
 
 ### Installation
-1. Copy the `.cgp` file to Code on the Go's plugins directory
+1. Copy the `.aip` file to AndroidIDE-Dev's plugins directory
 2. Restart the IDE or use the plugin manager to reload
 3. The plugin will be automatically loaded and activated
 
@@ -170,7 +170,7 @@ tooltipService?.showTooltip(anchorView, category, tag)
 ## Dependencies
 
 ### Required Dependencies
-- `plugin-api` - Code on the Go Plugin API (compileOnly)
+- `plugin-api` - AndroidIDE-Dev Plugin API (compileOnly)
 - `androidx.fragment` - Fragment support
 - `androidx.appcompat` - AppCompat library
 - `material` - Material Design components
@@ -183,4 +183,4 @@ tooltipService?.showTooltip(anchorView, category, tag)
 
 ## License
 
-This sample plugin is provided as-is for educational and development purposes. Use it as a foundation for creating your own Code on the Go plugins.
+This sample plugin is provided as-is for educational and development purposes. Use it as a foundation for creating your own AndroidIDE-Dev plugins.

@@ -1,6 +1,6 @@
 ---
 name: cogo-plugin-review
-description: Review a Code on the Go (CoGo or cotg) plugin project for submission readiness — verify the assemblePlugin build, audit actual security risks, and score the code against the submission rubric (compatibility, resource discipline, build reproducibility, native binaries, reflection ban, html documentation, tooltips and in-app help, manifest completeness, icons and imagery). Use when the user asks to review, audit, or check a Code on the Go plugin repo.
+description: Review an AndroidIDE-Dev (or cotg) plugin project for submission readiness — verify the assemblePlugin build, audit actual security risks, and score the code against the submission rubric (compatibility, resource discipline, build reproducibility, native binaries, reflection ban, html documentation, tooltips and in-app help, manifest completeness, icons and imagery). Use when the user asks to review, audit, or check an AndroidIDE-Dev plugin repo.
 metadata:
   author: Hal Eisen
   keywords:
@@ -8,19 +8,19 @@ metadata:
   - cotg
   - plugin
   - submission-review
-  - cgp
+  - aip
 ---
 
 ## When to invoke
 
-Triggered by requests like "review this CotG plugin", "does this plugin build", or any plugin project that shows these markers:
+Triggered by requests like "review this AndroidIDE-Dev plugin", "does this plugin build", or any plugin project that shows these markers:
 
-- `build.gradle.kts` applies `org.appdevforall.codeonthego.plugins.build`
+- `build.gradle.kts` applies `dev.mutwakil.androidide.plugins.build`
 - `libs/plugin-api.jar` and/or `libs/gradle-plugin.jar` present
 - `src/main/AndroidManifest.xml` uses `plugin.*` meta-data keys (`plugin.id`, `plugin.main_class`, `plugin.permissions`, etc.)
-- Main class implements `org.appdevforall.codeonthego.plugins.IPlugin`
+- Main class implements `dev.mutwakil.androidide.plugins.IPlugin`
 
-If none match, stop and tell the user this doesn't look like a CoGo plugin.
+If none match, stop and tell the user this doesn't look like an AndroidIDE-Dev plugin.
 
 ## Workflow
 
@@ -28,11 +28,11 @@ Run the four phases in order. Each phase produces a section of the final report.
 
 ### Phase 1 — Verify `assemblePlugin` builds
 
-The submission artifact is a `.cgp` file produced by the `assemblePlugin` Gradle task (added by the IDE's `org.appdevforall.codeonthego.plugins.build` plugin; `assemblePluginDebug` exists for debug variant).
+The submission artifact is a `.aip` file produced by the `assemblePlugin` Gradle task (added by the IDE's `dev.mutwakil.androidide.plugins.build` plugin; `assemblePluginDebug` exists for debug variant).
 
 1. Ensure `local.properties` exists with `sdk.dir=<path>`. Resolve from `$ANDROID_HOME`, `$ANDROID_SDK_ROOT`, `~/Library/Android/sdk` (macOS), or `~/Android/Sdk` (Linux). Create if missing.
 2. `chmod +x gradlew` if needed, then run `./gradlew assemblePlugin`. Allow up to 10 minutes for first-time SDK component downloads.
-3. Confirm the artifact path printed by the task (typically `build/plugin/<pluginName>.cgp`).
+3. Confirm the artifact path printed by the task (typically `build/plugin/<pluginName>.aip`).
 4. Note any of the following for the report:
    - Compile warnings (deprecated API, unchecked, etc.)
    - SDK components auto-installed (build-tools / platforms)
@@ -81,7 +81,7 @@ Search the source tree:
 - `settings.gradle.kts` must NOT include `mavenLocal()` in `dependencyResolutionManagement` (it's also iffy in `pluginManagement`).
 - All dependency versions pinned — no `+`, `latest.release`, or unbounded ranges.
 - Phase 1 already verified the build works from a clean checkout. Cite the result here.
-- **Provenance record** (ADFA-5256): `unzip -p <plugin>/build/plugin/<name>.cgp assets/cgp-build.properties` on the artifact Phase 1 built. The file is written unconditionally by any builder from 26.36 on, so its **absence** means the submission was built with a pre-5256 builder — note it, do not fail on it. When present, read `revision_source`: `git`, `git-dir`, `explicit` or `env:*` all satisfy "rebuildable from the linked source". `none` (i.e. `revision=unknown`) means the artifact cannot be traced back to a commit → **Partial**, and tell the author to either build from a checkout or declare `pluginBuilder { pluginVcsRevision = "..." }` for a source-archive distribution.
+- **Provenance record** (ADFA-5256): `unzip -p <plugin>/build/plugin/<name>.aip assets/aip-build.properties` on the artifact Phase 1 built. The file is written unconditionally by any builder from 26.36 on, so its **absence** means the submission was built with a pre-5256 builder — note it, do not fail on it. When present, read `revision_source`: `git`, `git-dir`, `explicit` or `env:*` all satisfy "rebuildable from the linked source". `none` (i.e. `revision=unknown`) means the artifact cannot be traced back to a commit → **Partial**, and tell the author to either build from a checkout or declare `pluginBuilder { pluginVcsRevision = "..." }` for a source-archive distribution.
 - **`+dirty` in a submitted artifact** → **Partial**: the tree had uncommitted changes in the plugin's own directory, so the linked source does not reproduce it.
 - **Manifest wiring** is optional but graded together with the above: if `src/main/AndroidManifest.xml` declares `plugin.vcs_revision` / `plugin.build_timestamp`, both must use `${pluginVcsRevision}` / `${pluginBuildTimestamp}` verbatim — a hardcoded value defeats the point and is a **Fail**. If neither is declared, the record still exists in the archive but the IDE cannot show it; note it as a recommendation, not a defect.
 - Do **not** flag a revision that differs from the linked repo's `HEAD` — an artifact built one commit before a `libs/` refresh is normal in this repo's release pipeline (see CLAUDE.md, *Build provenance*). Cross-check `libs_revision` instead, by prefix — its abbreviation length has varied.
@@ -94,7 +94,7 @@ Search the source tree:
 #### 6.5 No reflection into IDE internals
 - `grep -rE 'java\.lang\.reflect|Class\.forName|getDeclaredField|getDeclaredMethod|getDeclaredConstructor|setAccessible' src --include='*.java' --include='*.kt'`
 - Zero hits = Pass.
-- Reflection limited to the plugin's own classes is acceptable — fail only when the target is `org.appdevforall.codeonthego.*` or other IDE-internal types.
+- Reflection limited to the plugin's own classes is acceptable — fail only when the target is `dev.mutwakil.androidide.*` or other IDE-internal types.
 
 #### 6.6 Must have a html documentation file
 - Must have the following sections: executive overview, core functionality, technical architecture, usage, key benefits
@@ -104,7 +104,7 @@ Search the source tree:
 - Must be at the top-level of the plugin folder, named after the **plugin folder** (kebab-case) with a `.html` extension: `template-manager/` → `template-manager.html`. The short folder-name form is preferred; a `-documentation` suffix (`random-xkcd-documentation.html`) is also acceptable. Do **not** name it after the lowercase `pluginBuilder { pluginName }` when that differs from the folder (i.e. not `templatemanagerplugin.html`).
 
 #### 6.7 Tooltips and in-app help
-Code on the Go has a three-tier in-IDE help model: Tier 1 (brief) and Tier 2 (more detail) are tooltips; Tier 3 is a full offline web page reached from a button on the tooltip. Plugins participate through `DocumentationExtension` (all symbols verifiable in `plugin-api.jar`). This is separate from the 6.6 install-decision page — grade them independently.
+AndroidIDE-Dev has a three-tier in-IDE help model: Tier 1 (brief) and Tier 2 (more detail) are tooltips; Tier 3 is a full offline web page reached from a button on the tooltip. Plugins participate through `DocumentationExtension` (all symbols verifiable in `plugin-api.jar`). This is separate from the 6.6 install-decision page — grade them independently.
 
 - **Implements the extension**: confirm the main class (or one of the plugin's classes) implements `DocumentationExtension`. `grep -rlE 'DocumentationExtension' src --include='*.kt' --include='*.java'`. Absent → **Fail** (no in-app help at all).
 - **Every UI element has a tooltip**: reuse the extension enumeration from *Manifest completeness* below. For each contributed `NavigationItem` / `MenuItem` / `TabItem` / FAB / toolbar action, confirm `tooltipTag` is set; for each `EditorTabItem`, confirm `tooltip` is set. Any custom `View` the plugin shows (dialog, fragment, bottom sheet) must be wired to the tooltip system (`IdeTooltipService.showTooltip(...)` or `View.displayTooltipOnLongPress(...)`). One or more contributed elements with no tooltip → **Fail** ("all UI elements" is the bar); a stray non-interactive view missing one → **Partial**.
@@ -121,11 +121,11 @@ Code on the Go has a three-tier in-IDE help model: Tier 1 (brief) and Tier 2 (mo
 - **minSdk**: either `<uses-sdk>` in the source manifest or `minSdk =` in `build.gradle.kts` (AGP merges the latter into the final manifest, which is conventional and acceptable).
 
 #### 6.8 Plugin icons and imagery
-The Plugin Manager shows a day/night icon per plugin; template-installer plugins also show a per-variant thumbnail on the New Project screen. Symbols verifiable in `plugin-api.jar` (`PluginMetadata.iconDayPath`/`iconNightPath`, `templates.CgtTemplateBuilder.thumbnailFromAssets`).
+The Plugin Manager shows a day/night icon per plugin; template-installer plugins also show a per-variant thumbnail on the New Project screen. Symbols verifiable in `plugin-api.jar` (`PluginMetadata.iconDayPath`/`iconNightPath`, `templates.AitTemplateBuilder.thumbnailFromAssets`).
 
 - **Icon meta-data present**: `grep -n 'plugin.icon_day\|plugin.icon_night' src/main/AndroidManifest.xml`. Both keys must be `<meta-data>` on `<application>`. Missing either → **Fail** for debug installs (release builds skip the icon check, so a release-only submission with no icon is at most **Partial** — note it either way). A single `plugin.icon` or reliance on `android:icon`/`res/drawable/ic_plugin.xml` does **not** satisfy this — the Plugin Manager reads the zip path from `plugin.icon_day`/`_night`.
-- **Icon path resolves to a real image**: each `android:value` must be an in-`.cgp` path (`assets/<name>.png`). Confirm the file exists at `src/main/assets/<name>.png` (the `assets/` prefix maps to `src/main/assets/`). Run `file src/main/assets/icon_day.png` (and `_night`) — a value pointing at a nonexistent path, or a "PNG" that is actually a Git LFS pointer / non-PNG, → **Fail**. Conventional size ~192×192 (96–256 seen); flag tiny (e.g. 24×24) or clearly-broken images as **Partial**.
-- **Template variant thumbnails** (only for template-installer plugins — those calling `IdeTemplateService`/`CgtTemplateBuilder`): for each variant registered via `thumbnailFromAssets("…/thumb.png", context)`, confirm the referenced `thumb.png` exists under `src/main/assets/templates/<Variant>/…`. A missing `thumb.png` for a registered variant → **Fail**. Then check the thumbnails are **distinct**, not identical placeholders — `md5sum src/main/assets/templates/*/template/thumb.png | sort` (adjust the glob to the real layout); two or more variants sharing one byte-identical `thumb.png` → **Fail** (this is the exact defect fixed in commit `0363237`). Conventional size 512×512 PNG. Non-template plugins: **N/A**, say so.
+- **Icon path resolves to a real image**: each `android:value` must be an in-`.aip` path (`assets/<name>.png`). Confirm the file exists at `src/main/assets/<name>.png` (the `assets/` prefix maps to `src/main/assets/`). Run `file src/main/assets/icon_day.png` (and `_night`) — a value pointing at a nonexistent path, or a "PNG" that is actually a Git LFS pointer / non-PNG, → **Fail**. Conventional size ~192×192 (96–256 seen); flag tiny (e.g. 24×24) or clearly-broken images as **Partial**.
+- **Template variant thumbnails** (only for template-installer plugins — those calling `IdeTemplateService`/`AitTemplateBuilder`): for each variant registered via `thumbnailFromAssets("…/thumb.png", context)`, confirm the referenced `thumb.png` exists under `src/main/assets/templates/<Variant>/…`. A missing `thumb.png` for a registered variant → **Fail**. Then check the thumbnails are **distinct**, not identical placeholders — `md5sum src/main/assets/templates/*/template/thumb.png | sort` (adjust the glob to the real layout); two or more variants sharing one byte-identical `thumb.png` → **Fail** (this is the exact defect fixed in commit `0363237`). Conventional size 512×512 PNG. Non-template plugins: **N/A**, say so.
 - On-device re-verification caveat: the Plugin Manager caches icons via Glide keyed by path without mtime invalidation, so an updated icon under the same plugin id won't visibly refresh until the Glide disk cache is cleared or you install on a clean device (see CLAUDE.md).
 
 ### Phase 4 — Compose the report

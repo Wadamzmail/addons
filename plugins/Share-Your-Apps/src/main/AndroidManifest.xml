@@ -3,7 +3,7 @@
     <application
         android:label="@string/app_name"
         android:theme="@style/PluginTheme">
-        <meta-data android:name="plugin.id" android:value="org.appdevforall.shareyourapps" />
+        <meta-data android:name="plugin.id" android:value="dev.mutwakil.androidide.shareyourapps" />
         <meta-data android:name="plugin.name" android:value="Share Your Apps" />
         <meta-data android:name="plugin.version" android:value="${pluginVersion}" />
         <meta-data android:name="plugin.description" android:value="Publish your apps and their source to a store on your local network." />
@@ -14,7 +14,7 @@
         <meta-data android:name="plugin.permissions" android:value="filesystem.read,filesystem.write,network.access,ide.environment.write" />
         <meta-data android:name="plugin.icon_day" android:value="assets/icon_day.png" />
         <meta-data android:name="plugin.icon_night" android:value="assets/icon_night.png" />
-        <meta-data android:name="plugin.main_class" android:value="org.appdevforall.shareyourapps.ShareYourAppsPlugin" />
+        <meta-data android:name="plugin.main_class" android:value="dev.mutwakil.androidide.shareyourapps.ShareYourAppsPlugin" />
         <meta-data android:name="plugin.sidebar_items" android:value="0" />
     </application>
 </manifest>

@@ -1,4 +1,4 @@
-# AI Core plugin for CodeOnTheGo
+# AI Core plugin for AndroidIDE-Dev
 
 Two things in one plugin, and **mandatory for every AI feature**:
 
@@ -40,7 +40,7 @@ with the native code. This plugin uses the shared wrapper at the repo root:
 
 ```bash
 cd plugins/AI-Core
-../../gradlew assemblePlugin          # release  -> build/plugin/ai-core.cgp
+../../gradlew assemblePlugin          # release  -> build/plugin/ai-core.aip
 ../../gradlew assemblePluginDebug     # debug variant
 ```
 
@@ -272,7 +272,7 @@ code: a new key needs `AgentPromptConfig` and its parser, and a new name needs
 ## Key classes
 
 Every source file sits in a package named for its layer; nothing is loose at the
-root of `org/appdevforall/codeonthego/plugins/aicore/`.
+root of `dev/mutwakil/androidide/plugins/aicore/`.
 
 - `plugin/AiCorePlugin.kt` — plugin entry point; publishes the router, contributes
   the Agent tab and settings screen, and adopts a pre-merge install's data
@@ -298,4 +298,4 @@ root of `org/appdevforall/codeonthego/plugins/aicore/`.
 
 ## License
 
-GPL-3.0 — same as AndroidIDE / CodeOnTheGo.
+GPL-3.0 — same as AndroidIDE / AndroidIDE-Dev.
