@@ -38,11 +38,11 @@
         <!-- Supported IDE range: 26.51 and every later 2026 release. -->
         <meta-data
             android:name="plugin.min_ide_version"
-            android:value="26.51" />
+            android:value="2.14.0" />
 
         <meta-data
             android:name="plugin.max_ide_version"
-            android:value="26.99" />
+            android:value="99.0.0" />
 
         <!--
             Declare ONLY the permissions the plugin actually exercises (see PluginPermission in

@@ -42,11 +42,11 @@
              Do not lower it. -->
         <meta-data
             android:name="plugin.min_ide_version"
-            android:value="26.51" />
+            android:value="2.14.0" />
 
         <meta-data
             android:name="plugin.max_ide_version"
-            android:value="26.99" />
+            android:value="99.0.0" />
 
         <!-- filesystem.read: reads the selected .gguf in place, through the read grant the
              document picker persisted — no copy is made. filesystem.write: deletes the model

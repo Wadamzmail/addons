@@ -45,11 +45,11 @@
              Do not lower it. -->
         <meta-data
             android:name="plugin.min_ide_version"
-            android:value="26.51" />
+            android:value="2.14.0" />
 
         <meta-data
             android:name="plugin.max_ide_version"
-            android:value="26.99" />
+            android:value="99.0.0" />
 
         <!-- Number of editor tabs contributed via getEditorTabs() (the "Agent" tab) -->
         <meta-data

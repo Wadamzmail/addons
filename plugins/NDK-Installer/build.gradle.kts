@@ -23,8 +23,8 @@ android {
         applicationId = "dev.mutwakil.androidide.ndkinstaller"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "3.0.0"
+        versionCode = 7
+        versionName = "3.0.1"
     }
 
     buildTypes {

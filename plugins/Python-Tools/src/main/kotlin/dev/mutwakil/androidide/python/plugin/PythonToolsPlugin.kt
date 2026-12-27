@@ -138,7 +138,7 @@ class PythonToolsPlugin : IPlugin, BuildActionExtension, DocumentationExtension,
         terminalService = try {
             context.services.get(IdeTerminalService::class.java)
         } catch (e: LinkageError) {
-            // AndroidIDE-Dev before 26.42 has no Terminal service: Run then uses Build Output, as before.
+            // An IDE without the Terminal service: Run then uses Build Output.
             Log.w(TAG, "IdeTerminalService is not available", e)
             null
         }

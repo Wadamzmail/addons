@@ -208,7 +208,7 @@ def check_names(root: Path) -> list[str]:
                 and not model.RELEASE_VERSION.match(declared)):
             problems.append(
                 f"{directory}: {field} is '{declared}', "
-                f"expected a YY.ww release like 26.29")
+                f"expected an AndroidIDE-Dev release like 2.14.0")
 
         if not model.VERSION_SHAPE.match(model.version(path)):
             problems.append(

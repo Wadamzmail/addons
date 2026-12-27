@@ -14,7 +14,7 @@ A plugin to help add drawable icons to your Android project on the AndroidIDE-De
 
 ### **Requirements and dependencies**
 
-*   **Supported AndroidIDE-Dev versions:** 26.42 – 26.99
+*   **Supported AndroidIDE-Dev versions:** 2.14.0 and later
 
 ### **Installation**
 

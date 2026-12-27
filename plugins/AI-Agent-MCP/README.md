@@ -64,7 +64,7 @@ the dialog is the only gate.
 - **`schema_matches` and the Room class.** `schema_matches` compares the database's Room schema version and identity hash with the project's exported schemas of that version, whichever Room database class they belong to: the server does not report the class. A project with two Room databases at the same version can match the wrong schema file; the identity hash makes that unlikely, not impossible.
 - **Template functions.** `row_count`, `distinct_values`, `sample_rows`, `integrity`, `suggest_indexes` and `lint_foreign_keys` are tool calls to the same app, made on the call's session and handle, so a cancel reaches them. `sample_rows(db, table, n)` returns at most `n` rows (default 100, at most 1000), not all of them. `distinct_values(db, table, column, limit)` (default 100, at most 999) asks for one value more than `limit` and fails when the column has more distinct values than that ("more than <limit> distinct values; raise the limit up to 999 or narrow the query"), so a list it builds from them is never silently cut. `column` may be a column from the variables or its name. A `limit` must be a whole number: a fraction or a non-number fails, and an absent one is the default. Both functions fail on a value the server cut (text over 4,096 bytes, a BLOB over 1,024), and `sample_rows` reads every column, so a long value in any of them fails it. Values come back as the server's JSON: an integer beyond 2^53 is a string, and a BLOB is a map of `hex`, `bytes` and `truncated`. A function's call that fails, as opposed to one the server answers with an error, fails the read as `get_template_variables` would, so it is retried on the app's new address and reported the same way.
 - **Start state and budget.** It starts switched on, after the entry's other start-on tools (up to five in all, six with database writes on), so in compact mode AI-Core drops it, and `get_events` too when database writes are on.
-- **Requirements.** It needs the first AndroidIDE-Dev release with `SqlTemplateService` (AndroidIDE-Dev #2329, not merged yet). On an older one, down to 26.51 (the plugin's minimum), the tool is still listed, and each call answers "This version of AndroidIDE-Dev cannot render SQL templates. Update it to use read_sql_template."
+- **Requirements.** It needs the first AndroidIDE-Dev release with `SqlTemplateService` (AndroidIDE-Dev #2329, not merged yet). On an older one, down to 2.14.0 (the plugin's minimum), the tool is still listed, and each call answers "This version of AndroidIDE-Dev cannot render SQL templates. Update it to use read_sql_template."
 - **Limits.**
   - The render's time limit (110 s) interrupts the render thread, but a function's HTTP read is not interruptible: it ends when the server answers, within its 50 s.
   - Without a `template` argument it lists the project's `*.sql.peb` files.
@@ -73,7 +73,7 @@ For an app built in AndroidIDE-Dev with `cogo.sqliteDebugger=true`, the plugin
 adds a server entry on its own, named "SQLite debugger (<application ID>)", with
 no URL or token to type. AndroidIDE-Dev stores the port and token the running
 debug app reports; the plugin reads them through the `DebuggerEndpointService`
-(permission `debugger.endpoints`; this version needs AndroidIDE-Dev 26.51 or later) and
+(permission `debugger.endpoints`; this version needs AndroidIDE-Dev 2.14.0 or later) and
 points the entry at `http://127.0.0.1:<port>/mcp`. A relaunched app gets a new
 port and token, and the plugin reads them again after a refused connection. An
 app that has not reported yet has no entry, and no error is shown. An app that
@@ -230,7 +230,7 @@ Three rare session races, accepted for now:
   Keystore under this plugin's own alias; only ciphertext is written to disk.
   `security/SecureTokenStore.kt` holds nothing but that alias (`cotg_ai_mcp_token_v1`);
   the AES/GCM itself is the IDE's `KeystoreSecretStore` (`plugin-api`, since
-  **26.36**), so there is one implementation in the process rather than a copy per plugin. The alias stays per plugin: they all
+  **2.14.0**), so there is one implementation in the process rather than a copy per plugin. The alias stays per plugin: they all
   share the host's Keystore, so a shared alias would let one plugin's invalidated-key
   recovery delete another's secret. A token that can no longer be decrypted — a
   restored backup, an OEM Keystore reset — is reported as exactly that, never sent as
@@ -240,15 +240,14 @@ Three rare session races, accepted for now:
 - `http://` is accepted only for a server on this device (`localhost`, `127.0.0.0/8`,
   `[::1]`), with or without credentials; any other host needs `https://`, since its
   traffic would cross a network in the clear. The check is `McpUrlPolicy`, built on
-  the host's `ServerUrl` (plugin-api 26.42), and judges the URL as typed with no DNS lookup. Save refuses
+  the host's `ServerUrl` (plugin-api 2.14.0), and judges the URL as typed with no DNS lookup. Save refuses
   such a URL, and the transport refuses it again, so a server saved before the rule
   is listed with a warning and never contacted until it is switched to `https://`.
 - The plugin declares the `debugger.endpoints` permission, to offer the SQLite debugger of the
-  open project's app without typing a port or token. AndroidIDE-Dev 26.48 and older reject a
-  manifest that names a permission they do not know (`PluginSecurityManager.validatePlugin`); 26.49
-  was the first release with the permission and `DebuggerEndpointService`. This version needs
-  **26.51 or later** (`plugin.min_ide_version`), the first release with the renamed plugin API
-  (`dev.mutwakil.androidide`, ADFA-174); users on older releases cannot install it.
+  open project's app without typing a port or token. AndroidIDE-Dev rejects a
+  manifest that names a permission it does not know (`PluginSecurityManager.validatePlugin`). This
+  version needs **2.14.0 or later** (`plugin.min_ide_version`), the first release with plugins, which
+  has the permission and `DebuggerEndpointService`.
 - A server's token and headers go only to the URL it is saved with. A save
   writes the URL, token and headers in one step that a request's credential
   read waits for, so no request pairs the new URL with the old token, or the

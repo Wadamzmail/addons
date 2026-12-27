@@ -15,6 +15,6 @@
   "template": {
     "id": "dev.mutwakil.androidide.flutterstarterkit",
     "version": "1.0.0",
-    "minAppVersion": "26.36"
+    "minAppVersion": "2.14.0"
   }
 }

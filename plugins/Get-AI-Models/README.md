@@ -27,7 +27,7 @@ the editor's bottom drawer.
 
 ## Supported IDE versions
 
-`26.51`–`26.99` (`plugin.min_ide_version` / `plugin.max_ide_version`).
+AndroidIDE-Dev `2.14.0` and later (`plugin.min_ide_version`).
 
 ## What a row shows
 

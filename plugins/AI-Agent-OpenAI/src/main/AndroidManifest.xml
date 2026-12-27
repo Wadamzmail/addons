@@ -48,11 +48,11 @@
              EmbeddingModelSelectable (ADFA-6303). Do not lower it. -->
         <meta-data
             android:name="plugin.min_ide_version"
-            android:value="26.51" />
+            android:value="2.14.0" />
 
         <meta-data
             android:name="plugin.max_ide_version"
-            android:value="26.99" />
+            android:value="99.0.0" />
 
         <!-- network.access: HTTP(S) calls to the configured base URL. No filesystem or native
              code — the API key lives in this plugin's own SharedPreferences, encrypted. -->

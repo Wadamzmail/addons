@@ -2,7 +2,7 @@ import re
 from pathlib import Path
 
 DEFAULT_VERSION = "1.0.0"
-RELEASE_VERSION = re.compile(r"^[0-9]{2}\.[0-9]{2}$")
+RELEASE_VERSION = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 LEGACY_MIN_VERSION = "1.0.0"
 VERSION_SHAPE = re.compile(r"^[0-9]+(\.[0-9]+)*$")
 
@@ -112,7 +112,7 @@ def version(addon: Path) -> str:
 def min_app_version(addon: Path) -> str:
     """The lowest AndroidIDE-Dev release this addon declares.
 
-    The app's release version is YY.ww. Thirteen addons still carry the
+    The app's release version has three parts, like 2.14.0. Thirteen addons still carry the
     legacy "1.0.0" placeholder, which states no real minimum, so it is
     reported as no minimum rather than invented.
 

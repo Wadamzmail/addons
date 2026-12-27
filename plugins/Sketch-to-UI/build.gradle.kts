@@ -34,8 +34,8 @@ android {
         applicationId = "dev.mutwakil.androidide.sketchtoui.plugin"
         minSdk = 28
         targetSdk = 36
-        versionCode = 4
-        versionName = "3.0.0"
+        versionCode = 5
+        versionName = "3.0.1"
     }
 
     buildFeatures {

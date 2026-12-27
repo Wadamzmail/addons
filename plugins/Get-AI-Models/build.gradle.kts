@@ -15,8 +15,8 @@ android {
         applicationId = "dev.mutwakil.androidide.getaimodels"
         minSdk = 26 // below 24, D8 rewrites plugin-api default methods to $-CC classes the IDE lacks
         targetSdk = 36
-        versionCode = 5
-        versionName = "3.0.0"
+        versionCode = 6
+        versionName = "3.0.1"
     }
 
     buildTypes {

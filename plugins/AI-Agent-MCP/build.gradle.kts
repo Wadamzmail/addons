@@ -15,8 +15,8 @@ android {
         applicationId = "dev.mutwakil.androidide.plugins.aiagentmcp"
         minSdk = 33
         targetSdk = 36
-        versionCode = 7
-        versionName = "3.0.0"
+        versionCode = 8
+        versionName = "3.0.1"
     }
 
     buildFeatures {

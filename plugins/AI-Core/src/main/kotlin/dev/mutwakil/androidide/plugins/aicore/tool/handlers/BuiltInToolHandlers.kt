@@ -62,7 +62,7 @@ object BuiltInToolHandlers {
     private fun hostHasLogApi(): Boolean =
         runCatching { Class.forName("dev.mutwakil.androidide.plugins.services.IdeLogService") }.isSuccess
 
-    // Same reason: a 26.41 host from before ADFA-6373 lacks executeTasks(tasks, arguments).
+    // Same reason: a host from before ADFA-6373 lacks executeTasks(tasks, arguments).
     private fun hostHasGradleTaskApi(): Boolean =
         runCatching { Class.forName("dev.mutwakil.androidide.plugins.services.GradleTaskResult") }.isSuccess
 

@@ -73,7 +73,7 @@ TEMPLATE_METADATA = METADATA | {
     "template": {
         "id": "dev.mutwakil.androidide.flutterstarterkit",
         "version": "1.0.0",
-        "minAppVersion": "26.38",
+        "minAppVersion": "2.14.0",
     },
 }
 
@@ -107,7 +107,7 @@ def test_a_template_entry_downloads_a_ait(tmp_path):
     # from addon.json's template block, not from a manifest it does not have
     assert entry["addonId"] == "dev.mutwakil.androidide.flutterstarterkit"
     assert entry["version"] == "1.0.0"
-    assert entry["minAppVersion"] == "26.38"
+    assert entry["minAppVersion"] == "2.14.0"
     assert entry["download"]["url"].endswith("/dl/flutter-starter-kit.ait")
 
 

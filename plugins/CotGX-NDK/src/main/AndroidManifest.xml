@@ -22,7 +22,7 @@
             android:value="Aman Khan" />
         <meta-data
             android:name="plugin.min_ide_version"
-            android:value="1.0.0" />
+            android:value="2.14.0" />
 
         <meta-data
             android:name="plugin.permissions"
