@@ -17,6 +17,6 @@
   "template": {
     "id": "dev.mutwakil.androidide.customkeyboard",
     "version": "1.0.0",
-    "minAppVersion": "26.40"
+    "minAppVersion": "2.14.0"
   }
 }

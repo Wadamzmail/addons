@@ -52,11 +52,11 @@
              it. -->
         <meta-data
             android:name="plugin.min_ide_version"
-            android:value="26.51" />
+            android:value="2.14.0" />
 
         <meta-data
             android:name="plugin.max_ide_version"
-            android:value="26.99" />
+            android:value="99.0.0" />
 
         <!-- network.access: this plugin only speaks HTTP to the servers the user configured, plus the
              debugger of the open project's app. debugger.endpoints: asks AndroidIDE-Dev for that

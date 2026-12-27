@@ -17,6 +17,6 @@
   "template": {
     "id": "dev.mutwakil.androidide.phyphox",
     "version": "1.0.0",
-    "minAppVersion": "26.51"
+    "minAppVersion": "2.14.0"
   }
 }

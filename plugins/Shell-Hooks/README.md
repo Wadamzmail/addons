@@ -3,8 +3,8 @@
 Runs the user's shell scripts at AndroidIDE-Dev's integration points, git-hooks style, so IT
 staff can fit the IDE into existing workflows without Android development (ADFA-3570).
 
-Off until the user turns it on. Requires AndroidIDE-Dev **26.48** (`plugin.min_ide_version`),
-the first release with `IdeProjectService.addProjectLifecycleListener` and
+Off until the user turns it on. Requires AndroidIDE-Dev **2.14.0** (`plugin.min_ide_version`),
+which has `IdeProjectService.addProjectLifecycleListener` and
 `IdeEditorService.addFileSaveListener`.
 
 The user-facing guide is `src/main/assets/docs/index.html` (the Tier 3 page) and the gallery
@@ -152,9 +152,9 @@ and a trusted project script runs from a private copy the plugin marks executabl
 - **Notifications only.** No hook can veto a save or a build; the host callbacks report the past.
 - **Paths.** `HOME` and `PREFIX` are `<app files>/home` and `<app files>/usr`, the values
   `TermuxProcessEnvironment` gives every command, derived from `PluginContext.getAppFilesDir()`.
-- **Older IDEs.** The 26.48 listeners live in `WorkspaceHooks`, which only loads inside a guarded
+- **Older IDEs.** The project and save listeners live in `WorkspaceHooks`, which only loads inside a guarded
   block, so on an older IDE the plugin still loads and runs every hook except project-opened,
-  project-closed and file-saved. Actions need the plugin Terminal service from 26.42; before that
+  project-closed and file-saved. Actions need the plugin Terminal service; without it
   "Run <name>" records a run that did not start instead of failing. (The host does not enforce
   `min_ide_version`.)
 - **Permissions.** `system.commands` runs scripts; `filesystem.read` covers the open file, the

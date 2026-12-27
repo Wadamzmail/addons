@@ -23,8 +23,8 @@ android {
         applicationId = "dev.mutwakil.androidide.composepreview"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "3.1.0"
+        versionCode = 5
+        versionName = "3.1.1"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")

@@ -15,8 +15,8 @@ android {
         applicationId = "dev.mutwakil.androidide.shareyourapps"
         minSdk = 28 
         targetSdk = 36 
-        versionCode = 6
-        versionName = "3.0.0"
+        versionCode = 7
+        versionName = "3.0.1"
         // When this build was made, for the Share Your Apps tab's footer. Release builds use
         // --no-configuration-cache, so theirs is exact; a cached debug build may show an older time.
         buildConfigField("long", "BUILD_TIME", "${System.currentTimeMillis()}L")

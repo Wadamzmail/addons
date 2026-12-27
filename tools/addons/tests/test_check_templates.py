@@ -14,7 +14,7 @@ from addons import check
 CATALOG_SCHEMA = Path(__file__).parents[3] / "site" / "catalog.schema.json"
 
 BLOCK = {"id": "dev.mutwakil.androidide.flutterstarterkit",
-         "version": "1.0.0", "minAppVersion": "26.38"}
+         "version": "1.0.0", "minAppVersion": "2.14.0"}
 
 BASE_META = {"summary": "s", "description": "d", "tags": ["flutter"],
              "origin": "community", "license": "AGPL-3.0-or-later",
@@ -122,7 +122,7 @@ def test_a_template_without_the_addon_json_block_fails(tmp_path):
 
 def test_a_bad_min_app_version_fails(tmp_path):
     bad = dict(BLOCK)
-    bad["minAppVersion"] = "1.2.3"
+    bad["minAppVersion"] = "26.51"
     make_template(tmp_path, block=bad)
     problems = check.check_names(tmp_path)
     assert any("template.minAppVersion" in p for p in problems)

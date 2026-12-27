@@ -28,7 +28,7 @@
         <!-- Supported AndroidIDE-Dev IDE version range. -->
         <meta-data
             android:name="plugin.min_ide_version"
-            android:value="26.51" />
+            android:value="2.14.0" />
         <meta-data
             android:name="plugin.max_ide_version"
             android:value="99.0.0" />

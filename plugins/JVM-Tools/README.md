@@ -40,4 +40,4 @@ cd plugins/JVM-Tools
 ../../gradlew testDebugUnitTest
 ```
 
-Supports AndroidIDE-Dev 26.37 through 26.99.
+Supports AndroidIDE-Dev 2.14.0 and later.

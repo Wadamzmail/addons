@@ -16,8 +16,8 @@ android {
         applicationId = "dev.mutwakil.androidide.pair.plugin"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "3.0.0"
+        versionCode = 5
+        versionName = "3.0.1"
     }
 
     buildTypes {

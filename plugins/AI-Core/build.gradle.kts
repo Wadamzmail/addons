@@ -15,8 +15,8 @@ android {
         applicationId = "dev.mutwakil.androidide.plugins.aicore"
         minSdk = 33
         targetSdk = 36
-        versionCode = 14
-        versionName = "5.0.0"
+        versionCode = 15
+        versionName = "5.0.1"
     }
 
     buildFeatures {

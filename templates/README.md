@@ -206,14 +206,14 @@ This is what the gallery shows.
   "template": {
     "id": "com.example.mytemplates",
     "version": "1.0.0",
-    "minAppVersion": "26.36"
+    "minAppVersion": "2.14.0"
   }
 }
 ```
 
 `template.id` must be unique and must never change across releases. `template.version` is a
 dotted number. `minAppVersion` is the oldest AndroidIDE-Dev release your bundle works on,
-written as `YY.ww`. 26.36 is the first release with the Extensions Manager, so no bundle can
+written with three parts. 2.14.0 is the first release that installs `.ait` bundles, so no bundle can
 go lower.
 
 Your gallery card shows **Download** and **Details**. It has no **Source** link, because a

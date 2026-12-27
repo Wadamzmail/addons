@@ -289,8 +289,8 @@ class ShellHooksPlugin :
             try {
                 service(IdeTerminalService::class.java)
             } catch (e: LinkageError) {
-                // The class itself is missing: plugins got a Terminal service in AndroidIDE-Dev 26.42.
-                return failed("This IDE has no Terminal service for plugins; AndroidIDE-Dev 26.42 or later is needed")
+                // The class itself is missing: this IDE has no Terminal service for plugins.
+                return failed("This IDE has no Terminal service for plugins; AndroidIDE-Dev 2.14.0 or later is needed")
             } ?: return failed("The IDE's Terminal is not available")
         val environment = HookInvocation.actionEnvironment(action, paths.actions, currentProjectDir(), ideVersion())
         val launchers = File(context.getPluginDataDir(), ActionLauncher.DIR)
@@ -350,7 +350,7 @@ class ShellHooksPlugin :
         } catch (e: Exception) {
             context.logger.warn("Shell Hooks: no $what events: ${e.message}")
         } catch (e: LinkageError) {
-            // A host older than 26.48 has no such method; that hook simply never fires.
+            // This host has no such method; that hook simply never fires.
             context.logger.warn("Shell Hooks: this IDE has no $what events")
         }
     }

@@ -31,11 +31,11 @@
              or hide. -->
         <meta-data
             android:name="plugin.min_ide_version"
-            android:value="26.51" />
+            android:value="2.14.0" />
 
         <meta-data
             android:name="plugin.max_ide_version"
-            android:value="26.99" />
+            android:value="99.0.0" />
 
         <!-- No plugin.permissions: build events and the toolbar need none. -->
 

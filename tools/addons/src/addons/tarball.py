@@ -41,7 +41,7 @@ On a phone you do not need that file: AndroidIDE-Dev puts `ANDROID_HOME` and
 # placeholder the older on-device builder does not define, and an asset merge
 # refusing to package an addon whose downloads were never fetched.
 PROVENANCE_NOTE = """
-Building this addon on a phone needs AndroidIDE-Dev 26.37 or newer. Older
+Building this addon on a phone needs AndroidIDE-Dev 2.14.0 or newer. Older
 releases ship a plugin builder that does not define the build-provenance
 placeholders this addon's manifest names, and the build stops in the manifest
 merger.

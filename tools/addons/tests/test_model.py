@@ -96,7 +96,7 @@ def make_min(tmp_path: Path, value: str) -> Path:
 
 
 def test_a_real_minimum_is_used(tmp_path):
-    assert model.min_app_version(make_min(tmp_path, "26.17")) == "26.17"
+    assert model.min_app_version(make_min(tmp_path, "2.14.0")) == "2.14.0"
 
 
 def test_the_legacy_placeholder_means_no_minimum(tmp_path):
@@ -129,8 +129,8 @@ def test_plugin_version_beats_version_name(tmp_path):
 
 
 def test_a_malformed_minimum_is_not_silently_dropped(tmp_path):
-    # "26.5" is one keystroke from the real 26.29/26.17 values
-    assert model.min_app_version(make_min(tmp_path, "26.5")) == "26.5"
+    # "2.14" is one part short of the real 2.14.0
+    assert model.min_app_version(make_min(tmp_path, "2.14")) == "2.14"
 
 
 def test_a_commented_out_value_is_ignored(tmp_path):

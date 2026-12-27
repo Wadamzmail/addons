@@ -88,7 +88,7 @@ addons**.
 
 A plugin that stores a credential encrypts it with
 `dev.mutwakil.androidide.plugins.security.KeystoreSecretStore` from `plugin-api.jar`
-(**26.36+** — set `plugin.min_ide_version` accordingly). It is `compileOnly` like the rest of
+(AndroidIDE-Dev **2.14.0+**, the first release with plugins; `plugin.min_ide_version` goes no lower). It is `compileOnly` like the rest of
 the API, so there is one implementation in the IDE's process rather than a copy compiled into
 each `.aip`. Do not re-implement AES/GCM in a plugin; three AI plugins each grew a copy that
 started to diverge, which is what ADFA-5255 removed.
@@ -150,9 +150,8 @@ Available permission strings (declared comma-separated in `plugin.permissions`):
 `filesystem.read`, `filesystem.write`, `network.access`, `system.commands`, `ide.settings`,
 `project.structure`, `native.code`, `ide.environment.write`, `debugger.endpoints`. An IDE rejects
 a manifest that names a permission it does not know (`PluginSecurityManager.validatePlugin`, before
-the loader's warn-and-drop of unknown keys is reached), so a plugin declaring `debugger.endpoints`
-cannot install on 26.48 or older; 26.49 was the first release with the permission. A plugin built
-against the renamed plugin API already needs `plugin.min_ide_version` 26.51 or later.
+the loader's warn-and-drop of unknown keys is reached), so a plugin that
+declares a permission added after 2.14.0 raises `plugin.min_ide_version` to the release that added it.
 
 ---
 
@@ -179,7 +178,7 @@ is merged in AndroidIDE-Dev and the **Update libs from AndroidIDE-Dev** Action h
 the other way round. The same coupling hits on-device builders, whose builder jar ships in
 `plugin-maven-repo.zip` and refreshes only with an AndroidIDE-Dev **app release** — a plugin referencing
 these cannot be built inside an older AndroidIDE-Dev at all. The builder change (ADFA-5394) first ships
-in **26.37**, so every adopting plugin's source is unbuildable on device in 26.36 and earlier,
+in **2.14.0**, so every adopting plugin's source is unbuildable on device in earlier releases,
 with only the merger's placeholder error to go on. `plugin.min_ide_version` does not express
 this: it gates installing the `.aip`, not building its source.
 
