@@ -1,7 +1,7 @@
 name: GitHub release
 
 # Run by hand. Builds every plugin and template against AndroidIDE and attaches
-# them to a GitHub release. Needs no secrets: everything is signed
+# them to a GitHub release. Needs no secrets: every plugin is signed
 # with signing/androidide.keystore, so a newer release updates an installed one.
 
 on:

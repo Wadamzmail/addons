@@ -50,3 +50,5 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.3.21")
     implementation("com.google.code.gson:gson:2.10.1")
 }
+
+apply(from = "../../signing/signing.gradle")

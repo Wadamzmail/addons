@@ -23,7 +23,6 @@ android {
         release {
             isMinifyEnabled = false
             isShrinkResources = false
-            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -86,3 +85,5 @@ tasks.matching {
 tasks.withType<Test>().configureEach {
     inputs.dir("src/main/assets/prompts").withPropertyName("shippedPrompts")
 }
+
+apply(from = "../../signing/signing.gradle")

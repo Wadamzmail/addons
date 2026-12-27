@@ -14,7 +14,7 @@
 # in libs/ are used and libs_revision comes from PLUGIN_LIBS_REVISION if the caller
 # exported it (Publish addons does).
 #
-# Every release .aip is signed with signing/androidide.keystore.
+# Fails if a release .aip is not signed with signing/androidide.keystore.
 #
 # A name that is a template is ignored, so one name can go to both build scripts.
 # An unknown name fails. With no name, every plugin is built, including ones
@@ -80,15 +80,6 @@ if [ "${#LIBS_ARGS[@]}" -gt 0 ]; then
     fi
 fi
 
-# Share Your Apps bundles its server's APK, which must be signed with the same key in
-# every build. A caller that exports its own SERVER_SIGNING_* variables wins.
-if [ -z "${SERVER_SIGNING_STORE_FILE:-}" ]; then
-    export SERVER_SIGNING_STORE_FILE="$REPO_ROOT/signing/androidide.keystore"
-    export SERVER_SIGNING_STORE_PASSWORD=androidide
-    export SERVER_SIGNING_KEY_ALIAS=androidide
-    export SERVER_SIGNING_KEY_PASSWORD=androidide
-fi
-
 [ -z "$OUT" ] || mkdir -p "$OUT"
 for plugin in $list; do
     echo ""
@@ -113,7 +104,7 @@ for plugin in $list; do
         case "$f" in *-debug.aip) ;; *) [ -f "$f" ] && src="$f" && break ;; esac
     done
     [ -n "$src" ] || { echo "Error: no release .aip under $plugin/build/plugin/" >&2; exit 1; }
-    "$REPO_ROOT/scripts/sign-plugins.sh" "$src"
+    "$REPO_ROOT/scripts/verify-signature.sh" "$src"
     if [ -n "$OUT" ]; then
         slug="$(basename "$plugin" | tr '[:upper:]' '[:lower:]')"
         cp "$src" "$OUT/$slug.aip"

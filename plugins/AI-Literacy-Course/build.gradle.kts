@@ -280,3 +280,5 @@ tasks.withType<MergeSourceSetFolders>().configureEach {
         }
     }
 }
+
+apply(from = "../../signing/signing.gradle")

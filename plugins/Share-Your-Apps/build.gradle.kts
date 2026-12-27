@@ -1,7 +1,3 @@
-// Imported, since in a Gradle build file, "java" alone means Gradle's java extension, not the package.
-import java.io.File
-import java.util.Properties
-
 plugins {
     id("com.android.application")
     id("dev.mutwakil.androidide.plugins.build")
@@ -10,14 +6,6 @@ plugins {
 pluginBuilder {
     pluginName = "share-your-apps"
 }
-
-// Release signing: the same key and details as Share Your Apps Server's, from release.properties in AndroidIDE-Dev's
-// private folder, which is never in the project. Without it, a release build still works, but isn't signed.
-val keystorePropsFile = File("/data/data/dev.mutwakil.androidide/files/home/keys/release.properties")
-val keystoreProps = Properties().apply {
-    if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use { load(it) }
-}
-val hasValidSigningProps = listOf("storeFile", "storePassword", "keyAlias", "keyPassword").all { keystoreProps[it] != null }
 
 android {
     namespace = "dev.mutwakil.androidide.shareyourapps"
@@ -34,20 +22,8 @@ android {
         buildConfigField("long", "BUILD_TIME", "${System.currentTimeMillis()}L")
     }
 
-    signingConfigs {
-        if (hasValidSigningProps) {
-            create("release") {
-                storeFile = rootProject.file(keystoreProps["storeFile"] as String)
-                storePassword = keystoreProps["storePassword"] as String
-                keyAlias = keystoreProps["keyAlias"] as String
-                keyPassword = keystoreProps["keyPassword"] as String
-            }
-        }
-    }
-
     buildTypes {
         release {
-            if (hasValidSigningProps) signingConfig = signingConfigs.getByName("release")
             // No R8. With AndroidX compileOnly (below), all that's left to shrink is ZXing, and R8 kept breaking
             // what AndroidIDE-Dev calls in ways it can't see: a NoSuchMethodError, a NullPointerException and an
             // AbstractMethodError. proguard-rules.pro stays, with what those taught, in case R8 is ever turned back on.
@@ -99,23 +75,15 @@ tasks.matching { it.name.startsWith("assemblePlugin") }.configureEach {
 }
 
 // Builds Share Your Apps Server's release from server/ and bundles it. scripts/build-plugins.sh runs any task named
-// downloadAssets before assemblePlugin, as its own invocation, so CI makes the APK this way. In CI the server must be
-// signed with its release key, from the SERVER_SIGNING_* variables: an unsigned or differently signed server can't
-// update the one already on owners' phones, so the build stops instead.
+// downloadAssets before assemblePlugin, as its own invocation, so CI makes the APK this way. The server is
+// signed with signing/androidide.keystore, as the plugin is: a differently signed one can't update the one already on
+// owners' phones.
 tasks.register<Exec>("downloadAssets") {
     val serverDir = layout.projectDirectory.dir("server").asFile
     val built = layout.projectDirectory.file("server/app/build/outputs/apk/release/app-release.apk").asFile
     val bundled = layout.projectDirectory.file("src/main/assets/share-your-apps-server.apk").asFile
-    val ci = System.getenv("CI") == "true"
-    val signed = System.getenv("SERVER_SIGNING_STORE_FILE") != null
     workingDir = serverDir
     commandLine("sh", "gradlew", "--console=plain", ":app:assembleRelease")
-    doFirst {
-        check(!ci || signed) {
-            "SERVER_SIGNING_STORE_FILE isn't set. In CI the server is signed with its release key, from the " +
-                "SERVER_SIGNING_* variables that scripts/build-plugins.sh sets. See the design document's The release signing key."
-        }
-    }
     doLast { built.copyTo(bundled, overwrite = true) }
 }
 
@@ -175,3 +143,5 @@ kotlin {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
+
+apply(from = "../../signing/signing.gradle")

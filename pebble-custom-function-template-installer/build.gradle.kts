@@ -72,3 +72,5 @@ tasks.matching {
 }.configureEach {
     enabled = false
 }
+
+apply(from = "../signing/signing.gradle")
