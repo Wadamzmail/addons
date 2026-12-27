@@ -27,7 +27,7 @@ class ComposePreviewRepositoryImpl(
     private var dexCache: DexCache? = null
     private var workDir: File? = null
 
-    private var runtimeDex: File? = null
+    private var runtimeDexFiles: List<File> = emptyList()
     private var projectContext: ProjectContext? = null
     private var daemonInitialized = false
     private var cachedClasspath: String? = null
@@ -57,15 +57,15 @@ class ComposePreviewRepositoryImpl(
                 )
             }
 
-            runtimeDex = cpManager.getOrCreateRuntimeDex()
-            if (runtimeDex == null) {
+            runtimeDexFiles = cpManager.getOrCreateRuntimeDexFiles()
+            if (runtimeDexFiles.isEmpty()) {
                 LOG.error("Failed to create Compose runtime DEX")
                 return@runCatching InitializationResult.Failed(
                     "Failed to create Compose runtime. Check that Android SDK build-tools are installed."
                 )
             }
 
-            LOG.info("Compose runtime DEX ready: {}", runtimeDex?.absolutePath)
+            LOG.info("Compose runtime DEX ready: {} files", runtimeDexFiles.size)
 
             try {
                 compilerDaemon?.startEagerly()
@@ -74,8 +74,8 @@ class ComposePreviewRepositoryImpl(
                 LOG.warn("Failed to pre-start compiler daemon (non-fatal)", e)
             }
 
-            LOG.info("Repository initialized, runtimeDex={}", runtimeDex?.absolutePath ?: "null")
-            InitializationResult.Ready(runtimeDex, ctx)
+            LOG.info("Repository initialized, runtimeDexFiles={}", runtimeDexFiles.size)
+            InitializationResult.Ready(runtimeDexFiles, ctx)
         }
     }
 
@@ -128,12 +128,12 @@ class ComposePreviewRepositoryImpl(
 
             val cached = cache.getCachedDex(sourceHash)
             if (cached != null) {
-                LOG.info("Using cached DEX for hash: {}, runtimeDex={}, projectDexFiles={}",
-                    sourceHash, runtimeDex?.absolutePath ?: "null", projectDexFiles.size)
+                LOG.info("Using cached DEX for hash: {}, runtimeDexFiles={}, projectDexFiles={}",
+                    sourceHash, runtimeDexFiles.size, projectDexFiles.size)
                 return@runCatching CompilationResult(
                     dexFile = cached.dexFile,
                     className = fullClassName,
-                    runtimeDex = runtimeDex,
+                    runtimeDexFiles = runtimeDexFiles,
                     projectDexFiles = projectDexFiles
                 )
             }
@@ -256,7 +256,7 @@ class ComposePreviewRepositoryImpl(
             CompilationResult(
                 dexFile = dexFile,
                 className = fullClassName,
-                runtimeDex = runtimeDex,
+                runtimeDexFiles = runtimeDexFiles,
                 projectDexFiles = projectDexFiles
             )
         }
@@ -315,7 +315,7 @@ class ComposePreviewRepositoryImpl(
         daemonInitialized = false
         cachedClasspath = null
         projectContext = null
-        runtimeDex = null
+        runtimeDexFiles = emptyList()
         LOG.debug("Repository reset")
     }
 }

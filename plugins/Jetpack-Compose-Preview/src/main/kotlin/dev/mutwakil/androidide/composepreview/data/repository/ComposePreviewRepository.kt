@@ -22,7 +22,7 @@ interface ComposePreviewRepository {
 
 sealed class InitializationResult {
     data class Ready(
-        val runtimeDex: File?,
+        val runtimeDexFiles: List<File>,
         val projectContext: ProjectContext
     ) : InitializationResult()
 
@@ -37,7 +37,7 @@ sealed class InitializationResult {
 data class CompilationResult(
     val dexFile: File,
     val className: String,
-    val runtimeDex: File?,
+    val runtimeDexFiles: List<File>,
     val projectDexFiles: List<File>
 )
 

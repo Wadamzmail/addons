@@ -349,7 +349,7 @@ class ComposePreviewFragment : Fragment() {
         loadJob = viewLifecycleOwner.lifecycleScope.launch {
             val result = withContext(Dispatchers.IO) {
                 loader.setProjectDexFiles(state.projectDexFiles)
-                loader.setRuntimeDex(state.runtimeDex)
+                loader.setRuntimeDexFiles(state.runtimeDexFiles)
                 val clazz = loader.loadClass(state.dexFile, state.className)
                 val instances = if (clazz == null) emptyList() else buildPreviewInstances(state)
                 clazz to instances

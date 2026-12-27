@@ -36,7 +36,7 @@ sealed class PreviewState {
         val dexFile: File,
         val className: String,
         val previewConfigs: List<PreviewConfig>,
-        val runtimeDex: File?,
+        val runtimeDexFiles: List<File>,
         val projectDexFiles: List<File> = emptyList(),
         val resourceApk: File? = null
     ) : PreviewState()
@@ -228,7 +228,7 @@ class ComposePreviewViewModel(
                     dexFile = result.dexFile,
                     className = result.className,
                     previewConfigs = parsed.previewConfigs,
-                    runtimeDex = result.runtimeDex,
+                    runtimeDexFiles = result.runtimeDexFiles,
                     projectDexFiles = result.projectDexFiles,
                     resourceApk = resourceApk
                 )
