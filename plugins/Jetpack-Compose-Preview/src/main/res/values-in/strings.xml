@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">Pratinjau Compose</string>
+    <string name="title_compose_preview">Pratinjau Compose</string>
+    <string name="toggle_preview_mode">Ubah mode pratinjau</string>
+    <string name="preview_initializing">Menginisialisasi pratinjau Compose…</string>
+    <string name="preview_empty_title">Composable @Preview tidak ditemukan</string>
+    <string name="preview_empty_message">Tambahkan anotasi @Preview pada fungsi @Composable untuk melihatnya di sini</string>
+    <string name="preview_building_project">Membangun proyek…</string>
+    <string name="preview_build_required_title">Perlu Build</string>
+    <string name="preview_build_required_message">Bangun proyek untuk mengaktifkan pratinjau multifile</string>
+    <string name="preview_build_project">Bangun Proyek</string>
+    <string name="preview_compiler_required_title">Kompiler Kotlin diperlukan</string>
+    <string name="preview_compiler_required_message">Pratinjau dikompilasi di perangkat Anda. Unduh kompiler Kotlin sekali, sekitar 65 MB, agar dapat dipakai secara offline.</string>
+    <string name="preview_compiler_download">Unduh</string>
+    <string name="preview_compiler_downloading">Mengunduh kompiler Kotlin…</string>
+    <string name="preview_rendering">Merender…</string>
+    <string name="preview_compiling">Mengompilasi…</string>
+    <string name="preview_first_build_hint">Build pertama mungkin memerlukan beberapa menit</string>
+    <string name="preview_show_single">Satu</string>
+    <string name="preview_show_all">Semua</string>
+    <string name="preview_close">Tutup pratinjau</string>
+    <string name="preview_copy_error">Salin kesalahan</string>
+    <string name="preview_error_copied">Kesalahan disalin ke papan klip</string>
+    <string name="preview_compilation_failed">Kompilasi gagal. Masalah: %1$d</string>
+    <string name="preview_error_title">Kesalahan Pratinjau</string>
+</resources>

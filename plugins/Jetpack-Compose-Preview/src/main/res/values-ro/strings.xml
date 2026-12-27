@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">Previzualizare Compose</string>
+    <string name="title_compose_preview">Previzualizare Compose</string>
+    <string name="toggle_preview_mode">Schimbă modul de previzualizare</string>
+    <string name="preview_initializing">Se inițializează previzualizarea Compose…</string>
+    <string name="preview_empty_title">Nu s-au găsit composable-uri @Preview</string>
+    <string name="preview_empty_message">Adaugă adnotarea @Preview unei funcții @Composable pentru a o vedea aici</string>
+    <string name="preview_building_project">Se compilează proiectul…</string>
+    <string name="preview_build_required_title">Este necesar un build</string>
+    <string name="preview_build_required_message">Compilează proiectul pentru a activa previzualizarea mai multor fișiere</string>
+    <string name="preview_build_project">Compilează proiectul</string>
+    <string name="preview_compiler_required_title">Este necesar compilatorul Kotlin</string>
+    <string name="preview_compiler_required_message">Previzualizările se compilează pe dispozitivul tău. Descarcă o singură dată compilatorul Kotlin, aproximativ 65 MB, pentru a le folosi offline.</string>
+    <string name="preview_compiler_download">Descarcă</string>
+    <string name="preview_compiler_downloading">Se descarcă compilatorul Kotlin…</string>
+    <string name="preview_rendering">Se randează…</string>
+    <string name="preview_compiling">Se compilează…</string>
+    <string name="preview_first_build_hint">Prima compilare poate dura câteva minute</string>
+    <string name="preview_show_single">Una</string>
+    <string name="preview_show_all">Toate</string>
+    <string name="preview_close">Închide previzualizarea</string>
+    <string name="preview_copy_error">Copiază eroarea</string>
+    <string name="preview_error_copied">Eroarea a fost copiată în clipboard</string>
+    <string name="preview_compilation_failed">Compilarea a eșuat. Probleme: %1$d</string>
+    <string name="preview_error_title">Eroare de previzualizare</string>
+</resources>

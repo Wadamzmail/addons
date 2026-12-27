@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">Compose-Vorschau</string>
+    <string name="title_compose_preview">Compose-Vorschau</string>
+    <string name="toggle_preview_mode">Vorschaumodus umschalten</string>
+    <string name="preview_initializing">Compose-Vorschau wird initialisiert…</string>
+    <string name="preview_empty_title">Keine @Preview-Composables gefunden</string>
+    <string name="preview_empty_message">Füge einer @Composable-Funktion die Annotation @Preview hinzu, um sie hier zu sehen</string>
+    <string name="preview_building_project">Projekt wird gebaut…</string>
+    <string name="preview_build_required_title">Build erforderlich</string>
+    <string name="preview_build_required_message">Baue das Projekt, um die Vorschau über mehrere Dateien zu aktivieren</string>
+    <string name="preview_build_project">Projekt bauen</string>
+    <string name="preview_compiler_required_title">Kotlin-Compiler erforderlich</string>
+    <string name="preview_compiler_required_message">Vorschauen werden auf deinem Gerät kompiliert. Lade den Kotlin-Compiler einmal herunter, etwa 65 MB, um sie offline zu nutzen.</string>
+    <string name="preview_compiler_download">Herunterladen</string>
+    <string name="preview_compiler_downloading">Kotlin-Compiler wird heruntergeladen…</string>
+    <string name="preview_rendering">Wird gerendert…</string>
+    <string name="preview_compiling">Wird kompiliert…</string>
+    <string name="preview_first_build_hint">Der erste Build kann einige Minuten dauern</string>
+    <string name="preview_show_single">Einzeln</string>
+    <string name="preview_show_all">Alle</string>
+    <string name="preview_close">Vorschau schließen</string>
+    <string name="preview_copy_error">Fehler kopieren</string>
+    <string name="preview_error_copied">Fehler in die Zwischenablage kopiert</string>
+    <string name="preview_compilation_failed">Kompilierung fehlgeschlagen. Probleme: %1$d</string>
+    <string name="preview_error_title">Vorschaufehler</string>
+</resources>

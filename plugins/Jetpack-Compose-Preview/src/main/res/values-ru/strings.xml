@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">Предпросмотр Compose</string>
+    <string name="title_compose_preview">Предпросмотр Compose</string>
+    <string name="toggle_preview_mode">Переключить режим предпросмотра</string>
+    <string name="preview_initializing">Запуск предпросмотра Compose…</string>
+    <string name="preview_empty_title">Функции с @Preview не найдены</string>
+    <string name="preview_empty_message">Добавьте аннотацию @Preview к функции @Composable, чтобы увидеть её здесь</string>
+    <string name="preview_building_project">Сборка проекта…</string>
+    <string name="preview_build_required_title">Требуется сборка</string>
+    <string name="preview_build_required_message">Соберите проект, чтобы включить предпросмотр из нескольких файлов</string>
+    <string name="preview_build_project">Собрать проект</string>
+    <string name="preview_compiler_required_title">Нужен компилятор Kotlin</string>
+    <string name="preview_compiler_required_message">Предпросмотр компилируется на вашем устройстве. Один раз скачайте компилятор Kotlin, около 65 МБ, чтобы работать без сети.</string>
+    <string name="preview_compiler_download">Скачать</string>
+    <string name="preview_compiler_downloading">Скачивание компилятора Kotlin…</string>
+    <string name="preview_rendering">Отрисовка…</string>
+    <string name="preview_compiling">Компиляция…</string>
+    <string name="preview_first_build_hint">Первая сборка может занять несколько минут</string>
+    <string name="preview_show_single">Один</string>
+    <string name="preview_show_all">Все</string>
+    <string name="preview_close">Закрыть предпросмотр</string>
+    <string name="preview_copy_error">Копировать ошибку</string>
+    <string name="preview_error_copied">Ошибка скопирована в буфер обмена</string>
+    <string name="preview_compilation_failed">Ошибка компиляции. Проблем: %1$d</string>
+    <string name="preview_error_title">Ошибка предпросмотра</string>
+</resources>

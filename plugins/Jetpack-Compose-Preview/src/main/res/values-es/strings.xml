@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">Vista previa de Compose</string>
+    <string name="title_compose_preview">Vista previa de Compose</string>
+    <string name="toggle_preview_mode">Cambiar el modo de vista previa</string>
+    <string name="preview_initializing">Inicializando la vista previa de Compose…</string>
+    <string name="preview_empty_title">No se encontraron composables con @Preview</string>
+    <string name="preview_empty_message">Añade la anotación @Preview a una función @Composable para verla aquí</string>
+    <string name="preview_building_project">Compilando el proyecto…</string>
+    <string name="preview_build_required_title">Es necesario compilar</string>
+    <string name="preview_build_required_message">Compila el proyecto para habilitar la vista previa de varios archivos</string>
+    <string name="preview_build_project">Compilar proyecto</string>
+    <string name="preview_compiler_required_title">Se necesita el compilador de Kotlin</string>
+    <string name="preview_compiler_required_message">Las vistas previas se compilan en tu dispositivo. Descarga el compilador de Kotlin una vez, unos 65 MB, para usarlas sin conexión.</string>
+    <string name="preview_compiler_download">Descargar</string>
+    <string name="preview_compiler_downloading">Descargando el compilador de Kotlin…</string>
+    <string name="preview_rendering">Renderizando…</string>
+    <string name="preview_compiling">Compilando…</string>
+    <string name="preview_first_build_hint">La primera compilación puede tardar unos minutos</string>
+    <string name="preview_show_single">Una</string>
+    <string name="preview_show_all">Todas</string>
+    <string name="preview_close">Cerrar la vista previa</string>
+    <string name="preview_copy_error">Copiar error</string>
+    <string name="preview_error_copied">Error copiado al portapapeles</string>
+    <string name="preview_compilation_failed">Error de compilación. Problemas: %1$d</string>
+    <string name="preview_error_title">Error de vista previa</string>
+</resources>

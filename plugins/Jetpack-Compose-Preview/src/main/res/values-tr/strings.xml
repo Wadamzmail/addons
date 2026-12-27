@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">Compose Önizlemesi</string>
+    <string name="title_compose_preview">Compose Önizlemesi</string>
+    <string name="toggle_preview_mode">Önizleme modunu değiştir</string>
+    <string name="preview_initializing">Compose önizlemesi başlatılıyor…</string>
+    <string name="preview_empty_title">\@Preview composable\'ı bulunamadı</string>
+    <string name="preview_empty_message">Burada görmek için bir @Composable işlevine @Preview ekleyin</string>
+    <string name="preview_building_project">Proje derleniyor…</string>
+    <string name="preview_build_required_title">Derleme Gerekli</string>
+    <string name="preview_build_required_message">Çok dosyalı önizleme desteği için projeyi derleyin</string>
+    <string name="preview_build_project">Projeyi Derle</string>
+    <string name="preview_compiler_required_title">Kotlin derleyicisi gerekli</string>
+    <string name="preview_compiler_required_message">Önizlemeler cihazınızda derlenir. Çevrimdışı kullanmak için Kotlin derleyicisini bir kez indirin, yaklaşık 65 MB.</string>
+    <string name="preview_compiler_download">İndir</string>
+    <string name="preview_compiler_downloading">Kotlin derleyicisi indiriliyor…</string>
+    <string name="preview_rendering">Görüntü oluşturuluyor…</string>
+    <string name="preview_compiling">Derleniyor…</string>
+    <string name="preview_first_build_hint">İlk derleme birkaç dakika sürebilir</string>
+    <string name="preview_show_single">Tek</string>
+    <string name="preview_show_all">Tümü</string>
+    <string name="preview_close">Önizlemeyi kapat</string>
+    <string name="preview_copy_error">Hatayı kopyala</string>
+    <string name="preview_error_copied">Hata panoya kopyalandı</string>
+    <string name="preview_compilation_failed">Derleme başarısız. Sorun sayısı: %1$d</string>
+    <string name="preview_error_title">Önizleme Hatası</string>
+</resources>

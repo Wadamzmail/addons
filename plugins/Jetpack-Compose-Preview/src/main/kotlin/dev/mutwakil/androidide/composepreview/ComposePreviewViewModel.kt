@@ -189,7 +189,7 @@ class ComposePreviewViewModel(
 
     private fun parseAndValidateSource(source: String): ParsedPreviewSource? {
         if (isSetupPending()) {
-            LOG.debug("Skipping source processing - setup required")
+            LOG.debug("Skipping source processing - setup or build required")
             return null
         }
 
@@ -265,7 +265,7 @@ class ComposePreviewViewModel(
         }
 
         if (isSetupPending()) {
-            LOG.debug("Skipping compilePreview - setup required")
+            LOG.debug("Skipping compilePreview - setup or build required")
             return
         }
 

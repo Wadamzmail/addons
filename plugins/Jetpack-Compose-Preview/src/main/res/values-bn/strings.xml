@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">Compose প্রিভিউ</string>
+    <string name="title_compose_preview">Compose প্রিভিউ</string>
+    <string name="toggle_preview_mode">প্রিভিউ মোড বদলান</string>
+    <string name="preview_initializing">Compose প্রিভিউ শুরু হচ্ছে…</string>
+    <string name="preview_empty_title">কোনো @Preview কম্পোজেবল পাওয়া যায়নি</string>
+    <string name="preview_empty_message">এখানে দেখতে একটি @Composable ফাংশনে @Preview অ্যানোটেশন যোগ করুন</string>
+    <string name="preview_building_project">প্রজেক্ট বিল্ড হচ্ছে…</string>
+    <string name="preview_build_required_title">বিল্ড প্রয়োজন</string>
+    <string name="preview_build_required_message">একাধিক ফাইলের প্রিভিউ চালু করতে প্রজেক্ট বিল্ড করুন</string>
+    <string name="preview_build_project">প্রজেক্ট বিল্ড করুন</string>
+    <string name="preview_compiler_required_title">Kotlin কম্পাইলার প্রয়োজন</string>
+    <string name="preview_compiler_required_message">প্রিভিউ আপনার ডিভাইসেই কম্পাইল হয়। অফলাইনে ব্যবহার করতে Kotlin কম্পাইলার একবার ডাউনলোড করুন, প্রায় 65 MB।</string>
+    <string name="preview_compiler_download">ডাউনলোড</string>
+    <string name="preview_compiler_downloading">Kotlin কম্পাইলার ডাউনলোড হচ্ছে…</string>
+    <string name="preview_rendering">রেন্ডার হচ্ছে…</string>
+    <string name="preview_compiling">কম্পাইল হচ্ছে…</string>
+    <string name="preview_first_build_hint">প্রথম বিল্ডে কয়েক মিনিট লাগতে পারে</string>
+    <string name="preview_show_single">একটি</string>
+    <string name="preview_show_all">সব</string>
+    <string name="preview_close">প্রিভিউ বন্ধ করুন</string>
+    <string name="preview_copy_error">ত্রুটি কপি করুন</string>
+    <string name="preview_error_copied">ত্রুটি ক্লিপবোর্ডে কপি হয়েছে</string>
+    <string name="preview_compilation_failed">কম্পাইল করা যায়নি। সমস্যা: %1$d</string>
+    <string name="preview_error_title">প্রিভিউ ত্রুটি</string>
+</resources>

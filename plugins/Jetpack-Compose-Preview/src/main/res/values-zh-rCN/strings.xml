@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">Compose 预览</string>
+    <string name="title_compose_preview">Compose 预览</string>
+    <string name="toggle_preview_mode">切换预览模式</string>
+    <string name="preview_initializing">正在初始化 Compose 预览…</string>
+    <string name="preview_empty_title">未找到 @Preview 可组合项</string>
+    <string name="preview_empty_message">为 @Composable 函数添加 @Preview 注解即可在此查看</string>
+    <string name="preview_building_project">正在构建项目…</string>
+    <string name="preview_build_required_title">需要构建</string>
+    <string name="preview_build_required_message">构建项目以启用多文件预览</string>
+    <string name="preview_build_project">构建项目</string>
+    <string name="preview_compiler_required_title">需要 Kotlin 编译器</string>
+    <string name="preview_compiler_required_message">预览在您的设备上编译。只需下载一次 Kotlin 编译器（约 65 MB），之后即可离线使用。</string>
+    <string name="preview_compiler_download">下载</string>
+    <string name="preview_compiler_downloading">正在下载 Kotlin 编译器…</string>
+    <string name="preview_rendering">正在渲染…</string>
+    <string name="preview_compiling">正在编译…</string>
+    <string name="preview_first_build_hint">首次构建可能需要几分钟</string>
+    <string name="preview_show_single">单个</string>
+    <string name="preview_show_all">全部</string>
+    <string name="preview_close">关闭预览</string>
+    <string name="preview_copy_error">复制错误</string>
+    <string name="preview_error_copied">错误已复制到剪贴板</string>
+    <string name="preview_compilation_failed">编译失败。问题数：%1$d</string>
+    <string name="preview_error_title">预览错误</string>
+</resources>

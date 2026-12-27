@@ -1,3 +1,4 @@
+import com.android.build.api.variant.BuildConfigField
 import java.util.zip.ZipFile
 import javax.inject.Inject
 
@@ -11,6 +12,7 @@ pluginBuilder {
     pluginName = "jetpack-compose-preview"
 }
 
+// Equal to KotlinToolchain.KOTLIN_VERSION, the compiler the plugin downloads. A unit test checks it.
 val kotlinVersion = "2.3.21"
 
 android {
@@ -23,8 +25,6 @@ android {
         targetSdk = 36
         versionCode = 4
         versionName = "3.1.0"
-
-        buildConfigField("String", "KOTLIN_VERSION", "\"$kotlinVersion\"")
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
@@ -73,7 +73,7 @@ android {
 // The on-device toolchain: the jars previews compile against and the dex they run with.
 // Keep the versions equal to the ones AndroidIDE ships (its gradle/libs.versions.toml): the plugin
 // loads classes parent-first, so previews run against AndroidIDE's own Compose. The compiler plugin
-// must match the Kotlin compiler the plugin downloads, so both use kotlinVersion.
+// must match the Kotlin compiler the plugin downloads.
 val composeVersion = "1.11.2"
 val material3Version = "1.4.0"
 val activityVersion = "1.12.4"
@@ -203,7 +203,17 @@ val packageComposeJars by tasks.registering(PackageComposeJars::class) {
     from(compileRuntimeDex) { into("dex") }
 }
 
+// Changes with any library in the archive, so that the device unpacks the new one.
+val toolchainId = provider {
+    (composeCompilerJars.dependencies + composeAarsForPreview.dependencies)
+        .map { "${it.group}:${it.name}:${it.version}" }
+        .sorted()
+        .joinToString(",")
+}
+
 androidComponents.onVariants { variant ->
+    variant.buildConfigFields?.put("KOTLIN_VERSION", BuildConfigField("String", "\"$kotlinVersion\"", null))
+    variant.buildConfigFields?.put("TOOLCHAIN_ID", toolchainId.map { BuildConfigField("String", "\"$it\"", null) })
     variant.sources.assets?.addGeneratedSourceDirectory(packageComposeJars, PackageComposeJars::assetsDir)
 }
 

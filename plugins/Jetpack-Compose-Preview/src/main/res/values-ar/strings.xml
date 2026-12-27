@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">معاينة Compose</string>
+    <string name="title_compose_preview">معاينة Compose</string>
+    <string name="toggle_preview_mode">تبديل وضع المعاينة</string>
+    <string name="preview_initializing">جارٍ تهيئة معاينة Compose…</string>
+    <string name="preview_empty_title">لم يتم العثور على دوال ‎@Preview</string>
+    <string name="preview_empty_message">أضف ‎@Preview إلى دالة ‎@Composable لعرضها هنا</string>
+    <string name="preview_building_project">جارٍ بناء المشروع…</string>
+    <string name="preview_build_required_title">البناء مطلوب</string>
+    <string name="preview_build_required_message">ابنِ المشروع لتفعيل معاينة الملفات المتعددة</string>
+    <string name="preview_build_project">بناء المشروع</string>
+    <string name="preview_compiler_required_title">مترجم Kotlin مطلوب</string>
+    <string name="preview_compiler_required_message">تُترجم المعاينات على جهازك. نزّل مترجم Kotlin مرة واحدة، حوالي 65 ميغابايت، لاستخدامها دون اتصال.</string>
+    <string name="preview_compiler_download">تنزيل</string>
+    <string name="preview_compiler_downloading">جارٍ تنزيل مترجم Kotlin…</string>
+    <string name="preview_rendering">جارٍ العرض…</string>
+    <string name="preview_compiling">جارٍ الترجمة…</string>
+    <string name="preview_first_build_hint">قد يستغرق أول بناء بضع دقائق</string>
+    <string name="preview_show_single">واحدة</string>
+    <string name="preview_show_all">الكل</string>
+    <string name="preview_close">إغلاق المعاينة</string>
+    <string name="preview_copy_error">نسخ الخطأ</string>
+    <string name="preview_error_copied">تم نسخ الخطأ إلى الحافظة</string>
+    <string name="preview_compilation_failed">فشلت الترجمة. عدد المشكلات: %1$d</string>
+    <string name="preview_error_title">خطأ في المعاينة</string>
+</resources>

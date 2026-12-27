@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">Visualização do Compose</string>
+    <string name="title_compose_preview">Visualização do Compose</string>
+    <string name="toggle_preview_mode">Alternar modo de visualização</string>
+    <string name="preview_initializing">Inicializando a visualização do Compose…</string>
+    <string name="preview_empty_title">Nenhum composable com @Preview encontrado</string>
+    <string name="preview_empty_message">Adicione a anotação @Preview a uma função @Composable para vê-la aqui</string>
+    <string name="preview_building_project">Compilando o projeto…</string>
+    <string name="preview_build_required_title">Build necessário</string>
+    <string name="preview_build_required_message">Compile o projeto para habilitar a visualização de vários arquivos</string>
+    <string name="preview_build_project">Compilar projeto</string>
+    <string name="preview_compiler_required_title">Compilador Kotlin necessário</string>
+    <string name="preview_compiler_required_message">As visualizações são compiladas no seu dispositivo. Baixe o compilador Kotlin uma vez, cerca de 65 MB, para usá-las offline.</string>
+    <string name="preview_compiler_download">Baixar</string>
+    <string name="preview_compiler_downloading">Baixando o compilador Kotlin…</string>
+    <string name="preview_rendering">Renderizando…</string>
+    <string name="preview_compiling">Compilando…</string>
+    <string name="preview_first_build_hint">A primeira compilação pode levar alguns minutos</string>
+    <string name="preview_show_single">Uma</string>
+    <string name="preview_show_all">Todas</string>
+    <string name="preview_close">Fechar visualização</string>
+    <string name="preview_copy_error">Copiar erro</string>
+    <string name="preview_error_copied">Erro copiado para a área de transferência</string>
+    <string name="preview_compilation_failed">Falha na compilação. Problemas: %1$d</string>
+    <string name="preview_error_title">Erro na visualização</string>
+</resources>

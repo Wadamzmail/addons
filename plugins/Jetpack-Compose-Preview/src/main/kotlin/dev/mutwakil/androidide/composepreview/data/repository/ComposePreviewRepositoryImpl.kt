@@ -62,11 +62,11 @@ class ComposePreviewRepositoryImpl(
                 )
             }
 
-            runtimeDexFiles = cpManager.getOrCreateRuntimeDexFiles()
+            runtimeDexFiles = cpManager.getRuntimeDexFiles()
             if (runtimeDexFiles.isEmpty()) {
-                LOG.error("Failed to create Compose runtime DEX")
+                LOG.error("No Compose runtime DEX in the archive")
                 return@runCatching InitializationResult.Failed(
-                    "Failed to create Compose runtime. Check that Android SDK build-tools are installed."
+                    "The Compose runtime is missing from the plugin. Install it again."
                 )
             }
 

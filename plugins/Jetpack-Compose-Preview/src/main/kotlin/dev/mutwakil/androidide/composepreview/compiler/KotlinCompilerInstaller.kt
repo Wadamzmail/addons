@@ -1,6 +1,5 @@
 package dev.mutwakil.androidide.composepreview.compiler
 
-import dev.mutwakil.androidide.composepreview.BuildConfig
 import dev.mutwakil.androidide.composepreview.Environment
 import dev.mutwakil.androidide.plugins.extensions.CommandOutput
 import dev.mutwakil.androidide.plugins.extensions.CommandResult
@@ -17,8 +16,8 @@ object KotlinCompilerInstaller {
     private val STEP = Regex("""STEP (\d+) (\d+) (\S+)""")
     private val PERCENT = Regex("""(\d{1,3})(?:\.\d+)?%""")
 
-    private val toolchain
-        get() = KotlinToolchain(File(Environment.HOME, "maven/localMvnRepository"), BuildConfig.KOTLIN_VERSION)
+    val toolchain: KotlinToolchain
+        get() = KotlinToolchain(File(Environment.HOME, "maven/localMvnRepository"))
 
     fun isInstalled(): Boolean = toolchain.isInstalled()
 

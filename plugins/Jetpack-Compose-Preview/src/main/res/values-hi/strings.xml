@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_preview_label">Compose पूर्वावलोकन</string>
+    <string name="title_compose_preview">Compose पूर्वावलोकन</string>
+    <string name="toggle_preview_mode">पूर्वावलोकन मोड बदलें</string>
+    <string name="preview_initializing">Compose पूर्वावलोकन शुरू हो रहा है…</string>
+    <string name="preview_empty_title">कोई @Preview कंपोज़ेबल नहीं मिला</string>
+    <string name="preview_empty_message">यहाँ देखने के लिए किसी @Composable फ़ंक्शन में @Preview एनोटेशन जोड़ें</string>
+    <string name="preview_building_project">प्रोजेक्ट बिल्ड हो रहा है…</string>
+    <string name="preview_build_required_title">बिल्ड ज़रूरी है</string>
+    <string name="preview_build_required_message">कई फ़ाइलों का पूर्वावलोकन चालू करने के लिए प्रोजेक्ट बिल्ड करें</string>
+    <string name="preview_build_project">प्रोजेक्ट बिल्ड करें</string>
+    <string name="preview_compiler_required_title">Kotlin कंपाइलर आवश्यक है</string>
+    <string name="preview_compiler_required_message">प्रीव्यू आपके डिवाइस पर कंपाइल होते हैं। ऑफ़लाइन उपयोग के लिए Kotlin कंपाइलर एक बार डाउनलोड करें, लगभग 65 MB।</string>
+    <string name="preview_compiler_download">डाउनलोड करें</string>
+    <string name="preview_compiler_downloading">Kotlin कंपाइलर डाउनलोड हो रहा है…</string>
+    <string name="preview_rendering">रेंडर हो रहा है…</string>
+    <string name="preview_compiling">कंपाइल हो रहा है…</string>
+    <string name="preview_first_build_hint">पहले बिल्ड में कुछ मिनट लग सकते हैं</string>
+    <string name="preview_show_single">एक</string>
+    <string name="preview_show_all">सभी</string>
+    <string name="preview_close">प्रीव्यू बंद करें</string>
+    <string name="preview_copy_error">त्रुटि कॉपी करें</string>
+    <string name="preview_error_copied">त्रुटि क्लिपबोर्ड पर कॉपी हुई</string>
+    <string name="preview_compilation_failed">कंपाइल नहीं हो सका। समस्याएँ: %1$d</string>
+    <string name="preview_error_title">पूर्वावलोकन त्रुटि</string>
+</resources>
